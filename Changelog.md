@@ -5,6 +5,12 @@
 > nova sempre primeiro, nunca reordenar as antigas, sempre pelo menos
 > 1 linha em branco entre 2 entradas.
 
+## v202612_1755
+
+Os botões principais (como "Avançar") agora são vermelho cheio com texto branco, sem parecer um card
+selecionado. Na Loja da criação, cada propriedade de arma (Acuidade, Leve, Arremesso...) ganhou um ⓘ com
+o texto do livro.
+
 ## v202612_1703
 
 O Ladrão já pode ser escolhido como subclasse do Ladino (no nível 3, no gerador de teste e no Char

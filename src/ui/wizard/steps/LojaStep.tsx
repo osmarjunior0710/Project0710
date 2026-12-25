@@ -1,6 +1,7 @@
 import { IconeMoeda } from '../../ficha/BolsaDeMoedas';
 import { moedasDeOuro } from '../../../core/moedas';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
+import { listarPropriedadesArma } from '../../../core/propriedadesArma';
 import {
   calcularCustoCarrinho,
   calcularModAtaque,
@@ -101,7 +102,16 @@ function ItemCard({
       {item.propriedades !== undefined && (
         <div className={styles.itemLinha}>
           <span className={styles.itemLinhaLabel}>Propriedades</span>
-          <span className={styles.itemLinhaValor}>{item.propriedades || '—'}</span>
+          <span className={styles.itemLinhaValor}>
+            {listarPropriedadesArma(item.propriedades).length === 0
+              ? '—'
+              : listarPropriedadesArma(item.propriedades).map((prop, i) => (
+                  <Fragment key={prop.texto}>
+                    {i > 0 && ', '}
+                    <ItemComDescricao nome={prop.texto} descricao={prop.descricao} variante="icone" />
+                  </Fragment>
+                ))}
+          </span>
         </div>
       )}
       {item.classeArmadura && (

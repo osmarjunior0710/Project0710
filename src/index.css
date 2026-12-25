@@ -281,12 +281,14 @@ button {
 }
 
 .btn-primary {
-  --text: var(--tinta);
-  --text-dim: var(--tinta-dim);
-  --text-faint: var(--tinta-faint);
-  --accent-texto: var(--accent-tinta);
+  /* Vermelho cheio (pedido do Osmar): o rosa claro se confundia com o card selecionado.
+     Um pouco mais escuro que --accent pra o texto branco ter contraste. */
+  --text: #ffffff;
+  --text-dim: #ffffff;
+  --text-faint: #ffe3e0;
+  --accent-texto: #ffffff;
   color: var(--text);
-  background: var(--accent-dim);
+  background: color-mix(in srgb, var(--accent) 90%, #000);
   border-color: var(--accent);
   font-weight: bold;
 }
