@@ -1,0 +1,202 @@
+# SDD — Ladino (classe base) e Ladrão (subclasse)
+
+> **Estado: levantamento (chapéu 1), ainda NÃO aprovado.** As propostas abaixo são do Claude Code e
+> esperam decisão do Osmar. Nada foi implementado. Texto da regra copiado da planilha; 4 células
+> tinham pedaço de outra parte da página colado no meio (Ação Ardilosa, Golpe Astuto, Golpe de Sorte,
+> Mão Leve) e foram limpas aqui comparando com o PDF. A planilha continua com o defeito.
+
+## Traços básicos (PDF, Cap. 3, p. 137)
+
+- Atributo Primário: Destreza. Dado de Vida: d8. Salvaguardas: Destreza e Inteligência.
+- Perícias, escolha 4: Acrobacia, Atletismo, Enganação, Furtividade, Intimidação, Intuição, Investigação, Percepção, Persuasão ou Prestidigitação.
+- Armas Simples e Armas Marciais com a propriedade Acuidade ou Leve. Ferramentas de Ladrão. Armadura Leve.
+- Equipamento inicial A: Armadura de Couro, 2 Adagas, Espada Curta, Arco Curto, 20 Flechas, Aljava, Ferramentas de Ladrão, Kit de Assaltante e 8 PO. B: 100 PO.
+- Entrada por multiclasse (exige 13 em Destreza): Dado de Vida, 1 perícia da lista do Ladino, Ferramentas de Ladrão, armadura Leve e as características de nível 1.
+- Ataque Furtivo: 1d6 no nível 1, +1d6 a cada 2 níveis (3, 5, 7...), até 10d6 no nível 19.
+
+## Classe base
+
+### Nível 1: Ataque Furtivo
+
+> Você sabe atacar sutilmente, explorando a distração do inimigo. Uma vez por turno, ao atingir uma criatura com uma jogada de ataque em que tem Vantagem com uma arma com Acuidade ou uma arma à Distância, você pode causar 1d6 pontos de dano adicional do tipo de dano da arma. Você não precisa ter Vantagem na jogada de ataque se pelo menos um de seus aliados estiver a até 1,5 metro do alvo, e o aliado não tem a condição Incapacitado e você não tem Desvantagem na jogada de ataque. O dano adicional aumenta à medida que você adquire níveis de Ladino, conforme mostrado na coluna Ataque Furtivo da tabela Características de Ladino.
+
+**No app hoje:** Falta.
+**Proposta:** Linha na lista "ao acertar" que já existe, com os dados do nível de Ladino. Só com arma de Acuidade ou à Distância. O app já marca sozinho se a rolagem teve Vantagem; esconde se teve Desvantagem; senão pergunta se há um aliado colado no alvo. 1x por turno, contando a Mão Secundária. "Uma vez por turno" também vale no turno dos outros: o Ataque de Oportunidade pode ter Ataque Furtivo.
+
+### Nível 1: Especialista
+
+> Você obtém Especialização (veja o glossário de regras) em duas de suas perícias, à sua escolha, nas quais já seja proficiente. Furtividade e Prestidigitação são recomendadas se você tiver proficiência nelas. No nível 6 de Ladino, você obtém Especialização em mais duas perícias nas quais já seja proficiente à sua escolha.
+
+**No app hoje:** Parcial.
+**Proposta:** A subida de nível já tem essa tela (nível 6 aproveita). Falta na criação do personagem: nenhuma classe até hoje ganhava isso no nível 1.
+
+### Nível 1: Gíria do Ladrão
+
+> Você aprendeu vários idiomas nas comunidades onde usou seus talentos gatunos. Você conhece a Gíria dos Ladrões e outro idioma à sua escolha, que você escolhe nas tabelas de idiomas no capítulo 2.
+
+**No app hoje:** Pronto, nunca visto na tela.
+**Proposta:** O idioma fixo + 1 à escolha já está programado; conferir na criação e na entrada por multiclasse.
+
+### Nível 1: Maestria em Arma
+
+> Seu treinamento com armas permite que você use as propriedades de maestria de dois tipos de armas à sua escolha com as quais você tem proficiência, como Adagas e Arcos Curtos. Ao completar um Descanso Longo, você pode alterar os tipos de armas que escolheu. Por exemplo, você pode trocar para as propriedades de maestria de Cimitarras e Espadas Curtas.
+
+**No app hoje:** Pronto, só ligar.
+**Proposta:** Mesmo sistema do Guerreiro. 2 tipos de arma, fixo do nível 1 ao 20 (a tabela do livro não tem coluna de aumento).
+
+### Nível 2: Ação Ardilosa
+
+> Seu pensamento rápido e agilidade permitem que você se mova e aja rapidamente. No seu turno, você pode executar uma das seguintes ações como uma Ação Bônus: Correr, Desengajar ou Esconder.
+
+**No app hoje:** Falta.
+**Proposta:** Correr, Desengajar e Esconder aparecem também no painel de Bônus (padrão "ação que vira Bônus"). Esconder rola Furtividade.
+
+### Nível 3: Mira Firme
+
+> Como uma Ação Bônus, você concede a si mesmo Vantagem em sua próxima jogada de ataque no turno atual. Você pode usar esta característica somente se não tiver se movido durante este turno e, após usá-la, seu Deslocamento é 0 até o final do turno atual.
+
+**No app hoje:** Falta.
+**Proposta:** Botão no Bônus: o próximo ataque do turno já rola com Vantagem e o Deslocamento mostrado vira 0 até o Fim do Turno. O app não sabe se você já andou: o botão diz "só se ainda não se moveu".
+
+### Nível 3: Subclasse de Ladino
+
+> Você adquire uma subclasse de Ladino à sua escolha. As subclasses Adaga Espiritual, Assassino, Ladrão e Trapaceiro Arcano estão detalhadas após a descrição desta classe. Uma subclasse é uma especialidade que concede a você características em determinados níveis de Ladino. Durante toda sua jornada, você adquire cada uma das características de sua subclasse de seu nível de Ladino ou menor.
+
+**No app hoje:** Pronto, só ligar.
+**Proposta:** Escolha no nível 3, com Ladrão liberado.
+
+### Nível 4: Aumento no Valor de Atributo
+
+> Você adquire o talento Aumento no Valor de Atributo (veja o capítulo 5) ou outro talento à sua escolha para o qual atende os pré-requisitos. Você adquire essa característica novamente nos níveis 8, 10, 12 e 16 de Ladino.
+
+**No app hoje:** Pronto, só ligar.
+**Proposta:** Níveis 4, 8, 10, 12 e 16 (um a mais que a maioria das classes).
+
+### Nível 5: Golpe Astuto
+
+> Você encontrou maneiras astutas de aplicar seu Ataque Furtivo. Ao causar dano com ele, você pode adicionar um dos seguintes efeitos de Golpe Astuto, cada um com um custo em dados que deve ser subtraído do dano total do Ataque Furtivo. Remova o dado antes de jogar, e o efeito ocorre imediatamente após o dano. Por exemplo, ao escolher o efeito Envenenar, retire 1d6 de dano do Ataque Furtivo antes de jogá-lo. Se um efeito de Golpe Astuto exigir uma salvaguarda, a CD é igual a 8 mais seu modificador de Destreza e Bônus de Proficiência. Envenenar (Custo: 1d6). Você adiciona uma toxina ao seu ataque, forçando o alvo a realizar uma salvaguarda de Constituição. Se falhar, o alvo tem a condição Envenenado por 1 minuto. No final de cada um dos turnos do alvo Envenenado, ele repete a salvaguarda, encerrando o efeito em si em caso de sucesso. Para usar esse efeito, você deve ter um Kit de Veneno com você. Retirada (Custo: 1d6). Imediatamente após o ataque, você se move até metade do seu Deslocamento sem provocar Ataques de Oportunidade. Tropeço (Custo: 1d6). Se o alvo for Grande ou menor, ele deve ser bem-sucedido em uma salvaguarda de Destreza ou tem a condição Caído.
+
+**No app hoje:** Falta.
+**Proposta:** Depois de marcar o Ataque Furtivo, escolhe o efeito e vê "Xd6 → Yd6". Envenenar só com Kit de Veneno na Mochila. Salvaguarda usa o popup único já existente. CD = 8 + DES + Proficiência.
+
+### Nível 5: Esquiva Sobrenatural
+
+> Quando um atacante à sua vista o atinge com uma jogada de ataque, você pode executar uma Reação para reduzir o dano pela metade do ataque (arredondado para baixo).
+
+**No app hoje:** Falta.
+**Proposta:** Reação: digita o dano recebido e o app desconta metade dos PV (arredondado para baixo).
+
+### Nível 7: Evasão
+
+> Você pode se esquivar com agilidade do caminho de certos perigos. Ao ser alvo de um efeito que permita uma salvaguarda de Destreza para receber apenas metade do dano, você não sofre dano se for bem-sucedido na salvaguarda e sofre apenas metade do dano se falhar. Você não pode usar esta característica se tem a condição Incapacitado.
+
+**No app hoje:** Pronto, só ligar.
+**Proposta:** Mesmo aviso do Monge, ao lado da Salvaguarda de Destreza.
+
+### Nível 7: Talento Confiável
+
+> Ao realizar um teste de atributo que lhe permita adicionar seu bônus de proficiência em uma perícia ou ferramenta, você pode tratar uma jogada de d20 igual a 9 ou menos como se fosse 10.
+
+**No app hoje:** Falta.
+**Proposta:** Automático: em perícia com proficiência, d20 de 9 ou menos conta como 10, com aviso no resultado. O app não rola teste de ferramenta avulso.
+
+### Nível 11: Golpe Astuto Aprimorado
+
+> Você pode usar até dois efeitos de Golpe Astuto ao causar dano de Ataque Furtivo, pagando o custo do dado por cada efeito.
+
+**No app hoje:** Falta.
+**Proposta:** Mesma tela do Golpe Astuto, permitindo marcar 2 efeitos.
+
+### Nível 14: Golpes Sujos
+
+> Você praticou novas maneiras de usar seu Ataque Furtivo de forma engenhosa. Os seguintes efeitos agora estão entre suas opções de Golpe Astuto. Aturdir (Custo: 2d6). O alvo deve ser bem-sucedido em uma salvaguarda de Constituição ou, no próximo turno, pode apenas se mover, executar uma ação ou uma Ação Bônus. Nocaute (Custo: 6d6). O alvo deve ser bem-sucedido em uma salvaguarda de Constituição ou tem a condição Inconsciente por 1 minuto ou até sofrer qualquer dano. O alvo Inconsciente repete a salvaguarda no final de cada um dos turnos dele, encerrando o efeito em caso de sucesso. Obscurecer (Custo: 3d6). O alvo deve ser bem-sucedido em uma salvaguarda de Destreza, ou tem a condição Cego até o final do próximo turno dele.
+
+**No app hoje:** Falta.
+**Proposta:** 3 efeitos novos na mesma tela (2d6, 6d6, 3d6).
+
+### Nível 15: Mente Escorregadia
+
+> Sua mente astuta é excepcionalmente difícil de controlar. Você adquire proficiência em salvaguardas de Sabedoria e Carisma.
+
+**No app hoje:** Falta.
+**Proposta:** Proficiência em salvaguarda de Sabedoria e Carisma, automática.
+
+### Nível 18: Elusivo
+
+> Você é tão evasivo que os atacantes raramente conseguem vantagem. Nenhuma jogada de ataque pode ter Vantagem contra você, a menos que você tenha a condição Incapacitado.
+
+**No app hoje:** Só lembrete.
+**Proposta:** O app não rola o ataque dos inimigos: aviso fixo ao lado da CA.
+
+### Nível 19: Dádiva Épica
+
+> Você adquire o talento Dádiva Épica (veja o capítulo 5) ou outro talento à sua escolha para o qual se qualifica. A Dádiva do Espírito da Noite é recomendada.
+
+**No app hoje:** Pronto, só ligar.
+**Proposta:** Tela existente. Marcar Dádiva do Espírito da Noite como recomendada.
+
+### Nível 20: Golpe de Sorte
+
+> Você tem uma vocação maravilhosa para ter sucesso quando necessário. Se você falhar em um Teste de D20, pode transformar o resultado em um 20. Após usar essa característica, você não pode usá-la novamente até completar um Descanso Curto ou Longo.
+
+**No app hoje:** Falta.
+**Proposta:** Botão no resultado do d20 (ataque, salvaguarda ou teste), 1 uso, volta no Descanso Curto ou Longo. Entra na área de recursos do Combate. A decidir: num ataque, o 20 conta como crítico?
+
+## Subclasse Ladrão
+
+### Nível 3: Andarilho de Telhados
+
+> Você treinou para entrar em lugares especialmente difíceis de alcançar, concedendo-lhe esses benefícios. Escalador. Você adquire um Deslocamento de Escalada igual ao seu Deslocamento. Saltador. Você pode determinar sua distância de salto usando sua Destreza em vez de sua Força.
+
+**No app hoje:** Falta.
+**Proposta:** Deslocamento de Escalada no ⓘ do Deslocamento. Salto calculado com Destreza (o app não mostra salto hoje; entraria no mesmo ⓘ).
+
+### Nível 3: Mão Leve
+
+> Como uma Ação Bônus, você pode executar uma das seguintes coisas. Prestidigitação. Realize um teste de Destreza (Prestidigitação) para abrir uma fechadura ou desarmar uma armadilha com Ferramentas de Ladrão, ou para roubar um bolso. Usar Objeto. Execute a ação Usar Objeto ou a ação Usar Magia para utilizar um item mágico que exija essa ação.
+
+**No app hoje:** Falta.
+**Proposta:** 2 linhas no Bônus: teste de Prestidigitação (rola) e Usar Objeto / item mágico.
+
+### Nível 9: Furtividade Suprema
+
+> Você adquire a seguinte opção de Golpe Astuto. Ataque Escondido (Custo: 1d6). Se você tem a condição Invisível da ação Esconder, este ataque não encerra essa condição se você encerrar seu turno atrás da Cobertura de Três Quartos ou Cobertura Total.
+
+**No app hoje:** Falta.
+**Proposta:** Mais 1 efeito (1d6) na tela do Golpe Astuto.
+
+### Nível 13: Usar Dispositivo Mágico
+
+> Você aprendeu a maximizar o uso de itens mágicos, concedendo-lhe os seguintes benefícios. Sintonização. Você pode sintonizar até quatro itens mágicos ao mesmo tempo. Cargas. Sempre que você usar uma propriedade de item mágico que gaste cargas, jogue 1d6. Em um resultado de 6, você usa a propriedade sem gastar as cargas. Pergaminhos. Você pode usar qualquer Pergaminho Mágico usando Inteligência como seu atributo de conjuração para a magia. Se a magia for um truque ou uma magia de 1º círculo, você pode conjurá-la de forma confiável. Se o pergaminho possuir uma magia de círculo superior, você deve primeiro ser bem-sucedido em um teste de Inteligência (Arcanismo) (CD 10 mais o círculo da magia). Em caso de sucesso, você conjura a magia do pergaminho. Se falhar, o pergaminho se desintegra.
+
+**No app hoje:** Falta, tamanho a decidir.
+**Proposta:** Sintonizar 4 itens é simples. O app não controla cargas de item nem conjura por pergaminho: ver a pergunta em aberto.
+
+### Nível 17: Reflexos de Ladrão
+
+> Você é habilidoso em emboscadas e rápida fuga do perigo. Em combate, você realiza dois turnos na primeira rodada: o primeiro conforme sua Iniciativa normal e o segundo em sua Iniciativa menos 10.
+
+**No app hoje:** Falta.
+**Proposta:** Ao rolar Iniciativa, mostra as duas: a normal e a de menos 10. O app não conta rodadas.
+
+## Ordem de entregas proposta
+
+1. Ladino na criação de personagem: dados, textos, perícias, equipamento, idiomas, maestria, 20 níveis; entra no Char Multiclasse.
+2. Especialista na criação (nível 1) e na entrada por multiclasse.
+3. Ataque Furtivo.
+4. Ação Ardilosa e Mira Firme.
+5. Golpe Astuto, Golpe Astuto Aprimorado e Golpes Sujos (uma tela só).
+6. Esquiva Sobrenatural e Evasão.
+7. Talento Confiável, Mente Escorregadia, Elusivo e Golpe de Sorte.
+8. Ladrão: Andarilho de Telhados e Mão Leve (libera a subclasse).
+9. Ladrão: Furtividade Suprema e Reflexos de Ladrão.
+10. Ladrão: Usar Dispositivo Mágico.
+
+## Fora deste foco
+
+Adaga Espiritual, Assassino e Trapaceiro Arcano ficam sem mecânica.
+
+## Em aberto
+
+- Usar Dispositivo Mágico: ajudante simples ou controle de cargas e pergaminhos completo?
+- Golpe de Sorte num ataque: o 20 conta como Acerto Crítico?
