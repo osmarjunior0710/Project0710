@@ -1,7 +1,7 @@
 # SDD — Ladino (classe base) e Ladrão (subclasse)
 
-> **Estado: levantamento (chapéu 1), ainda NÃO aprovado.** As propostas abaixo são do Claude Code e
-> esperam decisão do Osmar. Nada foi implementado. Texto da regra copiado da planilha; 4 células
+> **Estado: desenho completo, esperando a aprovação do Osmar.** Nada foi implementado.
+> Texto da regra copiado da planilha; 4 células
 > tinham pedaço de outra parte da página colado no meio (Ação Ardilosa, Golpe Astuto, Golpe de Sorte,
 > Mão Leve) e foram limpas aqui comparando com o PDF. A planilha continua com o defeito.
 
@@ -21,14 +21,14 @@
 > Você sabe atacar sutilmente, explorando a distração do inimigo. Uma vez por turno, ao atingir uma criatura com uma jogada de ataque em que tem Vantagem com uma arma com Acuidade ou uma arma à Distância, você pode causar 1d6 pontos de dano adicional do tipo de dano da arma. Você não precisa ter Vantagem na jogada de ataque se pelo menos um de seus aliados estiver a até 1,5 metro do alvo, e o aliado não tem a condição Incapacitado e você não tem Desvantagem na jogada de ataque. O dano adicional aumenta à medida que você adquire níveis de Ladino, conforme mostrado na coluna Ataque Furtivo da tabela Características de Ladino.
 
 **No app hoje:** Falta.
-**Proposta:** Linha na lista "ao acertar" que já existe, com os dados do nível de Ladino. Só com arma de Acuidade ou à Distância. O app já marca sozinho se a rolagem teve Vantagem; esconde se teve Desvantagem; senão pergunta se há um aliado colado no alvo. 1x por turno, contando a Mão Secundária. "Uma vez por turno" também vale no turno dos outros: o Ataque de Oportunidade pode ter Ataque Furtivo.
+**Proposta:** Linha na lista "ao acertar" que já existe, com os dados do nível de Ladino. Só com arma de Acuidade ou à Distância. O app já marca sozinho se a rolagem teve Vantagem; fica apagado se teve Desvantagem; numa jogada normal, a linha lembra a condição do aliado colado no alvo e o jogador marca. 1x por turno, contando a Mão Secundária. "Uma vez por turno" também vale no turno dos outros: o Ataque de Oportunidade pode ter Ataque Furtivo (hoje ele é só texto no app, ver Entrega 4).
 
 ### Nível 1: Especialista
 
 > Você obtém Especialização (veja o glossário de regras) em duas de suas perícias, à sua escolha, nas quais já seja proficiente. Furtividade e Prestidigitação são recomendadas se você tiver proficiência nelas. No nível 6 de Ladino, você obtém Especialização em mais duas perícias nas quais já seja proficiente à sua escolha.
 
 **No app hoje:** Parcial.
-**Proposta:** A subida de nível já tem essa tela (nível 6 aproveita). Falta na criação do personagem: nenhuma classe até hoje ganhava isso no nível 1.
+**Proposta:** A subida de nível já tem essa tela (nível 6 aproveita). Na criação falta um passo novo, **depois** de Origem e Espécie: a Especialização pode ir numa perícia vinda delas.
 
 ### Nível 1: Gíria do Ladrão
 
@@ -41,8 +41,8 @@
 
 > Seu treinamento com armas permite que você use as propriedades de maestria de dois tipos de armas à sua escolha com as quais você tem proficiência, como Adagas e Arcos Curtos. Ao completar um Descanso Longo, você pode alterar os tipos de armas que escolheu. Por exemplo, você pode trocar para as propriedades de maestria de Cimitarras e Espadas Curtas.
 
-**No app hoje:** Pronto, só ligar.
-**Proposta:** Mesmo sistema do Guerreiro. 2 tipos de arma, fixo do nível 1 ao 20 (a tabela do livro não tem coluna de aumento).
+**No app hoje:** Quase pronto.
+**Proposta:** Mesmo sistema do Guerreiro. A lista de armas hoje só abre para quem usa todas as Marciais; precisa aceitar a proficiência do Ladino. 2 tipos de arma, fixo do nível 1 ao 20 (a tabela do livro não tem coluna de aumento).
 
 ### Nível 2: Ação Ardilosa
 
@@ -140,7 +140,7 @@
 > Você tem uma vocação maravilhosa para ter sucesso quando necessário. Se você falhar em um Teste de D20, pode transformar o resultado em um 20. Após usar essa característica, você não pode usá-la novamente até completar um Descanso Curto ou Longo.
 
 **No app hoje:** Falta.
-**Proposta:** Botão no resultado do d20 (ataque, salvaguarda ou teste), 1 uso, volta no Descanso Curto ou Longo. Entra na área de recursos do Combate. A decidir: num ataque, o 20 conta como crítico?
+**Proposta:** Botão no resultado do d20 (ataque, salvaguarda ou teste), 1 uso, volta no Descanso Curto ou Longo. Entra na área de recursos do Combate. Num ataque, o 20 conta como Acerto Crítico (decisão proposta 4).
 
 ## Subclasse Ladrão
 
@@ -170,7 +170,7 @@
 > Você aprendeu a maximizar o uso de itens mágicos, concedendo-lhe os seguintes benefícios. Sintonização. Você pode sintonizar até quatro itens mágicos ao mesmo tempo. Cargas. Sempre que você usar uma propriedade de item mágico que gaste cargas, jogue 1d6. Em um resultado de 6, você usa a propriedade sem gastar as cargas. Pergaminhos. Você pode usar qualquer Pergaminho Mágico usando Inteligência como seu atributo de conjuração para a magia. Se a magia for um truque ou uma magia de 1º círculo, você pode conjurá-la de forma confiável. Se o pergaminho possuir uma magia de círculo superior, você deve primeiro ser bem-sucedido em um teste de Inteligência (Arcanismo) (CD 10 mais o círculo da magia). Em caso de sucesso, você conjura a magia do pergaminho. Se falhar, o pergaminho se desintegra.
 
 **No app hoje:** Falta, tamanho a decidir.
-**Proposta:** Sintonizar 4 itens é simples. O app não controla cargas de item nem conjura por pergaminho: ver a pergunta em aberto.
+**Proposta:** Sintonizar 4 itens é simples. O app não controla cargas de item nem conjura por pergaminho: o tamanho é decidido na Entrega 12.
 
 ### Nível 17: Reflexos de Ladrão
 
@@ -179,24 +179,135 @@
 **No app hoje:** Falta.
 **Proposta:** Ao rolar Iniciativa, mostra as duas: a normal e a de menos 10. O app não conta rodadas.
 
-## Ordem de entregas proposta
+## Objetivo
 
-1. Ladino na criação de personagem: dados, textos, perícias, equipamento, idiomas, maestria, 20 níveis; entra no Char Multiclasse.
-2. Especialista na criação (nível 1) e na entrada por multiclasse.
-3. Ataque Furtivo.
-4. Ação Ardilosa e Mira Firme.
-5. Golpe Astuto, Golpe Astuto Aprimorado e Golpes Sujos (uma tela só).
-6. Esquiva Sobrenatural e Evasão.
-7. Talento Confiável, Mente Escorregadia, Elusivo e Golpe de Sorte.
-8. Ladrão: Andarilho de Telhados e Mão Leve (libera a subclasse).
-9. Ladrão: Furtividade Suprema e Reflexos de Ladrão.
-10. Ladrão: Usar Dispositivo Mágico.
+Ladino jogável do nível 1 ao 20, sozinho ou em multiclasse, com o Ladrão funcionando de verdade. Quem
+não sabe D&D deve conseguir usar o Ataque Furtivo sem decorar a regra: o app diz quando pode, quantos
+dados são e o que se perde ao trocar dados por um efeito.
 
-## Fora deste foco
+**Não entra:** Adaga Espiritual, Assassino e Trapaceiro Arcano (aparecem sem poder ser escolhidos, como
+nas outras classes); ficha de inimigo; contagem de rodadas.
 
-Adaga Espiritual, Assassino e Trapaceiro Arcano ficam sem mecânica.
+**Seria um fracasso se:** um personagem sem Ladino percebesse alguma mudança no ataque; ou o Ataque
+Furtivo pudesse sair duas vezes no mesmo turno.
 
-## Em aberto
+## Jeitos considerados: Ataque Furtivo e Golpe Astuto
 
-- Usar Dispositivo Mágico: ajudante simples ou controle de cargas e pergaminhos completo? **Osmar: fica por último; decidir quando chegar nela.**
-- Golpe de Sorte num ataque: o 20 conta como Acerto Crítico?
+- **A. Tudo na mesma janela (escolhido pelo Osmar).** Os efeitos aparecem embaixo do Ataque Furtivo quando
+  ele é marcado. Um toque a menos por ataque; a janela fica comprida nos níveis altos e rola.
+- **B. Duas janelas.** Telas mais curtas, mas um passo a mais em todo ataque furtivo.
+
+## A janela ao acertar
+
+```
+Acertou! O que usar?
+
+[x] Ataque Furtivo              5d6 -> 4d6
+    Você rolou com Vantagem
+
+    Trocar dados por um efeito (até 1):
+    [ ] Envenenar   -1d6  precisa do Kit de Veneno
+    [x] Tropeço     -1d6  o alvo pode cair
+    [ ] Retirada    -1d6  você recua sem levar ataque
+
+[ Rolar dano ]
+```
+
+**Quando a linha do Ataque Furtivo aparece**
+
+| Situação da jogada | O que a janela mostra |
+|---|---|
+| Vantagem | Linha liberada, "Você rolou com Vantagem" |
+| Normal | Linha liberada com o texto "Só se um aliado que possa agir estiver a até 1,5 m do alvo" |
+| Desvantagem | Linha apagada, "Não dá com Desvantagem" |
+| Já usado neste turno | Linha apagada, "Já usado neste turno" |
+| Arma sem Acuidade e que não é à Distância, ou Ataque Desarmado | Linha não aparece |
+
+- A linha começa desmarcada na situação Normal e **já marcada** com Vantagem (o jogador pode desmarcar).
+- Os efeitos só aparecem com o Ataque Furtivo marcado. Efeito que não dá para usar fica apagado com o motivo: sem Kit de Veneno na Mochila, dados insuficientes ou limite de efeitos atingido.
+- Limite: 1 efeito no nível 5, 2 no nível 11. A soma dos custos nunca passa dos dados disponíveis.
+- Os dados saem **antes** de rolar. No Acerto Crítico, dobram só os que sobraram.
+- Depois do dano, cada efeito abre o popup único de salvaguarda, com a CD. Retirada e Ataque Escondido não têm salvaguarda: mostram só o lembrete.
+- Ordem na lista: Ataque Furtivo primeiro, depois os efeitos de outras classes, que continuam iguais.
+
+| Efeito | Nível | Custo | Salvaguarda |
+|---|---|---|---|
+| Envenenar | 5 | 1d6 | Constituição |
+| Retirada | 5 | 1d6 | nenhuma |
+| Tropeço | 5 | 1d6 | Destreza |
+| Aturdir | 14 | 2d6 | Constituição |
+| Nocaute | 14 | 6d6 | Constituição |
+| Obscurecer | 14 | 3d6 | Destreza |
+| Ataque Escondido (Ladrão) | 9 | 1d6 | nenhuma |
+
+## Regras de funcionamento
+
+- **Nível usado:** sempre o nível de Ladino, nunca o nível total. Bônus de Proficiência usa o nível total.
+- **Uma vez por turno:** o controle vale para a Ação, a Mão Secundária e ataques encadeados de outras classes (Ataque Extra, Torrente de Golpes, Cortar). Zera no "Fim do Turno". O Ataque de Oportunidade acontece no turno de outro e tem controle próprio.
+- **Mira Firme:** vale para o próximo ataque e some depois dele ou no Fim do Turno. Junto com Desvantagem, as duas se anulam (regra que o app já segue).
+- **Talento Confiável e Força Indomável** no mesmo teste: primeiro o dado de 9 ou menos vira 10, depois se compara com o valor de Força.
+- **Evasão:** se o personagem tem Monge e Ladino, o aviso aparece uma vez só.
+- **Mente Escorregadia:** não soma de novo se a proficiência já veio de outro lugar.
+- **Golpe de Sorte:** botão separado do Indomável, do Ponto de Sorte e da Inspiração; usar um não gasta os outros.
+- **Entrada por multiclasse:** Ferramentas de Ladrão são fixas, não escolha; a tabela atual só aceita escolha e ganha esse campo. O jogador também recebe a Gíria dos Ladrões e 1 idioma à escolha.
+- **Sem Ladino, nada muda:** os testes cobrem o ataque de quem não tem a classe.
+
+## Onde cada coisa fica na tela
+
+| Lugar | O que entra |
+|---|---|
+| Criação | Ladino selecionável; passo de Especialização depois de Origem e Espécie |
+| Combate, Ação | Janela ao acertar |
+| Combate, Bônus | Correr, Desengajar, Esconder, Mira Firme, Mão Leve |
+| Combate, Reação | Esquiva Sobrenatural; Ataque de Oportunidade rolando |
+| Combate, topo | Contador do Golpe de Sorte; aviso do Elusivo ao lado da CA; duas Iniciativas |
+| Atributos | Talento Confiável no resultado; Evasão; salvaguardas |
+| Popup do Deslocamento | Escalada e salto do Ladrão |
+| Mochila | 4º item sintonizado |
+
+Botões do Ladino usam a cor da classe (laranja), que já está cadastrada.
+
+## Revisão com os dois chapéus de QA
+
+**Técnico**
+- A janela ao acertar só recebe "foi crítico?". Precisa passar a receber também Vantagem ou Desvantagem.
+- O popup de dano escreve "+ Ápice" sempre que há dado extra: com Ataque Furtivo o texto sairia errado.
+- O Ataque de Oportunidade hoje só mostra um texto, não rola nada.
+- O 2º e o 3º ataque do mesmo turno precisam de teste próprio (lição do Monge).
+- Ação Ardilosa, Mira Firme e Mão Leve disputam a mesma Ação Bônus com a Mão Secundária.
+
+**Jogador que não conhece D&D**
+- "Vantagem", "Acuidade" e "Incapacitado" não podem ser exigidos: a linha explica em palavras comuns.
+- Efeito apagado sempre diz o motivo.
+- Mira Firme mostra na tela que está ativa; o jogador não precisa lembrar.
+- Efeitos no inimigo (Caído, Envenenado) o app não acompanha: o popup diz quanto tempo duram na hora.
+
+## Decisões que eu tomei (o Osmar pode mudar)
+
+1. Com Vantagem, o Ataque Furtivo já vem marcado.
+2. Sem Vantagem, o jogador marca por conta própria; o app não abre pergunta extra.
+3. O Ataque de Oportunidade passa a rolar de verdade, para todas as classes, com a arma da Mão Principal se for Corpo a Corpo; senão, Ataque Desarmado (que não faz Ataque Furtivo).
+4. Golpe de Sorte num ataque conta como Acerto Crítico. O livro diz "transformar o resultado em um 20" e trata o 20 no d20 como crítico, mas não fala do caso; o Mestre pode discordar.
+5. Uma subclasse por vez: só o Ladrão pode ser escolhido.
+
+## Entregas
+
+Cada uma é publicada e testada sozinha, com teste automático e conferência em 360 e 412 px.
+
+1. **Ladino na criação:** dados, textos, perícias, equipamento, idiomas, maestria, 20 níveis, entrada por multiclasse; entra no Char Multiclasse. As características aparecem com `[PH]` até ganharem mecânica.
+2. **Especialização no nível 1:** passo novo na criação.
+3. **Ataque Furtivo:** linha na janela, com controle de uma vez por turno.
+4. **Ataque de Oportunidade rolando**, com Ataque Furtivo.
+5. **Ação Ardilosa e Mira Firme.**
+6. **Golpe Astuto completo:** níveis 5, 11 e 14.
+7. **Esquiva Sobrenatural e Evasão.**
+8. **Talento Confiável, Mente Escorregadia e Elusivo.**
+9. **Golpe de Sorte.**
+10. **Ladrão, nível 3:** Andarilho de Telhados e Mão Leve; libera a subclasse. As características de nível 9 em diante ficam com `[PH]` até as entregas 11 e 12.
+11. **Ladrão, níveis 9 e 17:** Furtividade Suprema e Reflexos de Ladrão.
+12. **Ladrão, nível 13:** Usar Dispositivo Mágico. Fica por último; **o Osmar decide o tamanho quando chegar nela** (ajudante simples ou controle de cargas e pergaminhos).
+
+## Achado fora deste foco
+
+A tabela do que cada classe ganha ao entrar por multiclasse não tem Bárbaro nem Paladino. Quem entra
+numa delas como segunda classe não recebe a proficiência de armas e armaduras. É anterior ao Ladino.
