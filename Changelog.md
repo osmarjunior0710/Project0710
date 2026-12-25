@@ -5,6 +5,12 @@
 > nova sempre primeiro, nunca reordenar as antigas, sempre pelo menos
 > 1 linha em branco entre 2 entradas.
 
+## v202612_1412
+
+Quem tem Sussurrador Mental (Talento Selvagem) agora pode usar "🧠 Telepatia Limitada" — conexão
+telepática com 1 criatura vista a até 36m, por 1 hora — tanto pelo painel de Ação do Combate
+quanto pela aba Magias. 1 uso só, recupera no Descanso Curto ou Longo.
+
 ## v202611_1956
 
 Quem tem Biocinese (Talento Selvagem) agora pode somar 1d4 extra a qualquer cura de magia — toca no

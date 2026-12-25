@@ -174,6 +174,12 @@ interface MagiasTabProps {
   /** Repudiar Inimigos (nível 9) — `false` antes do nível 9; Sentido
    * Divino (nível 1) só depende de `usosCanalizarMaximo > 0`. */
   temRepudiarInimigos: boolean;
+  /** Sussurrador Mental (Talento Selvagem, E7) — mesmo banco de 1 uso
+   * do Combate (`AcaoPanelContent.tsx`), reaproveitado aqui (CLAUDE.md
+   * §6.6). Ver `core/talentosSelvagens.ts`. */
+  temSussurradorMentalAtivo: boolean;
+  sussurradorMentalGasto: boolean;
+  onUsarSussurradorMental: () => boolean;
   /** Truque + magias de nível 3/5 concedidos pela sub-escolha de
    * espécie (ex.: Linhagem Élfica do Elfo) — mesmo tratamento de
    * "sempre preparada, fora do limite normal" das outras listas fixas
@@ -465,6 +471,9 @@ export default function MagiasTab({
   usosCanalizarRestantes,
   onUsarUsoCanalizar,
   temRepudiarInimigos,
+  temSussurradorMentalAtivo,
+  sussurradorMentalGasto,
+  onUsarSussurradorMental,
   onUsarMagiaGratisDeClasse,
   astuciaMagicaDisponivel,
   astuciaMagicaGasta,
@@ -1044,6 +1053,16 @@ export default function MagiasTab({
   function usarRepudiarInimigos() {
     if (!onUsarUsoCanalizar()) return;
     setRepudiarInimigosAberto(true);
+  }
+
+  /** Sussurrador Mental (Talento Selvagem, E7) — mesmo padrão de reuso
+   * de `usarSentidoDivino` acima (CLAUDE.md §6.6): mesmo banco de 1 uso
+   * do Combate (`AcaoPanelContent.tsx`), sem conceito de turno aqui. */
+  function usarSussurradorMental() {
+    if (!onUsarSussurradorMental()) return;
+    setFeedbackAcaoMagica(
+      '🧠 Telepatia Limitada — conexão telepática com 1 criatura vista a até 36m, por 1 hora enquanto ficarem a até 36m um do outro. Precisa idioma em comum.',
+    );
   }
 
   if (telaCirculo) {
@@ -1821,6 +1840,26 @@ export default function MagiasTab({
               </div>
             </div>
           )}
+        </>
+      )}
+
+      {temSussurradorMentalAtivo && (
+        <>
+          <div className="section-title">Sussurrador Mental</div>
+          <div className="label" style={{ marginBottom: 4 }}>
+            Usável daqui ou do Combate — mesmo banco de usos, recupera no Descanso Curto ou Longo.
+          </div>
+          <div className={styles.spellRowComPill}>
+            <div className={styles.spellRowComPillLinha1}>
+              <div className={styles.spellName}>🧠 Telepatia Limitada</div>
+              <div
+                className={`${styles.usarBtn} ${sussurradorMentalGasto ? styles.usarBtnDesabilitado : ''}`}
+                onClick={() => !sussurradorMentalGasto && usarSussurradorMental()}
+              >
+                Usar
+              </div>
+            </div>
+          </div>
         </>
       )}
 

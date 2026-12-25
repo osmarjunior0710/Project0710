@@ -7,10 +7,9 @@
 // com a MESMA mecânica reaproveitam 1 função parametrizada (seção 6
 // do SDD: "Grupos A/B/C agrupam o que antes seriam 7 entregas em 3"),
 // nunca 1 função por talento repetida. Grupo A (Entrega 2), Grupo B
-// (Entrega 3), Grupo C (Entrega 4) e Biocinese (Entrega 5, Grupo D) já
-// são `[codeimplementation]`; Sussurrador Mental e Psicinético
-// (Talento) ainda são `[PH]` (entregas futuras — Psicinético bloqueado
-// por PENDENCIAS.md).
+// (Entrega 3), Grupo C (Entrega 4), Biocinese (Entrega 5, Grupo D) e
+// Sussurrador Mental (Entrega 6, Grupo D) já são `[codeimplementation]`;
+// Psicinético (Talento) ainda é `[PH]` (bloqueado por PENDENCIAS.md).
 
 /** IDs do Grupo A (Atmocinese/Criocinese/Pirocinese) — mesma mecânica,
  * só o tipo de dano muda; mapeado pra quando a mecânica real existir. */
@@ -142,7 +141,13 @@ export function temBiocinese(talentosAtuais: string[] | undefined): boolean {
 /** Sussurrador Mental — "Ação: conexão telepática com 1 criatura
  * vista a 36m, por 1h" (1x/Descanso Curto ou Longo). Mecânica
  * diferente de `core/conexaoTelepatica.ts` (Psiônico base) — ver SDD
- * seção 3, Grupo D. [PH] [placeholder-codeimplementation]. */
+ * seção 3, Grupo D. [codeimplementation] (Entrega 6) — efeito só
+ * narrativo (o app não modela conversa telepática/NPCs), vira card de
+ * uso único com feedback (mesmo padrão de Sentido Divino/Falar com
+ * Animais), nos 2 lugares de sempre: painel de Ação do Combate
+ * (consome a Ação do turno) e aba Magias, grupo "Outras" (sem turno).
+ * Contador é `boolean` (1 uso só), reseta no Descanso Curto E no
+ * Longo — diferente dos Grupos A/B/C, que só recuperam no Longo. */
 export function temSussurradorMental(talentosAtuais: string[] | undefined): boolean {
   return !!talentosAtuais?.includes('sussurrador-mental');
 }

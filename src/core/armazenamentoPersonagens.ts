@@ -370,6 +370,11 @@ export interface PersonagemSalvo {
    * rolar 1d4 extra e somar", mesmo padrão de contador de
    * `vantagemTalentoSelvagemGasto` acima. Ver `core/talentosSelvagens.ts`. */
   biocineseTalentoGasto?: number;
+  /** Sussurrador Mental (Talento Selvagem) — "Ação: conexão telepática
+   * com 1 criatura vista a 36m" — 1 uso só, recupera no Descanso Curto
+   * OU Longo (diferente dos outros grupos, que só recuperam no Longo).
+   * Ver `core/talentosSelvagens.ts`. */
+  sussurradorMentalGasto?: boolean;
   /** Cortar (Mestre em Armas Grandes) — `true` = liberado agora (após
    * Crítico ou confirmação manual de "reduziu a 0 PV"), reseta no Fim
    * do Turno. Ver `FichaShell.tsx`. */

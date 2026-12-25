@@ -446,7 +446,26 @@ construída no foco que acabou de fechar — ver aprendizados/talentos/atributo-
   `npm test -- --run` (1107 testes), `npm run build` limpos. **Não testado visualmente no
   navegador** (sem ferramenta de browser nesta sessão).
 
-Próximo passo: Entrega 6 (Sussurrador Mental — conexão telepática).
+- [x] **E7 Entrega 6 — Sussurrador Mental**: "Ação: conexão telepática com 1 criatura vista a
+  36m, por 1h enquanto ficarem a 36m um do outro (precisa idioma em comum). 1x, recupera no
+  Descanso Curto OU Longo" (diferente dos outros grupos, que só recuperam no Longo). Efeito só
+  narrativo — vira card de uso único com feedback (mesmo padrão de Sentido Divino/Falar com
+  Animais), nos 2 lugares de sempre: painel de Ação do Combate (grupo "Talento Selvagem", consome
+  a Ação do turno) e aba Magias, grupo próprio (sem turno, CLAUDE.md §6.6). Confirmado: NÃO dá
+  pra reaproveitar `core/conexaoTelepatica.ts` (Psiônico base) — é outra mecânica (estende alcance
+  da telepatia passiva, gasta Dado de Energia; Sussurrador Mental conecta com 1 criatura
+  ESCOLHIDA, sem Dado de Energia). Contador `sussurradorMentalGasto` (`boolean`, `recursoFlagUnica`)
+  reseta em `descansoCurto()` E `descansoLongo()`, persistido em `PersonagemSalvo`.
+  `temSussurradorMental` virou `[codeimplementation]`. `npx tsc -b`, `npm test -- --run`
+  (1107 testes), `npm run build` limpos. **Não testado visualmente no navegador** (sem ferramenta
+  de browser nesta sessão).
+
+**Foco E7 (Talentos Selvagens) efetivamente completo** — só falta a Entrega 7 (Psicinético
+talento, bônus da Ação Correr), que já está BLOQUEADA estruturalmente desde a Entrega 1
+(`PENDENCIAS.md` "Bônus só na ação Correr... o app não modela a ação Correr como estado") — truque/
+magia dele já funcionam. Perguntei ao Osmar se fecha o foco agora (seção 6, passos de fechamento:
+`aprendizados/`, migrar decisão durável, limpar `PENDENCIAS.md` do que resolveu no caminho, esvaziar
+este arquivo) ou se mantém aberto esperando aquela pendência resolver.
 
 **Decisão tomada (2026-12-25, aguardando este foco fechar pra virar foco novo):** identidade
 visual do app vai mudar — nada de pergaminho/couro medieval; rumo aprovado é fundo grafite sólido

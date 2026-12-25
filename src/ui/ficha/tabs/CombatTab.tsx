@@ -405,6 +405,10 @@ interface CombatTabProps {
   /** Mãos Curativas (Aasimar) — `disponivel` `false` = espécie não é
    * Aasimar. */
   maosCurativas: { disponivel: boolean; gasto: boolean; dados: number; onUsar: () => boolean };
+  /** Sussurrador Mental (Talento Selvagem, E7) — 1 uso só, recupera no
+   * Descanso Curto OU Longo (reset já é feito em `FichaShell.tsx`, não
+   * aqui). Ver `core/talentosSelvagens.ts`. */
+  sussurradorMental: { disponivel: boolean; gasto: boolean; onUsar: () => boolean };
   /** Repudiar Inimigos (Paladino, nível 9) — `false` antes do nível 9.
    * Gasta 1 uso do MESMO banco de Canalizar Divindade que Sentido
    * Divino (`canalizarDivindade` acima), tempo Ação (não Bônus). */
@@ -965,6 +969,11 @@ export default function CombatTab({
     gasto: maosCurativasGasto,
     dados: dadosMaosCurativas,
     onUsar: onUsarMaosCurativas,
+  },
+  sussurradorMental: {
+    disponivel: temSussurradorMentalAtivo,
+    gasto: sussurradorMentalGasto,
+    onUsar: onUsarSussurradorMental,
   },
   temRepudiarInimigos,
   temGolpesRadiantes,
@@ -3602,6 +3611,9 @@ export default function CombatTab({
           detalhesAtivo={detalhesAtivo}
           maosCurativasDisponivel={maosCurativasDisponivel}
           maosCurativasGasto={maosCurativasGasto}
+          sussurradorMentalDisponivel={temSussurradorMentalAtivo}
+          sussurradorMentalGasto={sussurradorMentalGasto}
+          onUsarSussurradorMental={onUsarSussurradorMental}
           dadosMaosCurativas={dadosMaosCurativas}
           onUsarMaosCurativas={onUsarMaosCurativas}
           falarComAnimaisGnomoDisponivel={falarComAnimaisGnomoDisponivel}

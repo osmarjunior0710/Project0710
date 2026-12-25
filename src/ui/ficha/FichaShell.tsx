@@ -152,6 +152,7 @@ import {
   acaoVantagemTalentoSelvagem,
   testeBonificadoTalentoSelvagem,
   temBiocinese,
+  temSussurradorMental,
 } from '../../core/talentosSelvagens';
 import { temPerfurador } from '../../core/rerollDanoTalento';
 import { usosSorteDoTenebroso } from '../../core/sorteDoTenebroso';
@@ -620,6 +621,11 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
   );
   // Biocinese (Talento Selvagem, E7) — mesmo padrão do Grupo B/C acima.
   const [biocineseTalentoGasto, setBiocineseTalentoGasto] = useState(personagemSalvo.biocineseTalentoGasto ?? 0);
+  // Sussurrador Mental (Talento Selvagem, E7) — 1 uso só, recupera no
+  // Descanso Curto OU Longo (mesmo padrão de `recursoFlagUnica` já
+  // usado por Mãos Curativas/Falar com Animais, mas reseta nos 2
+  // descansos — ver `descansoCurto`/`descansoLongo`).
+  const [sussurradorMentalGasto, setSussurradorMentalGasto] = useState(personagemSalvo.sussurradorMentalGasto ?? false);
   const [talhadorUsadoTurno, setTalhadorUsadoTurno] = useState(personagemSalvo.talhadorUsadoTurno ?? false);
   const [conhecimentoPrimordialPericiaEscolhida, setConhecimentoPrimordialPericiaEscolhida] = useState(
     personagemSalvo.conhecimentoPrimordialPericiaEscolhida ?? null,
@@ -1483,6 +1489,9 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
   const temBiocineseAtivo = temBiocinese(talentosEfetivos);
   const usosBiocineseMaximo = temBiocineseAtivo && classe ? bonusProficiencia(classe, nivelTotalAtual) : 0;
   const usosBiocineseRestantes = Math.max(0, usosBiocineseMaximo - biocineseTalentoGasto);
+  // Sussurrador Mental (Talento Selvagem, E7) — 1 uso só, sem Bônus de
+  // Proficiência envolvido.
+  const temSussurradorMentalAtivo = temSussurradorMental(talentosEfetivos);
   const temInstintosPrimitivos = temCaracteristica(classesCtx, ID_CARACTERISTICA_CLASSE.instintosPrimitivos);
   const temGolpeBrutal = temCaracteristica(classesCtx, ID_CARACTERISTICA_CLASSE.golpeBrutal);
   /** 0 = ainda não chegou no nível 13; 1 = nível 13-16 (+2 efeitos);
@@ -1714,6 +1723,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
     vantagemTalentoSelvagemGasto,
     testeBonificadoTalentoSelvagemGasto,
     biocineseTalentoGasto,
+    sussurradorMentalGasto,
     conhecimentoPrimordialPericiaEscolhida,
     academicoPericiaEscolhida,
     pvMax: personagem.pvMax,
@@ -1849,6 +1859,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
       vantagemTalentoSelvagemGasto,
       testeBonificadoTalentoSelvagemGasto,
       biocineseTalentoGasto,
+      sussurradorMentalGasto,
       conhecimentoPrimordialPericiaEscolhida,
       pvTemporario,
       maestriaArma,
@@ -2272,6 +2283,11 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
     return maosCurativas.usar();
   }
 
+  const sussurradorMental = recursoFlagUnica(sussurradorMentalGasto, setSussurradorMentalGasto);
+  function usarSussurradorMental(): boolean {
+    return sussurradorMental.usar();
+  }
+
   const revelacaoCelestial = recursoFlagUnica(revelacaoCelestialGasto, setRevelacaoCelestialGasto);
   function usarRevelacaoCelestial(formaEscolhida: string): boolean {
     if (!revelacaoCelestial.usar()) return false;
@@ -2426,6 +2442,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
     setVantagemTalentoSelvagemGasto(0); // Talento Selvagem (Grupo B)
     setTesteBonificadoTalentoSelvagemGasto(0); // Talento Selvagem (Grupo C)
     setBiocineseTalentoGasto(0); // Talento Selvagem (Biocinese)
+    setSussurradorMentalGasto(false); // Talento Selvagem (Sussurrador Mental) — também reseta no Curto, ver descansoCurto()
 
     // Bárbaro.
     setFuriaImplacavelUsos(0);
@@ -2549,6 +2566,9 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
     // Transe Destrutivo dura só "10 minutos" — 1h de Descanso Curto
     // também é mais longo que isso.
     setTranseDestrutivoAtivo(false);
+    // Sussurrador Mental (Talento Selvagem) — regra real recupera no
+    // Descanso Curto OU Longo, diferente dos outros grupos.
+    setSussurradorMentalGasto(false);
 
     // Paladino.
     setCanalizarDivindadeGasto((v) => Math.max(0, v - 1));
@@ -4036,6 +4056,9 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
             usosCanalizarRestantes={usosCanalizarRestantes}
             onUsarUsoCanalizar={usarUsoCanalizarDivindade}
             temRepudiarInimigos={temRepudiarInimigos}
+            temSussurradorMentalAtivo={temSussurradorMentalAtivo}
+            sussurradorMentalGasto={sussurradorMentalGasto}
+            onUsarSussurradorMental={usarSussurradorMental}
             onUsarMagiaGratisDeClasse={usarMagiaGratis}
             astuciaMagicaDisponivel={astuciaMagicaDisponivel}
             astuciaMagicaGasta={astuciaMagicaGasta}
@@ -4246,6 +4269,11 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
               gasto: maosCurativasGasto,
               dados: dadosMaosCurativas,
               onUsar: usarMaosCurativas,
+            }}
+            sussurradorMental={{
+              disponivel: temSussurradorMentalAtivo,
+              gasto: sussurradorMentalGasto,
+              onUsar: usarSussurradorMental,
             }}
             temRepudiarInimigos={temRepudiarInimigos}
             temGolpesRadiantes={temGolpesRadiantes}

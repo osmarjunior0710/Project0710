@@ -175,6 +175,10 @@ interface AcaoPanelContentProps {
   maosCurativasGasto: boolean;
   dadosMaosCurativas: number;
   onUsarMaosCurativas: () => boolean;
+  /** Sussurrador Mental (Talento Selvagem, E7) — `false` = sem o talento. */
+  sussurradorMentalDisponivel: boolean;
+  sussurradorMentalGasto: boolean;
+  onUsarSussurradorMental: () => boolean;
   /** Falar com Animais - Traço de Gnomo (Gnomo do Bosque) — `false` =
    * não é essa sub-escolha. Grátis, não gasta Espaço de Magia (por
    * isso fica fora da lista genérica de "Usar Magia"). */
@@ -348,6 +352,9 @@ export default function AcaoPanelContent({
   maosCurativasGasto,
   dadosMaosCurativas,
   onUsarMaosCurativas,
+  sussurradorMentalDisponivel,
+  sussurradorMentalGasto,
+  onUsarSussurradorMental,
   falarComAnimaisGnomoDisponivel,
   usosFalarComAnimaisGnomoMaximo,
   usosFalarComAnimaisGnomoRestantes,
@@ -569,6 +576,14 @@ export default function AcaoPanelContent({
       confirmarAlvoCura: { onMeCurar: (total) => onAlterarPv(total) },
     });
     onEscolher('🙌 Mãos Curativas', 'Toque uma criatura — ela recupera o total mostrado em Pontos de Vida.');
+  }
+
+  function usarSussurradorMental() {
+    if (!onUsarSussurradorMental()) return;
+    onEscolher(
+      '🧠 Telepatia Limitada',
+      'Conexão telepática com 1 criatura vista a até 36m, por 1 hora enquanto ficarem a até 36m um do outro — precisa idioma em comum.',
+    );
   }
 
   function usarFalarComAnimaisGnomo() {
@@ -972,6 +987,30 @@ export default function AcaoPanelContent({
                 {maosCurativasGasto && (
                   <div className="label" style={{ marginTop: 6 }}>
                     já usado — descanse pra recuperar.
+                  </div>
+                )}
+              </>
+            )
+    ) },
+    { grupo: 'Talento Selvagem', no: (
+      sussurradorMentalDisponivel && (
+              <>
+                <div
+                  className={styles.row}
+                  style={sussurradorMentalGasto ? { opacity: 0.5, pointerEvents: 'none' } : undefined}
+                  onClick={usarSussurradorMental}
+                >
+                  <div className={styles.rowName}>🧠 Telepatia Limitada</div>
+                  {detalhesAtivo && (
+                    <div className={styles.rowDesc}>
+                      Escolha 1 criatura vista a até 36m e estabeleça conexão telepática por 1 hora, enquanto ficarem a
+                      até 36m um do outro — precisa idioma em comum. 1x — recupera no Descanso Curto ou Longo.
+                    </div>
+                  )}
+                </div>
+                {sussurradorMentalGasto && (
+                  <div className="label" style={{ marginTop: 6 }}>
+                    já usado — descanse (curto ou longo) pra recuperar.
                   </div>
                 )}
               </>
