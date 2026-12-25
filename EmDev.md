@@ -446,5 +446,15 @@ construída no foco que acabou de fechar — ver aprendizados/talentos/atributo-
   `npm test -- --run` (1107 testes), `npm run build` limpos. **Não testado visualmente no
   navegador** (sem ferramenta de browser nesta sessão).
 
-Próximo passo: Entrega 6 (Sussurrador Mental — conexão telepática) ou decidir com o Osmar se a
-tela de substituição de talento da Origem entra antes.
+Próximo passo: Entrega 6 (Sussurrador Mental — conexão telepática).
+
+**Decisão tomada (2026-12-25, aguardando este foco fechar pra virar foco novo):** identidade
+visual do app vai mudar — nada de pergaminho/couro medieval; rumo aprovado é fundo grafite sólido
+(tema escuro) + fundo quase-branco (tema claro), os DOIS com toggle pro jogador escolher, acento
+vermelho (tirado das próprias ilustrações de classe/espécie/origem que já existem — essas 38 artes
+continuam exatamente como estão), tipografia sans moderna (Sora testado) sem serifado/caixa alta/
+textura. Mockup aprovado pelo Osmar:
+https://claude.ai/artifact/VhgNGxmuP5sbRkEUNxcnLM — usar como referência ao abrir esse foco (chapéu
+Product Manager/UI Designer, seção 6 do CLAUDE.md) depois que os Talentos Selvagens fecharem.
+Reverte a decisão antiga "tema claro, sem dark" (`DECISOES-DESIGN.md` "Tema visual do app de
+verdade") — precisa atualizar aquele registro quando esse foco abrir de verdade.
