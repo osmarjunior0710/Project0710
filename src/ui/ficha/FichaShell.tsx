@@ -579,6 +579,8 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
   // Transe Destrutivo (Psiônico, Psicinético nível 6, E6c-f) — dura 10 minutos, encerramento manual
   // (mesmo caso de Mente Aguçada, ver `core/transeDestrutivo.ts`).
   const [transeDestrutivoAtivo, setTranseDestrutivoAtivo] = useState(personagemSalvo.transeDestrutivoAtivo ?? false);
+  // Ataque Furtivo (Ladino) — 1x por turno.
+  const [ataqueFurtivoUsadoTurno, setAtaqueFurtivoUsadoTurno] = useState(personagemSalvo.ataqueFurtivoUsadoTurno ?? false);
   const [apiceGolpesUsadoTurno, setApiceGolpesUsadoTurno] = useState(personagemSalvo.apiceGolpesUsadoTurno ?? false);
   const [passoDestrutivoAtivoTurno, setPassoDestrutivoAtivoTurno] = useState(personagemSalvo.passoDestrutivoAtivoTurno ?? false);
   const [resistenciaApiceElemental, setResistenciaApiceElemental] = useState<string | null>(
@@ -1763,6 +1765,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
     forcaVitalUsadaNoTurno,
     transeDestrutivoAtivo,
     apiceGolpesUsadoTurno,
+    ataqueFurtivoUsadoTurno,
     passoDestrutivoAtivoTurno,
     resistenciaApiceElemental,
     resplendorSagradoGasto,
@@ -1895,6 +1898,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
       forcaVitalUsadaNoTurno,
       transeDestrutivoAtivo,
       apiceGolpesUsadoTurno,
+      ataqueFurtivoUsadoTurno,
       passoDestrutivoAtivoTurno,
       resistenciaApiceElemental,
       resplendorSagradoGasto,
@@ -2318,6 +2322,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
     setGolpeDeEscudoUsadoTurno(false);
     setGolpeAtordoanteUsadoTurno(false);
     setApiceGolpesUsadoTurno(false);
+    setAtaqueFurtivoUsadoTurno(false);
     setPassoDestrutivoAtivoTurno(false);
     setForcaRevigoranteUsadaTurno(false);
     setEsmagadorUsadoTurno(false);
@@ -4297,6 +4302,11 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
             }}
             temRepudiarInimigos={temRepudiarInimigos}
             temGolpesRadiantes={temGolpesRadiantes}
+            ladino={{
+              nivel: classesAtual.find((c) => c.classe === 'Ladino')?.nivel ?? 0,
+              ataqueFurtivoUsadoTurno,
+              onUsarAtaqueFurtivo: () => setAtaqueFurtivoUsadoTurno(true),
+            }}
             apiceElemental={{
               disponivel: temApiceElemental(mongeEntry?.nivel ?? 0, mongeEntry?.subclasse),
               golpesUsadoTurno: apiceGolpesUsadoTurno,

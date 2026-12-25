@@ -306,7 +306,7 @@ export default function RollOverlay() {
                   const { onAcertou } = estado.confirmarAcerto!;
                   resolverDadoPsionico(true);
                   fechar();
-                  onAcertou({ critico: false });
+                  onAcertou({ critico: false, vantagem: estado.vantagem ?? null });
                 }}
               >
                 Rolar Dano
@@ -318,7 +318,7 @@ export default function RollOverlay() {
                 const { onAcertou } = estado.confirmarAcerto!;
                 resolverDadoPsionico(true);
                 fechar();
-                onAcertou({ critico: estado.critico === 'sucesso' });
+                onAcertou({ critico: estado.critico === 'sucesso', vantagem: estado.vantagem ?? null });
               }}
             >
               {estado.critico === 'sucesso'

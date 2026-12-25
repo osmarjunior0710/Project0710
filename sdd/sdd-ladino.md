@@ -296,7 +296,7 @@ Cada uma é publicada e testada sozinha, com teste automático e conferência em
 
 1. (feita) **Ladino na criação:** dados, textos, perícias, equipamento, idiomas, maestria, 20 níveis, entrada por multiclasse; entra no Char Multiclasse. As características aparecem com `[PH]` até ganharem mecânica.
 2. (feita, junto com a 1) **Especialização no nível 1:** passo novo na criação.
-3. **Ataque Furtivo:** linha na janela, com controle de uma vez por turno.
+3. (feita) **Ataque Furtivo:** linha na janela, com controle de uma vez por turno.
 4. **Ataque de Oportunidade rolando**, com Ataque Furtivo.
 5. **Ação Ardilosa e Mira Firme.**
 6. **Golpe Astuto completo:** níveis 5, 11 e 14.

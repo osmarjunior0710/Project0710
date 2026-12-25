@@ -5,6 +5,12 @@
 > nova sempre primeiro, nunca reordenar as antigas, sempre pelo menos
 > 1 linha em branco entre 2 entradas.
 
+## v202612_1832
+
+O Ataque Furtivo do Ladino funciona: ao acertar com arma de Acuidade ou à Distância, abre uma janela com ele.
+Com Vantagem já vem marcado; sem Vantagem, a janela lembra a regra do aliado; com Desvantagem ou depois de
+usado no turno, aparece apagado com o motivo. No crítico, os dados dele dobram.
+
 ## v202612_1813
 
 Botão ☀️/🌙 no topo, ao lado do perfil (na ficha e na tela inicial), pra trocar entre tema claro e escuro.

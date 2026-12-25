@@ -218,6 +218,7 @@ export function ataqueComArma(
       danoTipo: tipo,
       usouForca,
       corpoACorpo: !distancia,
+      acuidadeOuDistancia: acuidade || distancia,
       armaDeMonge,
     },
   };

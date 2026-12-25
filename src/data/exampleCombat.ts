@@ -71,5 +71,7 @@ export interface AtaqueInfo {
   /** `true` = Ataque Desarmado ou arma de Monge (`core/monge.ts`) — Golpe
    * Atordoante (Monge nível 5) só vale nesses ataques. */
   armaDeMonge?: boolean;
+  /** Arma com Acuidade ou à Distância (exigência do Ataque Furtivo do Ladino). */
+  acuidadeOuDistancia?: boolean;
 }
 

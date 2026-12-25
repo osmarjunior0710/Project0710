@@ -24,7 +24,7 @@ característica em `core/ladino.ts`, com `[PH]` até serem ligadas.
 - [x] **2b. Esqueleto do Ladrão** (pedido do Osmar: testar tudo no mesmo personagem 20): 5 IDs, textos e funções em
   `core/ladrao.ts`; Ladrão liberado; [PH] de subclasse no Perfil. **Regra pras próximas entregas:** nada do Ladino/Ladrão
   pode depender de um campo gravado só na criação ou no Level Up; ler sempre do nível e da subclasse, com valor padrão.
-- [ ] **3. Ataque Furtivo** na janela ao acertar: `ConfirmarAcerto.onAcertou` passa a dizer Vantagem/Desvantagem; controle
+- [x] **3. Ataque Furtivo** na janela ao acertar: `ConfirmarAcerto.onAcertou` passa a dizer Vantagem/Desvantagem; controle
   de 1x por turno em `useRef`; rótulo do dano deixa de escrever "+ Ápice" pra qualquer dado extra. Testar 2º e 3º golpe.
 - [ ] **4. Ataque de Oportunidade rolando** (todas as classes), com Ataque Furtivo e controle próprio.
 - [ ] **5. Ação Ardilosa e Mira Firme.**

@@ -79,9 +79,10 @@ export interface BonusExtraProvider {
 /** Decisão de acerto depois de um ataque. `critico: true` = 20 natural
  * (Acerto Crítico — dobra os dados de dano, ver `core/danoCritico.ts`).
  * Quem não se importa com crítico pode declarar `onAcertou: () => void`
- * mesmo — o argumento é opcional de ler. */
+ * mesmo — o argumento é opcional de ler. `vantagem` = como o d20 foi
+ * rolado de fato, inclusive a escolhida depois, no próprio popup. */
 export interface ConfirmarAcerto {
-  onAcertou: (info: { critico: boolean }) => void;
+  onAcertou: (info: { critico: boolean; vantagem: 'vantagem' | 'desvantagem' | null }) => void;
   onErrou: () => void;
 }
 

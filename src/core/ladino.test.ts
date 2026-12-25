@@ -7,7 +7,8 @@ import { calcularProficienciasFerramenta, ferramentasProficientes } from './calc
 import { armasParaMaestria, quantidadeMaestriaEmArma, trocasDeMaestriaPorDescanso } from './maestriaArma';
 import { niveisComASI, quantidadeEspecialistaNaCriacao } from './levelUp';
 import { gerarPersonagemTeste } from './geradorPersonagemTeste';
-import { dadosAtaqueFurtivoLadino, limiteEfeitosGolpeAstutoLadino, temEvasaoLadino, temGolpeDeSorteLadino } from './ladino';
+import { dadosAtaqueFurtivoLadino,
+  efeitoAtaqueFurtivoLadino, limiteEfeitosGolpeAstutoLadino, temEvasaoLadino, temGolpeDeSorteLadino } from './ladino';
 
 const classe = (nome: string) => classes.find((c) => c.nome === nome)!;
 
@@ -69,5 +70,29 @@ describe('Ladino — criação', () => {
     expect(new Set(p(6).periciasEspecialistaAtual).size).toBe(4);
     expect(p(1).selecao.linguas).toContain('Gíria dos Ladrões');
     expect(p(1).selecao.linguas).toHaveLength(5);
+  });
+});
+
+describe('linha do Ataque Furtivo ao acertar', () => {
+  const base = { nivelLadino: 9, acuidadeOuDistancia: true, vantagem: null, jaUsadoNoTurno: false } as const;
+  it('Vantagem: já vem marcada, com os dados do nível', () => {
+    const e = efeitoAtaqueFurtivoLadino({ ...base, vantagem: 'vantagem' })!;
+    expect(e.nome).toContain('+5d6');
+    expect(e.marcadoDeInicio).toBe(true);
+    expect(e.bloqueio).toBeUndefined();
+  });
+  it('jogada normal: liberada, desmarcada, lembrando do aliado', () => {
+    const e = efeitoAtaqueFurtivoLadino(base)!;
+    expect(e.marcadoDeInicio).toBe(false);
+    expect(e.bloqueio).toBeUndefined();
+    expect(e.descricao).toContain('aliado');
+  });
+  it('bloqueia com Desvantagem e no 2º uso do turno (mesmo com Vantagem)', () => {
+    expect(efeitoAtaqueFurtivoLadino({ ...base, vantagem: 'desvantagem' })!.bloqueio).toContain('Desvantagem');
+    expect(efeitoAtaqueFurtivoLadino({ ...base, vantagem: 'vantagem', jaUsadoNoTurno: true })!.bloqueio).toContain('Já usado');
+  });
+  it('borda: sem Ladino ou com arma que não serve, a linha não existe', () => {
+    expect(efeitoAtaqueFurtivoLadino({ ...base, nivelLadino: 0 })).toBeNull();
+    expect(efeitoAtaqueFurtivoLadino({ ...base, acuidadeOuDistancia: false })).toBeNull();
   });
 });

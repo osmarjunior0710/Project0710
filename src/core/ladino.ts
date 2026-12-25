@@ -4,15 +4,48 @@
 
 import { classeLadino } from '../data/rulesets/dnd2024/classeLadino';
 import { ID_CARACTERISTICA_CLASSE } from '../data/rulesets/dnd2024/idsCaracteristicasClasse';
+import type { EfeitoAoAcertar } from './efeitosAoAcertar';
 import { valorRecursoClasse } from './recursosClasse';
 
 function ladinoTem(nome: string, nivelLadino: number): boolean {
   return classeLadino.progressao.some((p) => p.nivel <= nivelLadino && p.caracteristicas.includes(nome));
 }
 
-/** Nº de d6 do Ataque Furtivo (0 = não é Ladino). [PH] [codeimplementation] — Entrega 3. */
+/** Nº de d6 do Ataque Furtivo (0 = não é Ladino). [codeimplementation] */
 export function dadosAtaqueFurtivoLadino(nivelLadino: number): number {
   return valorRecursoClasse(classeLadino, 'Ataque Furtivo', nivelLadino);
+}
+
+export const ID_ATAQUE_FURTIVO = 'ataque-furtivo';
+
+/** Linha do Ataque Furtivo na lista "ao acertar" (`null` = não aparece). O app sabe se a jogada teve Vantagem ou
+ * Desvantagem, mas não onde estão os aliados: na jogada normal a linha pergunta isso ao jogador.
+ * [codeimplementation] */
+export function efeitoAtaqueFurtivoLadino(p: {
+  nivelLadino: number;
+  acuidadeOuDistancia: boolean;
+  vantagem: 'vantagem' | 'desvantagem' | null;
+  jaUsadoNoTurno: boolean;
+}): EfeitoAoAcertar | null {
+  const dados = dadosAtaqueFurtivoLadino(p.nivelLadino);
+  if (dados === 0 || !p.acuidadeOuDistancia) return null;
+  const comVantagem = p.vantagem === 'vantagem';
+  return {
+    id: ID_ATAQUE_FURTIVO,
+    nome: `🗡 Ataque Furtivo (+${dados}d6)`,
+    origem: 'Ladino',
+    classe: 'Ladino',
+    descricao: comVantagem
+      ? 'Você rolou com Vantagem, então pode usar. Uma vez por turno.'
+      : 'Marque só se um aliado seu, que possa agir, estiver a até 1,5 m do alvo. Uma vez por turno.',
+    fase: 'dano',
+    bloqueio: p.jaUsadoNoTurno
+      ? 'Já usado neste turno.'
+      : p.vantagem === 'desvantagem'
+        ? 'Não dá pra usar: você rolou com Desvantagem.'
+        : undefined,
+    marcadoDeInicio: comVantagem,
+  };
 }
 
 /** Correr, Desengajar ou Esconder como Ação Bônus. [PH] [codeimplementation] — Entrega 5. */

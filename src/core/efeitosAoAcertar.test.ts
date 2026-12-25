@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
   focoDosMarcados,
   marcadosDaFase,
+  marcadosDeInicio,
   podeMarcarEfeito,
   proximoPassoDaFila,
   removerDaFila,
+  rotuloDosExtras,
   type EfeitoAoAcertar,
 } from './efeitosAoAcertar';
 
@@ -51,5 +53,23 @@ describe('fila de efeitos depois do dano', () => {
     fila = removerDaFila(fila, 'a');
     expect(proximoPassoDaFila(fila)).toEqual({ tipo: 'automatico', efeito: B });
     expect(proximoPassoDaFila(removerDaFila(fila, 'b'))).toEqual({ tipo: 'fim' });
+  });
+});
+
+describe('bloqueio, marcação inicial e rótulo', () => {
+  const bloqueado: EfeitoAoAcertar = { ...C, id: 'd', bloqueio: 'motivo', marcadoDeInicio: true };
+  const inicial: EfeitoAoAcertar = { ...C, id: 'e', marcadoDeInicio: true };
+  it('efeito bloqueado nunca marca, nem de início', () => {
+    expect(podeMarcarEfeito(bloqueado, [bloqueado], new Set(), 9)).toBe(false);
+    expect([...marcadosDeInicio([A, bloqueado, inicial])]).toEqual(['e']);
+  });
+  it('o título junta o nome de cada dado extra', () => {
+    expect(rotuloDosExtras([])).toBe('');
+    expect(
+      rotuloDosExtras([
+        { quantidade: 5, lados: 6, rotulo: 'Ataque Furtivo' },
+        { quantidade: 1, lados: 8, rotulo: 'Ápice' },
+      ]),
+    ).toBe(' + Ataque Furtivo + Ápice');
   });
 });

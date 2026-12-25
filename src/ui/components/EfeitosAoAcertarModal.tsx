@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { podeMarcarEfeito, type EfeitoAoAcertar } from '../../core/efeitosAoAcertar';
+import { corDoRecursoDaClasse } from '../../core/corRecursoClasse';
+import { marcadosDeInicio, podeMarcarEfeito, type EfeitoAoAcertar } from '../../core/efeitosAoAcertar';
 import styles from './TrocarArmaMaestria.module.css';
 
 interface EfeitosAoAcertarModalProps {
@@ -25,7 +26,7 @@ const ESTILO_TAG = {
  * elegível. Cada linha tem a tag de origem (Monge, Talento, Espécie...). Não fecha tocando fora: é uma
  * decisão que o jogador precisa ver (`CONVENCOES-UI.md`). Confirmar com nada marcado só segue o dano normal. */
 export default function EfeitosAoAcertarModal({ efeitos, focoRestante, onConfirmar }: EfeitosAoAcertarModalProps) {
-  const [marcados, setMarcados] = useState<ReadonlySet<string>>(new Set());
+  const [marcados, setMarcados] = useState<ReadonlySet<string>>(() => marcadosDeInicio(efeitos));
 
   function alternar(efeito: EfeitoAoAcertar) {
     if (!podeMarcarEfeito(efeito, efeitos, marcados, focoRestante)) return;
@@ -47,6 +48,7 @@ export default function EfeitosAoAcertarModal({ efeitos, focoRestante, onConfirm
         {efeitos.map((efeito) => {
           const marcado = marcados.has(efeito.id);
           const bloqueado = !podeMarcarEfeito(efeito, efeitos, marcados, focoRestante);
+          const cor = efeito.classe ? corDoRecursoDaClasse(efeito.classe) : null;
           return (
             <div
               key={efeito.id}
@@ -56,12 +58,18 @@ export default function EfeitosAoAcertarModal({ efeitos, focoRestante, onConfirm
             >
               <div className="opt-card-name">
                 {marcado ? '☑' : '☐'} {efeito.nome}
-                <span style={ESTILO_TAG}>{efeito.origem}</span>
+                <span
+                  style={
+                    cor
+                      ? { ...ESTILO_TAG, background: cor.hex, borderColor: cor.hex, color: '#1c1c1e' }
+                      : ESTILO_TAG
+                  }
+                >{efeito.origem}</span>
               </div>
               <div className="opt-card-desc">
-                {efeito.descricao}
+                {efeito.bloqueio ?? efeito.descricao}
                 {efeito.custoFoco ? ` Custo: ${efeito.custoFoco} Ponto de Foco.` : ''}
-                {bloqueado ? ' (Foco insuficiente.)' : ''}
+                {bloqueado && !efeito.bloqueio ? ' (Foco insuficiente.)' : ''}
               </div>
             </div>
           );

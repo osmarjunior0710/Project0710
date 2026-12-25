@@ -9,7 +9,7 @@ import type { MagiaFixaDeClasse } from '../../../core/magiasFixasDeClasse';
 import { resolverVantagem, fmtMod, type PericiaFinal } from '../../../core/calculoPersonagem';
 import type { ResumoConjuracaoPorClasse } from '../../../core/magiasPersonagem';
 import { danoComCritico, dadoExtraPerfurador } from '../../../core/danoCritico';
-import type { EfeitoAoAcertar } from '../../../core/efeitosAoAcertar';
+import { rotuloDosExtras, type DadoExtraDano, type EfeitoAoAcertar } from '../../../core/efeitosAoAcertar';
 import { useRoll } from '../../roll/RollContext';
 import { useUsarMagiaPainel } from './useUsarMagiaPainel';
 import TickPips from '../../components/TickPips';
@@ -27,14 +27,18 @@ import GruposDoPainel, { type BlocoPainel } from './GruposDoPainel';
 export interface PedidoEfeitosAoAcertar {
   efeitos: EfeitoAoAcertar[];
   critico: boolean;
-  rolarDano: (extras: { quantidade: number; lados: LadosDado }[], aoFecharDano: () => void) => void;
+  rolarDano: (extras: DadoExtraDano<LadosDado>[], aoFecharDano: () => void) => void;
   aoFinalizar?: () => void;
 }
 
 interface AcaoPanelContentProps {
   /** Efeitos "ao acertar" elegíveis pra esse ataque (lista antes do dano + fila depois). Vazio = fluxo
    * antigo (botões no popup de dano). `desarmado` libera os efeitos do Ataque Desarmado. */
-  efeitosAoAcertar: (ataque: AtaqueInfo, desarmado: boolean) => EfeitoAoAcertar[];
+  efeitosAoAcertar: (
+    ataque: AtaqueInfo,
+    desarmado: boolean,
+    vantagem: 'vantagem' | 'desvantagem' | null,
+  ) => EfeitoAoAcertar[];
   onPedirEfeitosAoAcertar: (pedido: PedidoEfeitosAoAcertar) => void;
   /** `SidePanel.open` do drawer — ver comentário em
    * `useUsarMagiaPainel.tsx` (reseta o picker de "Usar Magia" ao
@@ -609,7 +613,7 @@ export default function AcaoPanelContent({
       mod: ataque.modAcerto,
       explicacaoMod: ataque.explicacaoAcerto,
       confirmarAcerto: {
-        onAcertou: ({ critico }) => {
+        onAcertou: ({ critico, vantagem: vantagemRolada }) => {
           // O dado extra é automático (o jogador já renunciou à Vantagem); o EFEITO do Golpe Brutal é
           // "pode causar" → linha opcional da lista, junto dos demais efeitos "ao acertar".
           const efeitos: EfeitoAoAcertar[] = [
@@ -620,7 +624,7 @@ export default function AcaoPanelContent({
               descricao: 'Golpe Debilitador (Deslocamento do alvo −4,5m) ou Golpe Poderoso (empurra o alvo 4,5m).',
               fase: 'depois',
             },
-            ...efeitosAoAcertar(ataque, nome.endsWith('Ataque Desarmado')),
+            ...efeitosAoAcertar(ataque, nome.endsWith('Ataque Desarmado'), vantagemRolada),
           ];
           onPedirEfeitosAoAcertar({
             efeitos,
@@ -637,7 +641,7 @@ export default function AcaoPanelContent({
                 critico,
               );
               rolarDados({
-                label: `${nome} — Dano + Golpe Brutal${critico ? ' (Crítico)' : ''}`,
+                label: `${nome} — Dano + Golpe Brutal${rotuloDosExtras(extras)}${critico ? ' (Crítico)' : ''}`,
                 formula: dano.formula,
                 quantidade: dano.quantidade,
                 lados: ataque.danoLados,
@@ -704,11 +708,11 @@ export default function AcaoPanelContent({
       explicacaoMod: explicacaoAcertoComArmaSagrada,
       vantagem,
       confirmarAcerto: {
-        onAcertou: ({ critico }) => {
+        onAcertou: ({ critico, vantagem: vantagemRolada }) => {
           // Efeitos "ao acertar" em lista + fila (ver `core/efeitosAoAcertar.ts`).
-          const efeitos = efeitosAoAcertar(ataque, ehDanoDesarmado);
+          const efeitos = efeitosAoAcertar(ataque, ehDanoDesarmado, vantagemRolada);
           const rolarDanoComExtras = (
-            extras: { quantidade: number; lados: LadosDado }[],
+            extras: DadoExtraDano<LadosDado>[],
             fechamentoPadrao: Parameters<typeof rolarDados>[0]['confirmarFechamento'],
           ) => {
             const dano = danoComCritico(
@@ -722,7 +726,7 @@ export default function AcaoPanelContent({
               critico,
             );
             rolarDados({
-              label: `Dano — ${nome}${critico ? ' (Crítico)' : ''}${golpesRadiantesAtivo ? ' + Golpes Radiantes' : ''}${extras.length ? ' + Ápice' : ''}`,
+              label: `Dano — ${nome}${critico ? ' (Crítico)' : ''}${golpesRadiantesAtivo ? ' + Golpes Radiantes' : ''}${rotuloDosExtras(extras)}`,
               formula: dano.formula,
               quantidade: dano.quantidade,
               lados: ataque.danoLados,

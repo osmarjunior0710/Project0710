@@ -474,6 +474,8 @@ export interface PersonagemSalvo {
   /** `true` = Golpes Potencializados do Ápice Elemental (Monge/Elementos nível 17) já usado NESTE
    * turno — reseta no Fim do Turno. */
   apiceGolpesUsadoTurno?: boolean;
+  /** Ataque Furtivo (Ladino) já usado neste turno — reseta no Fim do Turno. */
+  ataqueFurtivoUsadoTurno?: boolean;
   /** `true` = Passo Destrutivo (Ápice Elemental, nível 17) ligado NESTE turno (usou o Passo do
    * Vento com a Sintonia ativa) — reseta no Fim do Turno. */
   passoDestrutivoAtivoTurno?: boolean;

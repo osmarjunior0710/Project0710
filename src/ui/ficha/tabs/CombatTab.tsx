@@ -88,7 +88,10 @@ import {
   proximoPassoDaFila,
   removerDaFila,
   type EfeitoAoAcertar,
+  rotuloDosExtras,
+  type DadoExtraDano,
 } from '../../../core/efeitosAoAcertar';
+import { dadosAtaqueFurtivoLadino, efeitoAtaqueFurtivoLadino, ID_ATAQUE_FURTIVO } from '../../../core/ladino';
 import EscolherEfeitoModal, { type PedidoEscolhaDeEfeito } from '../../components/EscolherEfeitoModal';
 import AtivarEfeitoModal from '../../components/AtivarEfeitoModal';
 import BonusPanelContent from '../combat/BonusPanelContent';
@@ -430,6 +433,8 @@ interface CombatTabProps {
   /** Defesa Superior (Monge nível 18) — card com Ativar (3 Foco)/Encerrar. */
   /** Sintonia Elemental (Monge/Elementos nível 3) — card com Ativar (1 Foco)/Encerrar. */
   /** Ápice Elemental (Monge/Elementos nível 17) — Golpes Potencializados (1x por turno). */
+  /** Ladino — `nivel` 0 = não tem a classe (ver `core/ladino.ts`). */
+  ladino: { nivel: number; ataqueFurtivoUsadoTurno: boolean; onUsarAtaqueFurtivo: () => void };
   apiceElemental: {
     disponivel: boolean;
     golpesUsadoTurno: boolean;
@@ -978,6 +983,7 @@ export default function CombatTab({
   temRepudiarInimigos,
   temGolpesRadiantes,
   apiceElemental,
+  ladino,
   sintoniaElemental,
   defesaSuperior,
   defesaPsionica,
@@ -1959,8 +1965,8 @@ export default function CombatTab({
       explicacaoMod: ataqueBonus.info.explicacaoAcerto,
       vantagem: desvantagemForcaDestreza ? 'desvantagem' : undefined,
       confirmarAcerto: {
-        onAcertou: ({ critico }) =>
-          aoAcertarAtaqueSimples({ rotulo: 'Mão Secundária', nome: ataqueBonus.nome, info: ataqueBonus.info, critico, armaPrincipal: false }),
+        onAcertou: ({ critico, vantagem }) =>
+          aoAcertarAtaqueSimples({ rotulo: 'Mão Secundária', nome: ataqueBonus.nome, info: ataqueBonus.info, critico, vantagem, armaPrincipal: false }),
         onErrou: () => {},
       },
     });
@@ -2090,12 +2096,12 @@ export default function CombatTab({
       explicacaoMod: ataqueTorrente.info.explicacaoAcerto,
       vantagem: desvantagemForcaDestreza ? 'desvantagem' : undefined,
       confirmarAcerto: {
-        onAcertou: ({ critico }) => {
+        onAcertou: ({ critico, vantagem }) => {
           const continuar = () => {
             setAtaquesTorrenteFeitos(numero);
             if (numero < total) rolarAtaqueTorrente(numero + 1, total);
           };
-          const rolarDanoTorrente = (extras: { quantidade: number; lados: LadosDado }[], aoFecharDano: () => void) => {
+          const rolarDanoTorrente = (extras: DadoExtraDano<LadosDado>[], aoFecharDano: () => void) => {
             const dano = danoComCritico(
               {
                 quantidade: ataqueTorrente.info.danoQuantidade,
@@ -2106,7 +2112,7 @@ export default function CombatTab({
               critico,
             );
             rolarDados({
-              label: `Dano — ${ataqueTorrente.nome} (Torrente de Golpes)${critico ? ' (Crítico)' : ''}${extras.length ? ' + Ápice' : ''} (${numero}/${total})`,
+              label: `Dano — ${ataqueTorrente.nome} (Torrente de Golpes)${critico ? ' (Crítico)' : ''}${rotuloDosExtras(extras)} (${numero}/${total})`,
               formula: dano.formula,
               quantidade: dano.quantidade,
               gruposExtras: dano.gruposExtras as { quantidade: number; lados: LadosDado }[] | undefined,
@@ -2117,7 +2123,7 @@ export default function CombatTab({
               confirmarFechamento: { aoTocar: aoFecharDano },
             });
           };
-          const efeitos = efeitosAoAcertar(ataqueTorrente.info, true);
+          const efeitos = efeitosAoAcertar(ataqueTorrente.info, true, vantagem);
           if (efeitos.length === 0) {
             rolarDanoTorrente([], continuar);
             return;
@@ -2146,8 +2152,8 @@ export default function CombatTab({
       explicacaoMod: cortarAtaque.info.explicacaoAcerto,
       vantagem: desvantagemForcaDestreza ? 'desvantagem' : undefined,
       confirmarAcerto: {
-        onAcertou: ({ critico }) =>
-          aoAcertarAtaqueSimples({ rotulo: 'Cortar', nome: cortarAtaque.nome, info: cortarAtaque.info, critico, armaPrincipal: true }),
+        onAcertou: ({ critico, vantagem }) =>
+          aoAcertarAtaqueSimples({ rotulo: 'Cortar', nome: cortarAtaque.nome, info: cortarAtaque.info, critico, vantagem, armaPrincipal: true }),
         onErrou: () => {},
       },
     });
@@ -2281,6 +2287,12 @@ export default function CombatTab({
   }
 
   // ===== Efeitos "ao acertar" em lista + fila (core/efeitosAoAcertar.ts, EmDev.md) =====
+  // Ataque Furtivo (Ladino): 1x por turno somando Ação, Mão Secundária e ataques encadeados. Ref pelo mesmo motivo
+  // do Ápice acima.
+  const ataqueFurtivoUsadoRef = useRef(ladino.ataqueFurtivoUsadoTurno);
+  useEffect(() => {
+    ataqueFurtivoUsadoRef.current = ladino.ataqueFurtivoUsadoTurno;
+  }, [ladino.ataqueFurtivoUsadoTurno]);
   // Foco restante sempre atual (o 2º/3º ataque da Torrente nasce de dentro do callback do 1º, com closure velha).
   const focoRestanteRef = useRef(pontosDeFocoRestantes);
   focoRestanteRef.current = pontosDeFocoRestantes;
@@ -2328,8 +2340,20 @@ export default function CombatTab({
 
   /** Efeitos "ao acertar" elegíveis pra esse ataque (vazio = nenhum → segue o fluxo antigo/normal).
    * `desarmado` libera os efeitos do Ataque Desarmado (tipo de dano e Ápice). */
-  function efeitosAoAcertar(ataque: AtaqueInfo, desarmado: boolean, armaPrincipal = true): EfeitoAoAcertar[] {
+  function efeitosAoAcertar(
+    ataque: AtaqueInfo,
+    desarmado: boolean,
+    vantagem: 'vantagem' | 'desvantagem' | null,
+    armaPrincipal = true,
+  ): EfeitoAoAcertar[] {
     const lista: EfeitoAoAcertar[] = [];
+    const furtivo = efeitoAtaqueFurtivoLadino({
+      nivelLadino: ladino.nivel,
+      acuidadeOuDistancia: ataque.acuidadeOuDistancia ?? false,
+      vantagem,
+      jaUsadoNoTurno: ataqueFurtivoUsadoRef.current,
+    });
+    if (furtivo) lista.push(furtivo);
     if (desarmado && apiceGolpesDisponivelAgora()) {
       lista.push({
         id: 'apice',
@@ -2434,9 +2458,9 @@ export default function CombatTab({
   /** Fluxo "ao acertar" dos ataques simples (Mão Secundária, Cortar): lista de efeitos → dano (com os extras da
    * fase 'dano') → fila. Sem nenhum efeito elegível rola o dano direto. `armaPrincipal` = false na Mão Secundária
    * (Raízes e Arma Sagrada valem só pra arma principal). */
-  function aoAcertarAtaqueSimples(p: { rotulo: string; nome: string; info: AtaqueInfo; critico: boolean; armaPrincipal: boolean }) {
+  function aoAcertarAtaqueSimples(p: { rotulo: string; nome: string; info: AtaqueInfo; critico: boolean; vantagem: 'vantagem' | 'desvantagem' | null; armaPrincipal: boolean }) {
     const desarmado = p.nome.endsWith('Ataque Desarmado');
-    const rolarDano = (extras: { quantidade: number; lados: LadosDado }[], aoFecharDano: () => void) => {
+    const rolarDano = (extras: DadoExtraDano<LadosDado>[], aoFecharDano: () => void) => {
       const dano = danoComCritico(
         {
           quantidade: p.info.danoQuantidade,
@@ -2448,7 +2472,7 @@ export default function CombatTab({
         p.critico,
       );
       rolarDados({
-        label: `Dano — ${p.nome} (${p.rotulo})${p.critico ? ' (Crítico)' : ''}${extras.length ? ' + Ápice' : ''}`,
+        label: `Dano — ${p.nome} (${p.rotulo})${p.critico ? ' (Crítico)' : ''}${rotuloDosExtras(extras)}`,
         formula: dano.formula,
         quantidade: dano.quantidade,
         gruposExtras: dano.gruposExtras as { quantidade: number; lados: LadosDado }[] | undefined,
@@ -2459,7 +2483,7 @@ export default function CombatTab({
         confirmarFechamento: { aoTocar: aoFecharDano },
       });
     };
-    const efeitos = efeitosAoAcertar(p.info, desarmado, p.armaPrincipal);
+    const efeitos = efeitosAoAcertar(p.info, desarmado, p.vantagem, p.armaPrincipal);
     if (efeitos.length === 0) {
       rolarDano([], () => {});
       return;
@@ -2474,12 +2498,17 @@ export default function CombatTab({
       aoConfirmar: (ids) => {
         setListaAoAcertar(null);
         const marcados = new Set(ids);
-        const extras: { quantidade: number; lados: LadosDado }[] = [];
+        const extras: DadoExtraDano<LadosDado>[] = [];
         if (marcados.has('apice') && apiceGolpesDisponivelAgora()) {
           apiceGolpesUsadoRef.current = true;
           apiceElemental.onUsarGolpes();
-          extras.push({ quantidade: 1, lados: ladosArtesMarciaisMonge as LadosDado });
+          extras.push({ quantidade: 1, lados: ladosArtesMarciaisMonge as LadosDado, rotulo: 'Ápice' });
           setFeedback('➕ Ápice Elemental — o dado extra já entrou na rolagem de dano.');
+        }
+        if (marcados.has(ID_ATAQUE_FURTIVO) && !ataqueFurtivoUsadoRef.current) {
+          ataqueFurtivoUsadoRef.current = true;
+          ladino.onUsarAtaqueFurtivo();
+          extras.push({ quantidade: dadosAtaqueFurtivoLadino(ladino.nivel), lados: 6, rotulo: 'Ataque Furtivo' });
         }
         const fila = marcadosDaFase(pedido.efeitos, marcados, 'depois');
         pedido.rolarDano(extras, () => rodarFilaAoAcertar(fila, pedido.aoFinalizar));
