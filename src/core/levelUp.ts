@@ -204,7 +204,7 @@ export function caracteristicasSubclasseAcumuladas(nomeSubclasse: string | null,
   return todasCaracteristicasSubclasse
     .filter((c) => c.subclasse === nomeSubclasse && c.nivel <= nivelAtual)
     .sort((a, b) => a.nivel - b.nivel)
-    .map((c) => ({ nome: c.nome, descricao: c.descricao }));
+    .map((c) => ({ nome: c.nome, descricao: c.descricao, statusImplementacao: c.statusImplementacao }));
 }
 
 /** Característica(s) de subclasse desbloqueada(s) EXATAMENTE no nível

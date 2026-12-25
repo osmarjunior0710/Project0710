@@ -155,7 +155,10 @@ export default function PerfilTab({
               )}
               {caracteristicasDaSubclasse.map((c) => (
                 <div key={c.nome} className="opt-card" style={{ cursor: 'default' }}>
-                  <div className="opt-card-name">{c.nome}</div>
+                  <div className="opt-card-name">
+                    {ehPlaceholder(c.statusImplementacao) && <span style={{ color: 'var(--warn)' }}>[PH] </span>}
+                    {c.nome}
+                  </div>
                   <div className="opt-card-desc">{c.descricao}</div>
                 </div>
               ))}

@@ -57,7 +57,7 @@ const CLASSES_DO_CHAR_MULTICLASSE: { classe: string; subclasse: string | null }[
   { classe: 'Bardo', subclasse: 'Colégio do Conhecimento' },
   { classe: 'Bruxo', subclasse: 'Patrono Ínfero' },
   { classe: 'Guerreiro', subclasse: null },
-  { classe: 'Ladino', subclasse: null },
+  { classe: 'Ladino', subclasse: 'Ladrão' },
   { classe: 'Mago', subclasse: 'Evocador' },
   { classe: 'Monge', subclasse: 'Combatente dos Elementos' },
   { classe: 'Paladino', subclasse: 'Juramento da Devoção' },

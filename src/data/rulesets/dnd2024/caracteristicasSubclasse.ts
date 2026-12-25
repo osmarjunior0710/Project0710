@@ -612,4 +612,56 @@ export const caracteristicasSubclasse: CaracteristicaSubclasse[] = [
     tipoAcao: 'Passiva / Estática',
     statusImplementacao: 'codeimplementation',
   },
+  // Ladino — Ladrão (sdd/sdd-ladino.md). "Mão Leve" vinha com legendas de margem ("Subclasse Assassino"/"Subclasse
+  // Ladrão") coladas no meio do texto — cortadas, conferido contra o Livro do Jogador (Cap. 3).
+  {
+    classe: 'Ladino',
+    subclasse: 'Ladrão',
+    nivel: 3,
+    nome: 'Andarilho de Telhados',
+    descricao:
+      'Você treinou para entrar em lugares especialmente difíceis de alcançar, concedendo-lhe esses benefícios. Escalador. Você adquire um Deslocamento de Escalada igual ao seu Deslocamento. Saltador. Você pode determinar sua distância de salto usando sua Destreza em vez de sua Força.',
+    tipoAcao: 'Passiva / Estática',
+    statusImplementacao: 'placeholder-codeimplementation',
+  },
+  {
+    classe: 'Ladino',
+    subclasse: 'Ladrão',
+    nivel: 3,
+    nome: 'Mão Leve',
+    descricao:
+      'Como uma Ação Bônus, você pode executar uma das seguintes coisas. Prestidigitação. Realize um teste de Destreza (Prestidigitação) para abrir uma fechadura ou desarmar uma armadilha com Ferramentas de Ladrão, ou para roubar um bolso. Usar Objeto. Execute a ação Usar Objeto ou a ação Usar Magia para utilizar um item mágico que exija essa ação.',
+    tipoAcao: 'Ação Bônus',
+    statusImplementacao: 'placeholder-codeimplementation',
+  },
+  {
+    classe: 'Ladino',
+    subclasse: 'Ladrão',
+    nivel: 9,
+    nome: 'Furtividade Suprema',
+    descricao:
+      'Você adquire a seguinte opção de Golpe Astuto. Ataque Escondido (Custo: 1d6). Se você tem a condição Invisível da ação Esconder, este ataque não encerra essa condição se você encerrar seu turno atrás da Cobertura de Três Quartos ou Cobertura Total.',
+    tipoAcao: 'Passiva / Estática',
+    statusImplementacao: 'placeholder-codeimplementation',
+  },
+  {
+    classe: 'Ladino',
+    subclasse: 'Ladrão',
+    nivel: 13,
+    nome: 'Usar Dispositivo Mágico',
+    descricao:
+      'Você aprendeu a maximizar o uso de itens mágicos, concedendo-lhe os seguintes benefícios. Sintonização. Você pode sintonizar até quatro itens mágicos ao mesmo tempo. Cargas. Sempre que você usar uma propriedade de item mágico que gaste cargas, jogue 1d6. Em um resultado de 6, você usa a propriedade sem gastar as cargas. Pergaminhos. Você pode usar qualquer Pergaminho Mágico usando Inteligência como seu atributo de conjuração para a magia. Se a magia for um truque ou uma magia de 1º círculo, você pode conjurá-la de forma confiável. Se o pergaminho possuir uma magia de círculo superior, você deve primeiro ser bem-sucedido em um teste de Inteligência (Arcanismo) (CD 10 mais o círculo da magia). Em caso de sucesso, você conjura a magia do pergaminho. Se falhar, o pergaminho se desintegra.',
+    tipoAcao: 'Passiva / Estática',
+    statusImplementacao: 'placeholder-codeimplementation',
+  },
+  {
+    classe: 'Ladino',
+    subclasse: 'Ladrão',
+    nivel: 17,
+    nome: 'Reflexos de Ladrão',
+    descricao:
+      'Você é habilidoso em emboscadas e rápida fuga do perigo. Em combate, você realiza dois turnos na primeira rodada: o primeiro conforme sua Iniciativa normal e o segundo em sua Iniciativa menos 10.',
+    tipoAcao: 'Passiva / Estática',
+    statusImplementacao: 'placeholder-codeimplementation',
+  },
 ];

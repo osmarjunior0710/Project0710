@@ -5,6 +5,12 @@
 > nova sempre primeiro, nunca reordenar as antigas, sempre pelo menos
 > 1 linha em branco entre 2 entradas.
 
+## v202612_1703
+
+O Ladrão já pode ser escolhido como subclasse do Ladino (no nível 3, no gerador de teste e no Char
+Multiclasse). As 5 características dele aparecem no Perfil com o texto do livro e [PH], porque ainda não
+fazem nada: um Ladino 20 criado agora vai ganhando cada uma conforme ela for publicada, sem precisar recriar.
+
 ## v202612_1620
 
 O Ladino já pode ser criado, do nível 1 ao 20, sozinho ou como segunda classe. Ele escolhe 2 perícias de

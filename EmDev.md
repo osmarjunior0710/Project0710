@@ -21,6 +21,9 @@ característica em `core/ladino.ts`, com `[PH]` até serem ligadas.
 - [x] **1. Ladino na criação** + **2. Especialização no nível 1** (publicadas juntas: só a 1 criaria Ladinos sem a
   Especialização pra sempre). Dados em `classeLadino.ts`; passo `EspecializacaoStep`; `ferramentasFixas` na criação e na
   entrada por multiclasse; idioma na entrada por multiclasse; troca de Maestria por descanso conforme a classe.
+- [x] **2b. Esqueleto do Ladrão** (pedido do Osmar: testar tudo no mesmo personagem 20): 5 IDs, textos e funções em
+  `core/ladrao.ts`; Ladrão liberado; [PH] de subclasse no Perfil. **Regra pras próximas entregas:** nada do Ladino/Ladrão
+  pode depender de um campo gravado só na criação ou no Level Up; ler sempre do nível e da subclasse, com valor padrão.
 - [ ] **3. Ataque Furtivo** na janela ao acertar: `ConfirmarAcerto.onAcertou` passa a dizer Vantagem/Desvantagem; controle
   de 1x por turno em `useRef`; rótulo do dano deixa de escrever "+ Ápice" pra qualquer dado extra. Testar 2º e 3º golpe.
 - [ ] **4. Ataque de Oportunidade rolando** (todas as classes), com Ataque Furtivo e controle próprio.
@@ -29,8 +32,7 @@ característica em `core/ladino.ts`, com `[PH]` até serem ligadas.
 - [ ] **7. Esquiva Sobrenatural e Evasão.**
 - [ ] **8. Talento Confiável, Mente Escorregadia e Elusivo.**
 - [ ] **9. Golpe de Sorte** (entra em `core/recursosVisiveis.ts`).
-- [ ] **10. Ladrão nível 3**: Andarilho de Telhados e Mão Leve; trocar `null` por Ladrão no Char Multiclasse. Decidir como um
-  Ladino que passou do nível 3 antes desta entrega escolhe a subclasse (hoje ela só é oferecida ao subir pro 3).
+- [ ] **10. Ladrão nível 3**: Andarilho de Telhados e Mão Leve (a escolha da subclasse já funciona, ver 2b).
 - [ ] **11. Ladrão níveis 9 e 17**: Furtividade Suprema e Reflexos de Ladrão.
 - [ ] **12. Ladrão nível 13**: Usar Dispositivo Mágico — o Osmar decide o tamanho quando chegar aqui.
 

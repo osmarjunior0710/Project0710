@@ -51,6 +51,12 @@ export const ID_CARACTERISTICA_SUBCLASSE = {
   campoDeRebatimento: 'Campo de Rebatimento',
   esmagamentoTelecineticoAprimorado: 'Esmagamento Telecinético Aprimorado',
   telecineseIntensificada: 'Telecinese Intensificada',
+  // Ladino — Ladrão (funções em `core/ladrao.ts`)
+  andarilhoDeTelhados: 'Andarilho de Telhados',
+  maoLeve: 'Mão Leve',
+  furtividadeSuprema: 'Furtividade Suprema',
+  usarDispositivoMagico: 'Usar Dispositivo Mágico',
+  reflexosDeLadrao: 'Reflexos de Ladrão',
 } as const;
 
 export type IdCaracteristicaSubclasse = keyof typeof ID_CARACTERISTICA_SUBCLASSE;
