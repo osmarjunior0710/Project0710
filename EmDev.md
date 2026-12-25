@@ -36,13 +36,23 @@ dark" (`DECISOES-DESIGN.md` "Tema visual do app de verdade").
   Preferências — nenhum problema de contraste achado. `.btn-psionico`/`.opt-card-psionico`
   (cor hardcoded, não token) ficaram de fora desta entrega — ver item de acerto fino.
   `npx tsc -b`, `npm test -- --run` (1107 testes), `npm run build` limpos.
-- [ ] **Entrega 2 — tema claro + toggle**: segundo conjunto de tokens (claro), switch no
-  menu do avatar (`AvatarMenu.tsx`, junto com "Dado 3D"/"Modo de Teste") pra alternar,
-  persistido por aparelho via `localStorage` (mesmo padrão do Dado 3D em `RollContext.tsx`).
-- [ ] **Entrega 3 — acerto fino pós-teste no celular**: corrigir contraste que não ficar
-  legível nos 2 temas; revisar cores hoje fixas no código (ex.: `.btn-psionico` usa hex
-  direto, não token) — decidir se migram pra token ou ficam como exceção de classe;
-  atualizar `DECISOES-DESIGN.md` ("Tema visual do app de verdade") e `CONVENCOES-UI.md`
-  ("Cores de botão", hoje diz "Azul é o padrão") com a decisão formal.
+- [x] **Entrega 2 — tema claro + toggle**: bloco `:root[data-tema='claro']` em
+  `index.css` restaura os tons claros originais (`--panel: #fff`, `--line: #c7c7c2` etc.) —
+  acento vermelho e "tinta" de card continuam os MESMOS nos 2 temas, só o fundo solto troca.
+  `core/temaApp.ts` (`localStorage`, mesmo padrão de `houseRules.ts`) + `useTemaApp()`
+  (mesmo padrão de `useHouseRules`) aplicam `document.documentElement.dataset.tema`; switch
+  "🎨 Tema claro" no `AvatarMenu`. `App.tsx` aplica a preferência salva ao montar, pra
+  Home/Login/Wizard (fora da Ficha, onde fica o switch) também respeitarem. **Testado com
+  navegador de verdade**: toggle ao vivo dentro da Ficha (Combate), e Home/Wizard carregando
+  direto já no tema salvo — sem precisar passar pela Ficha primeiro. Também conferido
+  768px (tablet).
+- [x] **Entrega 3 — acerto fino**: `.btn-psionico`/`.opt-card-psionico` (hex direto, não
+  token) conferidos — sempre aparecem dentro de um `.card`/painel com `background:
+  var(--panel)` (claro nos 2 temas), então o contraste já funciona sem mudança; ficam como
+  exceção de classe documentada, não token. `DECISOES-DESIGN.md` ("Tema visual do app de
+  verdade") e `CONVENCOES-UI.md` ("Cores de botão") atualizados com a decisão formal
+  (vermelho é o novo padrão, era azul). `npx tsc -b`, `npm test -- --run` (1107 testes),
+  `npm run build` limpos.
 
-Próximo passo: Entrega 2 (tema claro + toggle).
+**Foco "Identidade visual" completo — as 3 entregas fechadas.** Pronto pra fechar o foco
+(seção 6.4 do CLAUDE.md) quando o Osmar confirmar depois de testar no celular.

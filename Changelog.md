@@ -5,6 +5,12 @@
 > nova sempre primeiro, nunca reordenar as antigas, sempre pelo menos
 > 1 linha em branco entre 2 entradas.
 
+## v202612_1528
+
+Agora dá pra trocar entre tema escuro (grafite) e tema claro — toque no avatar (canto
+superior direito da ficha) → "🎨 Tema claro". A escolha fica salva no aparelho e vale em
+toda tela do app, não só na ficha.
+
 ## v202612_1453
 
 Primeira entrega da nova identidade visual: o app inteiro mudou de fundo claro/monoespaçado pra

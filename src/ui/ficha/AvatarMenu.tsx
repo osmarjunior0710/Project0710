@@ -30,6 +30,10 @@ interface AvatarMenuProps {
   niveisComSnapshot: number[];
   nivelAtualSnapshot: number;
   onRestaurarNivel: (nivel: number) => void;
+  /** Tema visual do app (grafite escuro/claro) — preferência de
+   * aparelho, ver `core/temaApp.ts`. */
+  temaClaro: boolean;
+  onAlternarTema: () => void;
 }
 
 /** Avatar no canto superior direito da Ficha — toque abre um menu
@@ -47,6 +51,8 @@ export default function AvatarMenu({
   niveisComSnapshot,
   nivelAtualSnapshot,
   onRestaurarNivel,
+  temaClaro,
+  onAlternarTema,
 }: AvatarMenuProps) {
   const [aberto, setAberto] = useState(false);
   const [houseRulesAberto, setHouseRulesAberto] = useState(false);
@@ -81,6 +87,13 @@ export default function AvatarMenu({
       desc: 'Todo d20 sai fixo em 1, 10, 20 (em sequência) — dano continua de verdade. Desliga sozinho ao recarregar a página.',
       valor: modoTeste,
       onToggle: alternarModoTeste,
+      desabilitado: false,
+    },
+    {
+      label: '🎨 Tema claro',
+      desc: 'Troca o fundo grafite escuro por um fundo claro — os cards e o acento continuam os mesmos.',
+      valor: temaClaro,
+      onToggle: onAlternarTema,
       desabilitado: false,
     },
   ];

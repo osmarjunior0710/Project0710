@@ -10,6 +10,7 @@ import { armazenamentoPersonagens, type PersonagemSalvo } from '../../core/armaz
 import { garantirPersonagemDemo, ID_PERSONAGEM_DEMO } from '../../core/personagemDemo';
 import { useColapsavel } from '../hooks/useColapsavel';
 import { useHouseRules } from './hooks/useHouseRules';
+import { useTemaApp } from './hooks/useTemaApp';
 import { usePreferenciasPillsMagia } from './hooks/usePreferenciasPillsMagia';
 import { useAutosavePersonagem } from './hooks/useAutosavePersonagem';
 import { recursoContado, recursoFlagUnica } from './hooks/recursoGasto';
@@ -829,6 +830,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
   );
   const [itensDetalhados, setItensDetalhados] = useColapsavel('itens-detalhados', false);
   const { regras: houseRules, alternar: alternarHouseRule } = useHouseRules();
+  const { tema: temaApp, alternar: alternarTemaApp } = useTemaApp();
   const pesoAtivo = houseRules.pesoMochila;
   const { preferencias: preferenciasPillsMagia, alternar: alternarPillMagia } = usePreferenciasPillsMagia();
 
@@ -3892,6 +3894,8 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
             .sort((a, b) => a - b)}
           nivelAtualSnapshot={nivelTotalAtual}
           onRestaurarNivel={restaurarSnapshotNivel}
+          temaClaro={temaApp === 'claro'}
+          onAlternarTema={alternarTemaApp}
         />
       </div>
 

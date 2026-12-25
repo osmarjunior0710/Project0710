@@ -34,9 +34,10 @@
 azul/destacado e "Gastar 1 Dado de Energia" cinza/parecendo desativado, quando as duas eram opções
 igualmente válidas.)
 
-- **Azul (`.btn-primary`)** é o botão padrão de qualquer ação comum — "o botão que a gente sempre
+- **Vermelho (`.btn-primary`, era azul antes da identidade visual "grafite" de 2026-12 — ver
+  `DECISOES-DESIGN.md`)** é o botão padrão de qualquer ação comum — "o botão que a gente sempre
   usa". Não é reservado pra "opção recomendada"; não deixe uma opção válida parecer secundária só
-  por estar do lado de um botão azul.
+  por estar do lado de um botão vermelho.
 - **Cinza médio, borda contínua (`.btn` comum)** = fechar/cancelar/dispensar.
 - **Cinza claro, borda serrilhada (`.btn-disabled`, ganhou `border-style: dashed` nesta data)** =
   desativado (sem recurso suficiente, pré-requisito não cumprido).

@@ -113,18 +113,37 @@ do nosso código (achado depois de investigar a sombra do dado 3D
 "sumindo" sem nenhuma mudança nossa relacionada — o valor já resolvia
 certo por trás dos panos, só não estava explícito).
 
-## Tema visual do app de verdade (React): light, não dark
+## Identidade visual "grafite" (2026-12) — substitui o light/monocromático antigo
 
-**Decisão:** o app em React usa paleta **clara** (fundo claro, texto
-escuro), ainda monocromática/cinza — diferente do dark do wireframe
-HTML (`wireframe-app-rpg-v2.html`, que é dark de propósito só pra
-simular "protótipo neutro"). Facilita revisar texto/leitura durante o
-desenvolvimento.
+**Decisão:** o app tem fundo **grafite escuro sólido** por padrão (`--bg: #15161a`,
+sem textura), cards claros por cima (`--panel`/`--panel2`), acento **vermelho**
+(`--accent: #e2362a`, era azul) tirado das próprias ilustrações de classe/espécie/
+origem já existentes (essas 38 artes continuam exatamente como estão), e fonte
+**Sora** (era `Courier New`). Tem **tema claro como alternativa**, com toggle
+("🎨 Tema claro" no menu do avatar, `useTemaApp`/`core/temaApp.ts`) — preferência
+salva por aparelho (`localStorage`), aplicada via `document.documentElement.dataset
+.tema` e `:root[data-tema='claro']` em `src/index.css`. Acento vermelho e "tinta" de
+texto dentro de card são os MESMOS nos 2 temas — só o fundo da página e o que corre
+solto nele (`--text-on-bg*`) trocam.
 
-**Pendência conhecida:** a direção visual "RPGzística" de verdade
-(tipografia old-school, paleta dourado/bronze, textura) continua
-adiada — light aqui não é a decisão final de identidade visual. Quando
-a direção visual entrar, esse tema muda de novo.
+**Mockup de referência (aprovado antes da implementação):**
+https://claude.ai/artifact/VhgNGxmuP5sbRkEUNxcnLM
+
+**Padrão técnico pra texto solto vs. texto dentro de card:** o app usava 1 único par
+bg/texto pra tudo (funcionava enquanto bg e card eram os dois claros). Com bg escuro
++ card claro, texto solto direto no fundo (`.label`/`.section-title`/`.tag`/`.back`)
+precisa de tom diferente do texto dentro de `.box`/`.box-solid`. Resolvido só com
+CSS, sem mudar nenhum componente React: `.box`/`.box-solid` setam `background: var(
+--panel); color: var(--text)` (cascata cobre tudo dentro), e os elementos "soltos"
+usam um 2º par de tokens (`--text-on-bg`/`-dim`/`-faint`) como padrão, com override
+por aninhamento (`.box .label { color: var(--text-faint); }`) pra virar a tinta de
+card quando aninhado. Reaproveitar esse padrão (par de tokens "solto" vs. "dentro de
+card" + override por seletor aninhado) em qualquer novo fundo/camada do app, em vez
+de inventar prop/estado React só pra isso.
+
+**Supersede:** a decisão antiga "light, não dark, direção RPGzística ainda adiada"
+— a pendência da direção visual está resolvida; esta é a decisão final (até decisão
+nova).
 
 ## Técnica de escala pra moldura ornamentada — 9-slice (`border-image`)
 

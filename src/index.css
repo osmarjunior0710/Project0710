@@ -99,6 +99,28 @@
   --touch-target-min: 48px;
 }
 
+/* ===== Tema claro (Entrega 2) — mesmo acento vermelho e mesma "tinta"
+   de dentro de card (--text/-dim/-faint) nos 2 temas; só o que troca é
+   o fundo da página e o que corre solto nele. Alternado via
+   `document.documentElement.dataset.tema`, ver `core/temaApp.ts` e o
+   switch "🎨 Tema claro" no AvatarMenu. */
+:root[data-tema='claro'] {
+  --bg: #f5f5f2;
+  --panel: #ffffff;
+  --panel2: #ececea;
+  --panel-acao: #f3f6fe;
+  --panel-bonus: #fefaea;
+  --panel-reacao: #f1faf4;
+  --panel-casa: #f6f2fc;
+  --line: #c7c7c2;
+  --line-soft: #dcdcd8;
+  /* Fundo da página já é claro — texto solto usa a mesma tinta escura
+     de dentro de card, não precisa mais de um tom à parte. */
+  --text-on-bg: var(--text);
+  --text-on-bg-dim: var(--text-dim);
+  --text-on-bg-faint: var(--text-faint);
+}
+
 * {
   box-sizing: border-box;
 }

@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
+import { aplicarTemaApp, carregarTemaApp } from './core/temaApp';
 import Splash from './ui/screens/Splash';
 import Login from './ui/screens/Login';
 import Home from './ui/screens/Home';
@@ -13,6 +15,14 @@ import RollOverlay from './ui/roll/RollOverlay';
 import Dice3dCanvasHost from './ui/roll/Dice3dCanvasHost';
 
 export default function App() {
+  // Aplica a preferência de tema salva assim que o app monta — garante
+  // que Home/Login/Wizard (fora da Ficha, onde fica o switch) também
+  // respeitam a escolha feita antes, numa sessão anterior ou dentro da
+  // Ficha. Ver `core/temaApp.ts` e o switch "🎨 Tema claro" no AvatarMenu.
+  useEffect(() => {
+    aplicarTemaApp(carregarTemaApp());
+  }, []);
+
   return (
     <RollProvider>
       <Routes>
