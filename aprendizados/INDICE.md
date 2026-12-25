@@ -113,6 +113,16 @@ gradual, sob demanda, não obrigatória de uma vez.)*
   Escudos), e os 2 bugs de Maestria em Arma achados no caminho
   (crescimento por nível, troca sem limite de Descanso Longo).
 
+- **`talentos/talentos-selvagens.md`** — os 10 Talentos Selvagens (E7,
+  Psiônico UA 2025), agrupados em 4 mecânicas (A/B/C/D) em 7 entregas:
+  troca de tipo de dano, Vantagem numa Ação, +mod. Inteligência numa
+  perícia, dado extra em cura, conexão telepática de uso único. Inclui
+  o bug (2ª ocorrência) de popup preso dentro do `SidePanel`, a
+  correção "Ação não consumida" achada pelo Osmar, e o padrão de
+  reaproveitar `TranseDestrutivoProvider` como molde pra um recurso que
+  GASTA de verdade. Entrega 7 (Psicinético/Ação Correr) ficou bloqueada
+  — ver `PENDENCIAS.md`.
+
 ## `sistemas/`
 
 Um arquivo por sistema/infraestrutura transversal (não amarrado a 1
