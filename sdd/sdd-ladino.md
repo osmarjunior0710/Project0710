@@ -198,5 +198,5 @@ Adaga Espiritual, Assassino e Trapaceiro Arcano ficam sem mecânica.
 
 ## Em aberto
 
-- Usar Dispositivo Mágico: ajudante simples ou controle de cargas e pergaminhos completo?
+- Usar Dispositivo Mágico: ajudante simples ou controle de cargas e pergaminhos completo? **Osmar: fica por último; decidir quando chegar nela.**
 - Golpe de Sorte num ataque: o 20 conta como Acerto Crítico?
