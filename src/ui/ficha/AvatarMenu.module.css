@@ -1,6 +1,5 @@
 .wrap {
   position: relative;
-  margin-left: auto;
   flex-shrink: 0;
 }
 

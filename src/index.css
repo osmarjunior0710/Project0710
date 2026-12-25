@@ -597,3 +597,18 @@ button {
     outline-color: transparent;
   }
 }
+
+/* Botão de tema no topo (mesmo tamanho do avatar de perfil). */
+.botao-tema {
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 0;
+  background: none;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--shape-full);
+  font-size: 17px;
+  cursor: pointer;
+}

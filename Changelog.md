@@ -5,6 +5,10 @@
 > nova sempre primeiro, nunca reordenar as antigas, sempre pelo menos
 > 1 linha em branco entre 2 entradas.
 
+## v202612_1813
+
+Botão ☀️/🌙 no topo, ao lado do perfil (na ficha e na tela inicial), pra trocar entre tema claro e escuro.
+
 ## v202612_1755
 
 Os botões principais (como "Avançar") agora são vermelho cheio com texto branco, sem parecer um card

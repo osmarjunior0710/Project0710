@@ -187,6 +187,7 @@ import { origens } from '../../data/rulesets/dnd2024/origens';
 import { especies } from '../../data/rulesets/dnd2024/especies';
 import { magiasDaClasse } from '../../data/rulesets/dnd2024/magias';
 import AvatarMenu from './AvatarMenu';
+import BotaoTema from '../components/BotaoTema';
 import styles from './FichaShell.module.css';
 import AtributosTab from './tabs/AtributosTab';
 import PerfilTab from './tabs/PerfilTab';
@@ -3891,6 +3892,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
             </div>
           </div>
         </div>
+        <BotaoTema claro={temaApp === 'claro'} onAlternar={alternarTemaApp} />
         <AvatarMenu
           itensDetalhados={itensDetalhados}
           onToggleItensDetalhados={() => setItensDetalhados(!itensDetalhados)}
