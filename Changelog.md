@@ -5,6 +5,13 @@
 > nova sempre primeiro, nunca reordenar as antigas, sempre pelo menos
 > 1 linha em branco entre 2 entradas.
 
+## v202612_1453
+
+Primeira entrega da nova identidade visual: o app inteiro mudou de fundo claro/monoespaçado pra
+fundo grafite escuro, cards claros por cima, acento vermelho (em vez do azul) e fonte Sora. As 38
+ilustrações de classe/espécie/origem continuam as mesmas. Ainda não tem tema claro nem botão de
+trocar — isso vem na próxima entrega.
+
 ## v202612_1412
 
 Quem tem Sussurrador Mental (Talento Selvagem) agora pode usar "🧠 Telepatia Limitada" — conexão

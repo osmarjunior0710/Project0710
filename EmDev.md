@@ -22,13 +22,20 @@ essas 38 artes continuam exatamente como estão), tipografia Sora (Google Fonts)
 `Courier New`, sem textura/serifado/caixa alta. Reverte a decisão antiga "tema claro, sem
 dark" (`DECISOES-DESIGN.md` "Tema visual do app de verdade").
 
-- [ ] **Entrega 1 — tokens de cor + fonte, só tema escuro (sem toggle ainda)**: troca os
-  valores de `--bg`/`--panel`/`--panel2`/`--line`/`--text`/`--accent`/etc. no `:root` de
-  `src/index.css` pro grafite/branco/vermelho aprovado; troca `font-family` de
-  `'Courier New', monospace` pra Sora (Google Fonts, `@import` ou `<link>` no `index.html`).
-  Mantém `--good`/`--warn`/`--danger` (semânticos já fixos) e as cores de classe
-  (`--pip-mostarda`, roxo do Psiônico) como estão por enquanto — só os tokens neutros/
-  accent principais mudam nesta entrega. Nenhuma estrutura de componente muda.
+- [x] **Entrega 1 — tokens de cor + fonte, só tema escuro (sem toggle ainda)**: `--bg`
+  grafite (`#15161a`), `--panel`/`--panel2` claros (cards brancos por cima, papel de antes
+  mantido), `--accent` vermelho (`#e2362a`, era azul), fonte Sora via `@import` do Google
+  Fonts. Achado no caminho: o app usa 1 único par bg/texto pra tudo — texto solto direto no
+  fundo (`.label`/`.section-title`/`.tag`/`.back`) precisou de tokens novos
+  (`--text-on-bg`/`-dim`/`-faint`, claros) separados da "tinta" de dentro de card (`--text`/
+  `-dim`/`-faint`, continuam escuros) — resolvido com override por aninhamento em CSS
+  (`.box .label` etc.), sem mudar nenhum componente React. `--panel-acao/bonus/reacao/casa`
+  escurecidos mantendo a diferença de matiz. **Testado com navegador de verdade nesta
+  sessão** (Playwright + Chromium do container) em 360px/390px: Atributos, Combate, Magias,
+  Perfil, Mochila, Home, Lista de personagens, Wizard (seleção de Classe) e popup de
+  Preferências — nenhum problema de contraste achado. `.btn-psionico`/`.opt-card-psionico`
+  (cor hardcoded, não token) ficaram de fora desta entrega — ver item de acerto fino.
+  `npx tsc -b`, `npm test -- --run` (1107 testes), `npm run build` limpos.
 - [ ] **Entrega 2 — tema claro + toggle**: segundo conjunto de tokens (claro), switch no
   menu do avatar (`AvatarMenu.tsx`, junto com "Dado 3D"/"Modo de Teste") pra alternar,
   persistido por aparelho via `localStorage` (mesmo padrão do Dado 3D em `RollContext.tsx`).
@@ -38,4 +45,4 @@ dark" (`DECISOES-DESIGN.md` "Tema visual do app de verdade").
   atualizar `DECISOES-DESIGN.md` ("Tema visual do app de verdade") e `CONVENCOES-UI.md`
   ("Cores de botão", hoje diz "Azul é o padrão") com a decisão formal.
 
-Próximo passo: Entrega 1.
+Próximo passo: Entrega 2 (tema claro + toggle).
