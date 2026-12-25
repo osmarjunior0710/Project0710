@@ -207,6 +207,8 @@ export interface PersonagemSalvo {
    * e do talento Mestre das Armas são travas INDEPENDENTES). Ausente =
    * `true` (disponível) — ver `FichaShell.tsx`. */
   maestriaArmaTrocaDisponivel?: boolean;
+  /** Trocas já feitas desde o último Descanso Longo — substitui o campo acima (que só cabia 1 troca). */
+  maestriaArmaTrocasFeitas?: number;
   maestriaArmaTalentoTrocaDisponivel?: boolean;
   /** `true` = Lançar no Inferno (Bruxo, Patrono Ínfero, nível 14) já
    * usado desde o último Descanso Longo — só ele reseta (ou gastar 1

@@ -112,7 +112,7 @@ import { explicarCdRamosDaArvore } from '../../core/ramosDaArvore';
 import { explicarCdRaizesDevastadoras } from '../../core/raizesDevastadoras';
 import { alternarSintonizacao } from '../../core/sintonizacao';
 import { armaDePactoAtual, vincularArmaDePacto, desvincularArmaDePacto, ataqueExtraDoPactoDaLamina } from '../../core/pactoDaLamina';
-import { armasParaMaestria as listarArmasParaMaestria, armasElegiveisParaMaestriaExtra } from '../../core/maestriaArma';
+import { armasParaMaestria as listarArmasParaMaestria, armasElegiveisParaMaestriaExtra, trocasDeMaestriaPorDescanso } from '../../core/maestriaArma';
 import { usoDaConexaoTelepatica } from '../../core/conexaoTelepatica';
 import {
   disciplinaParaRolagem,
@@ -673,8 +673,9 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
   // Bárbaro) e o slot extra do talento Mestre das Armas são fontes
   // INDEPENDENTES (o livro concede a troca separadamente em cada),
   // cada um com sua própria trava.
-  const [maestriaArmaTrocaDisponivel, setMaestriaArmaTrocaDisponivel] = useState(
-    personagemSalvo.maestriaArmaTrocaDisponivel ?? true,
+  // Conta as trocas feitas (Paladino e Ladino podem trocar todas; os outros, 1 — `trocasDeMaestriaPorDescanso`).
+  const [maestriaArmaTrocasFeitas, setMaestriaArmaTrocasFeitas] = useState(
+    personagemSalvo.maestriaArmaTrocasFeitas ?? (personagemSalvo.maestriaArmaTrocaDisponivel === false ? 1 : 0),
   );
   const [maestriaArmaTalentoTrocaDisponivel, setMaestriaArmaTalentoTrocaDisponivel] = useState(
     personagemSalvo.maestriaArmaTalentoTrocaDisponivel ?? true,
@@ -1781,7 +1782,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
     sorteDoTenebrosoGasto,
     resistenciaInferaAtual,
     resistenciaInferaGasto,
-    maestriaArmaTrocaDisponivel,
+    maestriaArmaTrocasFeitas,
     maestriaArmaTalentoTrocaDisponivel,
     lancarNoInfernoGasto,
     surtoGasto,
@@ -1913,7 +1914,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
       sorteDoTenebrosoGasto,
       resistenciaInferaAtual,
       resistenciaInferaGasto,
-      maestriaArmaTrocaDisponivel,
+      maestriaArmaTrocasFeitas,
       maestriaArmaTalentoTrocaDisponivel,
       lancarNoInfernoGasto,
       surtoGasto,
@@ -2416,7 +2417,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
     setDadosDeVidaGastos({});
     setEspacosGastosPorClasseECirculo({});
     setMagiasFixasClasseGastas({});
-    setMaestriaArmaTrocaDisponivel(true);
+    setMaestriaArmaTrocasFeitas(0);
     setMaestriaArmaTalentoTrocaDisponivel(true);
     setMagiasGratisGastas([]);
 
@@ -2806,9 +2807,17 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
     }
   }
 
+  const limiteTrocasMaestria = Math.max(
+    1,
+    ...classesAtual.map((c) => {
+      const obj = catalogoClasses.find((k) => k.nome === c.classe);
+      return obj ? trocasDeMaestriaPorDescanso(obj, c.nivel) : 0;
+    }),
+  );
+
   function trocarArmaMaestria(armaAntiga: string, armaNova: string) {
     setMaestriaArma((prev) => prev.map((a) => (a === armaAntiga ? armaNova : a)));
-    setMaestriaArmaTrocaDisponivel(false);
+    setMaestriaArmaTrocasFeitas((n) => n + 1);
   }
 
   function trocarMaestriaArmaExtra(armaNova: string) {
@@ -3529,11 +3538,15 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
       <EscolherClasseLevelUp
         opcoes={opcoes}
         classePadrao={classeParaLevelUp ?? classesAtual[0]?.classe ?? ''}
+        idiomasAtuais={selecao.linguas}
         onFechar={() => setEscolhendoClasseLevelUp(false)}
         onConfirmar={(resultado: ResultadoEscolhaClasseLevelUp) => {
           setClasseParaLevelUp(resultado.classeEscolhida);
           if (resultado.periciasEscolhidas) setPericiasMulticlasseAtuais((prev) => [...prev, ...resultado.periciasEscolhidas!]);
           if (resultado.ferramentasEscolhidas) setFerramentasMulticlasseAtuais((prev) => [...prev, ...resultado.ferramentasEscolhidas!]);
+          if (resultado.idiomasNovos.length > 0) {
+            setSelecao((prev) => ({ ...prev, linguas: [...new Set([...prev.linguas, ...resultado.idiomasNovos])] }));
+          }
           setEscolhendoClasseLevelUp(false);
           setLevelUpAberto(true);
         }}
@@ -3941,7 +3954,8 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
             maestriaArma={maestriaArma}
             armasParaMaestria={classe ? listarArmasParaMaestria(classe) : []}
             onTrocarArmaMaestria={trocarArmaMaestria}
-            maestriaArmaTrocaDisponivel={maestriaArmaTrocaDisponivel}
+            maestriaArmaTrocaDisponivel={maestriaArmaTrocasFeitas < limiteTrocasMaestria}
+            maestriaArmaTrocasPorDescanso={limiteTrocasMaestria}
             maestriaArmaExtra={maestriaArmaExtra}
             armasElegiveisMaestriaExtra={classe ? armasElegiveisParaMaestriaExtra(classe, talentosEfetivos) : []}
             onTrocarMaestriaArmaExtra={trocarMaestriaArmaExtra}

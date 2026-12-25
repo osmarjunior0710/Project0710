@@ -7,7 +7,6 @@ const CLASSES_EM_BREVE = [
   { nome: 'Druida', id: 'druida' },
   { nome: 'Feiticeiro', id: 'feiticeiro' },
   { nome: 'Guardião', id: 'guardiao' },
-  { nome: 'Ladino', id: 'ladino' },
 ];
 
 function porNome<T extends { nome: string }>(a: T, b: T): number {
@@ -73,7 +72,7 @@ export default function ClasseStep({ selection, update }: StepProps) {
         </div>
       ))}
       <div className="label" style={{ marginTop: 6 }}>
-        Bárbaro, Guerreiro, Bardo, Bruxo, Mago, Paladino e Monge estão prontos por enquanto (o Psiônico, não oficial, está em construção: as características ainda são só texto) —
+        Bárbaro, Guerreiro, Bardo, Bruxo, Mago, Paladino, Monge e Psiônico (não oficial) estão prontos. O Ladino está em construção: o que ainda é só texto aparece com [PH] —
         as outras classes ainda não foram implementadas de ponta a ponta. Ver <code>PENDENCIAS.md</code>.
       </div>
     </>

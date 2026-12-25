@@ -95,6 +95,8 @@ interface AtributosTabProps {
   /** `false` = já trocou desde o último Descanso Longo — ícone 🔄
    * travado até o próximo (regra real: 1 troca por Descanso Longo). */
   maestriaArmaTrocaDisponivel: boolean;
+  /** Quantas armas de Maestria a classe deixa trocar por Descanso Longo. */
+  maestriaArmaTrocasPorDescanso: number;
   /** Slot EXTRA de Maestria do talento Mestre das Armas — `null` = sem
    * o talento (ou talento sem arma escolhida ainda), seção não mostra
    * essa linha. Pool de troca mais amplo que `armasParaMaestria`
@@ -170,6 +172,7 @@ export default function AtributosTab({
   armasParaMaestria,
   onTrocarArmaMaestria,
   maestriaArmaTrocaDisponivel,
+  maestriaArmaTrocasPorDescanso,
   maestriaArmaExtra,
   armasElegiveisMaestriaExtra,
   onTrocarMaestriaArmaExtra,
@@ -571,7 +574,7 @@ export default function AtributosTab({
           <div className="label" style={{ marginTop: 2, marginBottom: 12 }}>
             {maestriaArma.length > 0 &&
               (maestriaArmaTrocaDisponivel
-                ? 'você pode trocar 1 arma a cada Descanso Longo. '
+                ? `você pode trocar ${maestriaArmaTrocasPorDescanso > 1 ? `até ${maestriaArmaTrocasPorDescanso} armas` : '1 arma'} a cada Descanso Longo. `
                 : 'já trocou desde o último Descanso Longo — disponível de novo depois de descansar. ')}
             {maestriaArmaExtra &&
               (maestriaArmaTalentoTrocaDisponivel

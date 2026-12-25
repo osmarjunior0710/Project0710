@@ -692,7 +692,8 @@ export function ferramentasProficientes(selection: WizardSelection): string[] {
       daOrigem.push(selection.ferramentaOrigemEscolhida);
     }
   }
-  return [...new Set([...daOrigem, ...selection.ferramentasClasseEscolhidas, ...ferramentasDoTalento])];
+  const fixasDaClasse = proficienciasIniciaisClasse[classeDaSelecao(selection)?.id ?? '']?.ferramentasFixas ?? [];
+  return [...new Set([...daOrigem, ...fixasDaClasse, ...selection.ferramentasClasseEscolhidas, ...ferramentasDoTalento])];
 }
 
 export interface FerramentaFinal {

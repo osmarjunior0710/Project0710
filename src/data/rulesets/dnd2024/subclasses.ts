@@ -17,6 +17,11 @@ export interface Subclasse {
 }
 
 export const subclasses: Subclasse[] = [
+  // Ladino: nenhuma implementada ainda; o Ladrão entra na Entrega 10 (sdd/sdd-ladino.md).
+  { id: 'ladino-adaga-espiritual', classeId: 'ladino', nome: 'Adaga Espiritual', homebrew: false },
+  { id: 'ladino-assassino', classeId: 'ladino', nome: 'Assassino', homebrew: false },
+  { id: 'ladino-ladrao', classeId: 'ladino', nome: 'Ladrão', homebrew: false },
+  { id: 'ladino-trapaceiro-arcano', classeId: 'ladino', nome: 'Trapaceiro Arcano', homebrew: false },
   { id: 'barbaro-trilha-da-arvore-do-mundo', classeId: 'barbaro', nome: 'Trilha da Árvore do Mundo', homebrew: false },
   { id: 'barbaro-trilha-do-berserker', classeId: 'barbaro', nome: 'Trilha do Berserker', homebrew: false },
   { id: 'barbaro-trilha-do-coracao-selvagem', classeId: 'barbaro', nome: 'Trilha do Coração Selvagem', homebrew: false },

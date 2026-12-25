@@ -10,6 +10,7 @@ import iconeIdiomas from '../../../assets/icones-ui/idiomas.webp';
 import { origens } from '../../../data/rulesets/dnd2024/origens';
 import { especies } from '../../../data/rulesets/dnd2024/especies';
 import { talentos, talentosOrigem } from '../../../data/rulesets/dnd2024/talentos';
+import { ehPlaceholder } from '../../../data/rulesets/dnd2024/statusImplementacao';
 import { idiomaExtraClasse } from '../../../data/rulesets/dnd2024/idiomaExtraClasse';
 import {
   caracteristicasAcumuladas,
@@ -127,7 +128,10 @@ export default function PerfilTab({
           )}
           {caracteristicasClasse.map((c) => (
             <div key={c.nome} className="opt-card" style={{ cursor: 'default' }}>
-              <div className="opt-card-name">{c.nome}</div>
+              <div className="opt-card-name">
+                {ehPlaceholder(c.statusImplementacao) && <span style={{ color: 'var(--warn)' }}>[PH] </span>}
+                {c.nome}
+              </div>
               {c.descricao ? (
                 <div className="opt-card-desc">{c.descricao}</div>
               ) : (

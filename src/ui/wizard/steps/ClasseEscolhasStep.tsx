@@ -16,7 +16,7 @@ import {
 } from '../../../core/invocacoesMisticas';
 import { buscarDescricaoItem } from '../../../data/rulesets/dnd2024/buscarDescricaoItem';
 import { buscarDescricaoMaestria } from '../../../data/rulesets/dnd2024/propriedadesMaestria';
-import { armasParaMaestria, quantidadeMaestriaEmArma } from '../../../core/maestriaArma';
+import { armasParaMaestria, quantidadeMaestriaEmArma, trocasDeMaestriaPorDescanso } from '../../../core/maestriaArma';
 import { valorRecursoClasse } from '../../../core/recursosClasse';
 import { temEstiloDeLutaTrocavel } from '../../../core/levelUp';
 import { iconesMagia } from '../../../core/classificarMagia';
@@ -192,6 +192,12 @@ export default function ClasseEscolhasStep({ selection, update }: StepProps) {
             <span>Treinamento com Armadura</span>
             <span>{profArmaArmadura.treinamentoArmadura}</span>
           </div>
+          {proficiencias?.ferramentasFixas && (
+            <div className="summary-row">
+              <span>Ferramentas</span>
+              <span>{proficiencias.ferramentasFixas.join(', ')}</span>
+            </div>
+          )}
         </>
       )}
 
@@ -227,7 +233,8 @@ export default function ClasseEscolhasStep({ selection, update }: StepProps) {
             Maestria em Arma — escolha {qtdMaestria} ({selection.maestriaArmaEscolhida.length}/{qtdMaestria})
           </div>
           <div className="label" style={{ marginBottom: 4 }}>
-            você troca 1 dessas armas a cada Descanso Longo, direto na aba Perfil.
+            Depois de criado, você pode trocar {trocasDeMaestriaPorDescanso(classe, 1) > 1 ? 'essas armas' : '1 dessas armas'} a cada Descanso
+            Longo, na aba Atributos.
           </div>
           {armasMaestria.map((a) => (
             <div key={a.id} className={styles.maestriaRow} onClick={() => toggleMaestriaArma(a.nome)}>

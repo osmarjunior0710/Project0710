@@ -83,6 +83,20 @@ export const ID_CARACTERISTICA_CLASSE = {
   corpoEMente: 'Corpo e Mente',
   /** Bárbaro nível 5 — Deslocamento +3 m sem Armadura Pesada (ver `core/deslocamento.ts`). */
   movimentoRapido: 'Movimento Rápido',
+  // Ladino — funções em `core/ladino.ts`.
+  ataqueFurtivo: 'Ataque Furtivo',
+  acaoArdilosa: 'Ação Ardilosa',
+  miraFirme: 'Mira Firme',
+  golpeAstuto: 'Golpe Astuto',
+  esquivaSobrenatural: 'Esquiva Sobrenatural',
+  /** Monge nível 7 e Ladino nível 7. */
+  evasao: 'Evasão',
+  talentoConfiavel: 'Talento Confiável',
+  golpeAstutoAprimorado: 'Golpe Astuto Aprimorado',
+  golpesSujos: 'Golpes Sujos',
+  menteEscorregadia: 'Mente Escorregadia',
+  elusivo: 'Elusivo',
+  golpeDeSorte: 'Golpe de Sorte',
 } as const;
 
 export type IdCaracteristicaClasse = keyof typeof ID_CARACTERISTICA_CLASSE;

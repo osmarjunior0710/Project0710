@@ -16,6 +16,8 @@ import type { OpcaoLevelUp } from '../../../core/multiclasse';
 import { proficienciasEntradaMulticlasse } from '../../../data/rulesets/dnd2024/proficienciasEntradaMulticlasse';
 import { proficienciasIniciaisClasse } from '../../../data/rulesets/dnd2024/classesProficienciasIniciais';
 import { gruposFerramenta } from '../../../data/rulesets/dnd2024/ferramentas';
+import { idiomaExtraClasse } from '../../../data/rulesets/dnd2024/idiomaExtraClasse';
+import { idiomas } from '../../../data/rulesets/dnd2024/idiomas';
 import { classes as catalogoClasses } from '../../../data/rulesets/dnd2024/classes';
 import IconeClasse from '../../components/IconeClasse';
 import styles from './LevelUpShell.module.css';
@@ -24,27 +26,37 @@ export interface ResultadoEscolhaClasseLevelUp {
   classeEscolhida: string;
   periciasEscolhidas: string[] | null;
   ferramentasEscolhidas: string[] | null;
+  /** Idiomas da característica de nível 1 da classe nova (ex.: Gíria dos Ladrões + 1 à escolha). */
+  idiomasNovos: string[];
 }
 
 interface EscolherClasseLevelUpProps {
   opcoes: OpcaoLevelUp[];
   classePadrao: string;
+  idiomasAtuais: string[];
   onFechar: () => void;
   onConfirmar: (resultado: ResultadoEscolhaClasseLevelUp) => void;
 }
 
-export default function EscolherClasseLevelUp({ opcoes, classePadrao, onFechar, onConfirmar }: EscolherClasseLevelUpProps) {
+export default function EscolherClasseLevelUp({ opcoes, classePadrao, idiomasAtuais, onFechar, onConfirmar }: EscolherClasseLevelUpProps) {
   const [classeSelecionada, setClasseSelecionada] = useState(
     opcoes.find((o) => o.classe === classePadrao)?.classe ?? opcoes[0].classe,
   );
   const [fase, setFase] = useState<'classe' | 'extras'>('classe');
   const [periciasEscolhidas, setPericiasEscolhidas] = useState<string[]>([]);
   const [ferramentasEscolhidas, setFerramentasEscolhidas] = useState<string[]>([]);
+  const [idiomasEscolhidos, setIdiomasEscolhidos] = useState<string[]>([]);
 
   const opcaoAtual = opcoes.find((o) => o.classe === classeSelecionada)!;
   const ehClasseNova = opcaoAtual.nivelAtual === 0;
   const entradaMulticlasse = ehClasseNova ? proficienciasEntradaMulticlasse.find((p) => p.classe === classeSelecionada) : undefined;
-  const precisaDeExtras = Boolean(entradaMulticlasse?.periciaAEscolha || entradaMulticlasse?.ferramentaAEscolha);
+  const idiomaExtra = ehClasseNova ? idiomaExtraClasse[classeSelecionada] : undefined;
+  const maxIdiomas = idiomaExtra?.escolhaLivre ?? 0;
+  const opcoesIdioma = idiomas
+    .map((i) => i.nome)
+    .filter((nome) => nome !== 'Comum' && !idiomasAtuais.includes(nome) && !idiomaExtra?.fixo.includes(nome));
+  const ferramentasFixas = entradaMulticlasse?.ferramentasFixas ?? [];
+  const precisaDeExtras = Boolean(entradaMulticlasse?.periciaAEscolha || entradaMulticlasse?.ferramentaAEscolha || maxIdiomas > 0);
 
   const classeIdSelecionada = catalogoClasses.find((c) => c.nome === classeSelecionada)?.id;
   const proficienciasNivel1 = classeIdSelecionada ? proficienciasIniciaisClasse[classeIdSelecionada] : undefined;
@@ -71,11 +83,29 @@ export default function EscolherClasseLevelUp({ opcoes, classePadrao, onFechar, 
     });
   }
 
+  function toggleIdioma(nome: string) {
+    setIdiomasEscolhidos((prev) => {
+      if (prev.includes(nome)) return prev.filter((x) => x !== nome);
+      if (prev.length >= maxIdiomas) return prev;
+      return [...prev, nome];
+    });
+  }
+
+  /** Trocar de classe descarta as escolhas da anterior (as listas são diferentes). */
+  function selecionarClasse(nome: string) {
+    if (nome === classeSelecionada) return;
+    setClasseSelecionada(nome);
+    setPericiasEscolhidas([]);
+    setFerramentasEscolhidas([]);
+    setIdiomasEscolhidos([]);
+  }
+
   function confirmar() {
     onConfirmar({
       classeEscolhida: classeSelecionada,
       periciasEscolhidas: maxPericias > 0 ? periciasEscolhidas : null,
-      ferramentasEscolhidas: maxFerramentas > 0 ? ferramentasEscolhidas : null,
+      ferramentasEscolhidas: maxFerramentas + ferramentasFixas.length > 0 ? [...ferramentasFixas, ...ferramentasEscolhidas] : null,
+      idiomasNovos: [...(idiomaExtra?.fixo ?? []), ...idiomasEscolhidos],
     });
   }
 
@@ -99,7 +129,10 @@ export default function EscolherClasseLevelUp({ opcoes, classePadrao, onFechar, 
     onFechar();
   }
 
-  const extrasValido = periciasEscolhidas.length === maxPericias && ferramentasEscolhidas.length === maxFerramentas;
+  const extrasValido =
+    periciasEscolhidas.length === maxPericias &&
+    ferramentasEscolhidas.length === maxFerramentas &&
+    idiomasEscolhidos.length === maxIdiomas;
   const podeAvancar = fase === 'classe' ? true : extrasValido;
 
   return (
@@ -124,7 +157,7 @@ export default function EscolherClasseLevelUp({ opcoes, classePadrao, onFechar, 
                 <div
                   key={o.classe}
                   className="check-row"
-                  onClick={() => setClasseSelecionada(o.classe)}
+                  onClick={() => selecionarClasse(o.classe)}
                   style={{ display: 'flex', alignItems: 'center', gap: 10 }}
                 >
                   <div className={`check-box ${marcada ? 'checked' : ''}`} />
@@ -141,13 +174,18 @@ export default function EscolherClasseLevelUp({ opcoes, classePadrao, onFechar, 
 
         {fase === 'extras' && (
           <>
+            {(ferramentasFixas.length > 0 || idiomaExtra) && (
+              <div className="label" style={{ marginBottom: 8 }}>
+                Você já ganha: {[...ferramentasFixas, ...(idiomaExtra?.fixo ?? [])].join(', ')}.
+              </div>
+            )}
             {maxPericias > 0 && (
               <>
                 <div className="section-title">
                   Perícia à escolha — {periciasEscolhidas.length}/{maxPericias}
                 </div>
                 <div className="label" style={{ marginBottom: 8 }}>
-                  Proficiência ganha ao multiclassar pra {classeSelecionada} (SDD Multiclasse, seção 6).
+                  Proficiência ganha ao começar a classe {classeSelecionada}.
                 </div>
                 {opcoesPericia.map((nome) => {
                   const marcada = periciasEscolhidas.includes(nome);
@@ -175,6 +213,20 @@ export default function EscolherClasseLevelUp({ opcoes, classePadrao, onFechar, 
                     </div>
                   );
                 })}
+              </>
+            )}
+
+            {maxIdiomas > 0 && (
+              <>
+                <div className="section-title" style={{ marginTop: 16 }}>
+                  Idioma à escolha — {idiomasEscolhidos.length}/{maxIdiomas}
+                </div>
+                {opcoesIdioma.map((nome) => (
+                  <div key={nome} className="check-row" onClick={() => toggleIdioma(nome)}>
+                    <div className={`check-box ${idiomasEscolhidos.includes(nome) ? 'checked' : ''}`} />
+                    <span className="check-label">{nome}</span>
+                  </div>
+                ))}
               </>
             )}
           </>

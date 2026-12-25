@@ -29,6 +29,8 @@ export interface ProficienciaEntradaMulticlasse {
    * `grupo` referencia `gruposFerramenta` (ferramentas.ts), igual
    * `ferramentasEscolha` de `classesProficienciasIniciais.ts`. */
   ferramentaAEscolha: { quantidade: number; grupo: string } | null;
+  /** Ferramentas ganhas sem escolha (ex.: Ladino, Ferramentas de Ladrão). */
+  ferramentasFixas?: string[];
   fonte: string;
 }
 
@@ -73,6 +75,15 @@ export const proficienciasEntradaMulticlasse: ProficienciaEntradaMulticlasse[] =
     treinamentoArmadura: '',
     periciaAEscolha: null,
     ferramentaAEscolha: null,
+    fonte: 'Livro do Jogador (D&D 5e 2024)',
+  },
+  {
+    classe: 'Ladino',
+    proficienciaArmas: '',
+    treinamentoArmadura: 'Armadura Leve',
+    periciaAEscolha: { quantidade: 1 },
+    ferramentaAEscolha: null,
+    ferramentasFixas: ['Ferramentas de Ladrão'],
     fonte: 'Livro do Jogador (D&D 5e 2024)',
   },
   {

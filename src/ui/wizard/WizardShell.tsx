@@ -22,10 +22,10 @@ import { magiasDaClasse } from '../../data/rulesets/dnd2024/magias';
 import { invocacoesElegiveisAteNivel } from '../../core/invocacoesMisticas';
 import { criarSelecaoInicial, type WizardSelection } from '../../core/personagem';
 import { opcoesSubescolhaNoWizard, tracoComEscolhaDePericia } from '../../core/especieSubescolha';
-import { calcularPvMaximoNivel1 } from '../../core/calculoPersonagem';
+import { calcularPvMaximoNivel1, periciasProficientes } from '../../core/calculoPersonagem';
 import { armasParaMaestria, quantidadeMaestriaEmArma } from '../../core/maestriaArma';
 import { valorRecursoClasse } from '../../core/recursosClasse';
-import { temEstiloDeLutaTrocavel } from '../../core/levelUp';
+import { quantidadeEspecialistaNaCriacao, temEstiloDeLutaTrocavel } from '../../core/levelUp';
 import { armazenamentoPersonagens, gerarIdPersonagem } from '../../core/armazenamentoPersonagens';
 import { useAvisoTemporario } from '../hooks/useAvisoTemporario';
 import styles from './WizardShell.module.css';
@@ -39,6 +39,7 @@ import EspecieStep from './steps/EspecieStep';
 import EspecieEscolhasStep from './steps/EspecieEscolhasStep';
 import TalentoEspecieEscolhasStep from './steps/TalentoEspecieEscolhasStep';
 import AtributosStep from './steps/AtributosStep';
+import EspecializacaoStep from './steps/EspecializacaoStep';
 import LinguasStep from './steps/LinguasStep';
 import AlinhamentoStep from './steps/AlinhamentoStep';
 import LojaStep from './steps/LojaStep';
@@ -96,6 +97,12 @@ function concedeFerramentaGrupoDaOrigem(s: WizardSelection): ConcedeFerramentaGr
 
 function talentoDoVersatil(s: WizardSelection) {
   return s.talentoEspecieEscolhido ? talentosOrigem.find((t) => t.id === s.talentoEspecieEscolhido) : undefined;
+}
+
+/** Especializações que ainda valem: voltar e trocar perícia/origem pode deixar uma escolha antiga sem proficiência. */
+function especializacoesValidas(s: WizardSelection): string[] {
+  const proficientes = periciasProficientes(s);
+  return (s.periciasEspecialistaEscolhidas ?? []).filter((p) => proficientes.includes(p));
 }
 
 export default function WizardShell() {
@@ -283,6 +290,10 @@ export default function WizardShell() {
     setValorSelecionado(null);
     update({ atributos, bonusEscolhas });
   }
+  function randomizarEspecializacao() {
+    const quantidade = quantidadeEspecialistaNaCriacao(classes.find((c) => c.nome === selection.classe));
+    update({ periciasEspecialistaEscolhidas: embaralhar(periciasProficientes(selection)).slice(0, quantidade) });
+  }
   function randomizarLinguas() {
     const extra = selection.classe ? idiomaExtraClasse[selection.classe] : undefined;
     const fixosClasse = extra?.fixo ?? [];
@@ -437,7 +448,15 @@ export default function WizardShell() {
       mensagemInvalida: 'Complete as escolhas do talento do Versátil antes de avançar.',
     },
     {
-      name: '3d. Atributos',
+      name: '3d. Especialização',
+      render: (p) => <EspecializacaoStep {...p} />,
+      condicao: (s) => quantidadeEspecialistaNaCriacao(classes.find((c) => c.nome === s.classe)) > 0,
+      isValid: (s) => especializacoesValidas(s).length === quantidadeEspecialistaNaCriacao(classes.find((c) => c.nome === s.classe)),
+      mensagemInvalida: 'Escolha as perícias da Especialização antes de avançar.',
+      randomize: randomizarEspecializacao,
+    },
+    {
+      name: '3e. Atributos',
       render: (p) => (
         <AtributosStep {...p} valorSelecionado={valorSelecionado} setValorSelecionado={setValorSelecionado} />
       ),
@@ -495,6 +514,9 @@ export default function WizardShell() {
         pvAtual: pvMax,
         selecao: selection,
         moedas: moedasIniciais(selection),
+        ...(quantidadeEspecialistaNaCriacao(classes.find((c) => c.nome === selection.classe)) > 0
+          ? { periciasEspecialistaAtual: especializacoesValidas(selection) }
+          : {}),
       });
       // A Ficha (Perfil/Mochila/Magias/Combat) ainda não lê o personagem
       // salvo — isso é a próxima entrega (A3). Por ora volta pra Lista,

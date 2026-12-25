@@ -10,16 +10,21 @@ import type { Classe } from '../data/rulesets/dnd2024/classes';
 import { valorRecursoClasse } from './recursosClasse';
 import { classeProficienteComArma } from './proficienciaArma';
 
+/** Quantas armas de Maestria dá pra trocar a cada Descanso Longo. Guerreiro e Bárbaro: "alterar UMA dessas
+ * escolhas". Paladino e Ladino: "alterar OS TIPOS de armas que escolheu", ou seja, todas. */
+export function trocasDeMaestriaPorDescanso(classe: Classe, nivel: number): number {
+  const total = quantidadeMaestriaEmArma(classe, nivel);
+  return classe.id === 'paladino' || classe.id === 'ladino' ? total : Math.min(1, total);
+}
+
 export function quantidadeMaestriaEmArma(classe: Classe, nivel: number): number {
   return valorRecursoClasse(classe, 'Maestria em Arma', nivel);
 }
 
 /** Armas elegíveis pra Maestria — qualquer arma que a classe tenha
  * proficiência. Cobre o caso do Guerreiro ("Armas Simples e Marciais"
- * = catálogo inteiro, sem restrição de alcance); classes com
- * proficiência restrita (ex: Ladino, só Acuidade/Leve) ainda não têm
- * o recurso "Maestria em Arma" em `classes.ts`, então o filtro fino
- * fica pra quando isso aparecer de verdade — ver PENDENCIAS.md.
+ * = catálogo inteiro, sem restrição de alcance) e a proficiência
+ * restrita do Ladino (só o que `classeProficienteComArma` cobre).
  *
  * Bárbaro tem a MESMA proficiência ampla ("Armas Simples e Marciais"),
  * mas o texto da própria característica restringe a Corpo a Corpo
@@ -29,7 +34,10 @@ export function quantidadeMaestriaEmArma(classe: Classe, nivel: number): number 
  * campo próprio em vez de mais um `if`. */
 export function armasParaMaestria(classe: Classe): Arma[] {
   const prof = proficienciasArmaArmaduraClasse.find((p) => p.classe === classe.nome);
-  if (prof?.proficienciaArmas !== 'Armas Simples e Marciais') return [];
+  // Proficiência restrita (Ladino: Simples + Marciais com Acuidade ou Leve) — só as armas que ela cobre.
+  if (prof?.proficienciaArmas !== 'Armas Simples e Marciais') {
+    return quantidadeMaestriaEmArma(classe, 20) > 0 ? armas.filter((a) => classeProficienteComArma(classe, a)) : [];
+  }
   if (classe.nome === 'Bárbaro') return armas.filter((a) => a.categoria.includes('Corpo a Corpo'));
   return armas;
 }

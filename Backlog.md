@@ -395,3 +395,10 @@ Grupo D (Talentos — Fase 4).
   Desvantagem a queima-roupa ou no alcance máximo — Cobertura e as
   faixas de alcance com Desvantagem não são conceitos modelados na
   aba Combat hoje (ataque à distância é 1 rolagem simples).
+
+## Entrada por multiclasse — o que falta
+
+- **Bárbaro e Paladino não estão em `proficienciasEntradaMulticlasse.ts`**: quem entra neles como 2ª classe não recebe a
+  proficiência de armas e armaduras (o texto certo já está em `multiclasse.ts`). Achado planejando o Ladino.
+- **Maestria em Arma não soma entre classes**: um Guerreiro que entra em Ladino continua só com as armas de Maestria do
+  Guerreiro (o Level Up compara o total com o limite da classe que subiu, não soma os dois).

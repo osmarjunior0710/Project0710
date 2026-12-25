@@ -1,6 +1,6 @@
 # SDD — Ladino (classe base) e Ladrão (subclasse)
 
-> **Estado: desenho completo, esperando a aprovação do Osmar.** Nada foi implementado.
+> **Estado: desenho aprovado pelo Osmar.** O andamento fica no `EmDev.md`.
 > Texto da regra copiado da planilha; 4 células
 > tinham pedaço de outra parte da página colado no meio (Ação Ardilosa, Golpe Astuto, Golpe de Sorte,
 > Mão Leve) e foram limpas aqui comparando com o PDF. A planilha continua com o defeito.
@@ -294,8 +294,8 @@ Botões do Ladino usam a cor da classe (laranja), que já está cadastrada.
 
 Cada uma é publicada e testada sozinha, com teste automático e conferência em 360 e 412 px.
 
-1. **Ladino na criação:** dados, textos, perícias, equipamento, idiomas, maestria, 20 níveis, entrada por multiclasse; entra no Char Multiclasse. As características aparecem com `[PH]` até ganharem mecânica.
-2. **Especialização no nível 1:** passo novo na criação.
+1. (feita) **Ladino na criação:** dados, textos, perícias, equipamento, idiomas, maestria, 20 níveis, entrada por multiclasse; entra no Char Multiclasse. As características aparecem com `[PH]` até ganharem mecânica.
+2. (feita, junto com a 1) **Especialização no nível 1:** passo novo na criação.
 3. **Ataque Furtivo:** linha na janela, com controle de uma vez por turno.
 4. **Ataque de Oportunidade rolando**, com Ataque Furtivo.
 5. **Ação Ardilosa e Mira Firme.**

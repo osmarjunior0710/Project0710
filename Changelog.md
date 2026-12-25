@@ -5,6 +5,14 @@
 > nova sempre primeiro, nunca reordenar as antigas, sempre pelo menos
 > 1 linha em branco entre 2 entradas.
 
+## v202612_1620
+
+O Ladino já pode ser criado, do nível 1 ao 20, sozinho ou como segunda classe. Ele escolhe 2 perícias de
+Especialização logo na criação (passo novo, "3d. Especialização"), já vem com Ferramentas de Ladrão e a
+Gíria dos Ladrões, e entrou no Char Multiclasse. O que ainda é só texto (Ataque Furtivo e outras) aparece
+com [PH]. Paladino e Ladino agora podem trocar as 2 armas de Maestria a cada Descanso Longo, como diz o
+livro (antes o app só deixava trocar 1).
+
 ## v202612_1549
 
 Correção do tema escuro: vários textos estavam apagados ou invisíveis ("Iniciativa", "Fim do Turno",

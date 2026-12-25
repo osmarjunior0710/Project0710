@@ -156,6 +156,14 @@ export function contarRepeticoesCaracteristica(classe: Classe, nome: string, niv
  * chama igual em todo nível que a concede. */
 export const NOMES_ESPECIALISTA: string[] = [ID_CARACTERISTICA_CLASSE.especialista, ID_CARACTERISTICA_CLASSE.especializacao];
 
+/** Perícias escolhidas a cada vez que a classe concede Especialista. */
+export const PERICIAS_POR_ESPECIALISTA = 2;
+
+/** Quantas Especializações a classe dá já na criação (nível 1) — hoje só o Ladino. */
+export function quantidadeEspecialistaNaCriacao(classe: Classe | undefined): number {
+  return classe && niveisComEspecialista(classe).includes(1) ? PERICIAS_POR_ESPECIALISTA : 0;
+}
+
 export function niveisComEspecialista(classe: Classe): number[] {
   return classe.progressao.filter((p) => p.caracteristicas.some((c) => NOMES_ESPECIALISTA.includes(c))).map((p) => p.nivel);
 }

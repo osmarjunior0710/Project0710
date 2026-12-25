@@ -3,6 +3,7 @@
 //
 import type { StatusImplementacao } from './statusImplementacao';
 import { caracteristicasClassePsionico } from './classePsionico';
+import { caracteristicasClasseLadino } from './classeLadino';
 
 // Guerreiro e Bardo importados por enquanto (base, sem subclasses). Na
 // célula da planilha, as descrições dos níveis 2 ("Mente Tática"), 5
@@ -996,4 +997,5 @@ const caracteristicasClasseOficiais: CaracteristicaClasse[] = [
 export const caracteristicasClasse: CaracteristicaClasse[] = [
   ...caracteristicasClasseOficiais,
   ...caracteristicasClassePsionico,
+  ...caracteristicasClasseLadino,
 ];

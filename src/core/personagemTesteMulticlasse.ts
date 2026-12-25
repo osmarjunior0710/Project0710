@@ -57,6 +57,7 @@ const CLASSES_DO_CHAR_MULTICLASSE: { classe: string; subclasse: string | null }[
   { classe: 'Bardo', subclasse: 'Colégio do Conhecimento' },
   { classe: 'Bruxo', subclasse: 'Patrono Ínfero' },
   { classe: 'Guerreiro', subclasse: null },
+  { classe: 'Ladino', subclasse: null },
   { classe: 'Mago', subclasse: 'Evocador' },
   { classe: 'Monge', subclasse: 'Combatente dos Elementos' },
   { classe: 'Paladino', subclasse: 'Juramento da Devoção' },
@@ -306,6 +307,7 @@ export function montarPersonagemTesteMulticlasse(): PersonagemSalvo {
     ...base.selecao,
     atributos: ATRIBUTOS_TESTE,
     desbloquearAtributos: true,
+    linguas: [...new Set([...base.selecao.linguas, 'Gíria dos Ladrões'])],
     nome: 'Char Multiclasse (todas as classes, nível 20)',
   };
 
@@ -321,12 +323,11 @@ export function montarPersonagemTesteMulticlasse(): PersonagemSalvo {
     itensMochilaAtual: montarMochilaDeTeste(selecaoFinal),
     classes: classesFinal,
     classeAtivaAtual: classesFinal[0].classe,
-    // Entrada em Bardo — única classe (das implementadas) com
-    // proficiência à escolha ao multiclassar (ver
-    // `proficienciasEntradaMulticlasse.ts`): 1 perícia + 1 Instrumento
-    // Musical.
-    periciasMulticlasseAtual: ['Persuasão'],
-    ferramentasMulticlasseAtual: ['Alaúde'],
+    // Entrada em Bardo (1 perícia + 1 Instrumento Musical) e em Ladino
+    // (1 perícia + Ferramentas de Ladrão), ver
+    // `proficienciasEntradaMulticlasse.ts`.
+    periciasMulticlasseAtual: ['Persuasão', 'Furtividade'],
+    ferramentasMulticlasseAtual: ['Alaúde', 'Ferramentas de Ladrão'],
     truquesAtual,
     magiasPreparadasAtual,
     livroDeMagiasAtual,

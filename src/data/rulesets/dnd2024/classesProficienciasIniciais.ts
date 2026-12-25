@@ -39,6 +39,8 @@ export interface ProficienciasIniciaisClasse {
    * as opções das 2 listas entram juntas, não é 1 grupo OU outro
    * escolhido antes). */
   ferramentasEscolha?: { quantidade: number; grupo: string | string[] };
+  /** Ferramentas concedidas SEM escolha (ex.: Ladino, Ferramentas de Ladrão). */
+  ferramentasFixas?: string[];
   equipamentoInicial: OpcaoEquipamentoClasse[];
   fonte: string;
 }
@@ -270,6 +272,39 @@ export const proficienciasIniciaisClasse: Record<string, ProficienciasIniciaisCl
       },
     ],
     fonte: 'Livro do Jogador (D&D 5e 2024), Cap. 3, pág. 159',
+  },
+  ladino: {
+    classeId: 'ladino',
+    periciasEscolha: {
+      quantidade: 4,
+      opcoes: [
+        'Acrobacia', 'Atletismo', 'Enganação', 'Furtividade', 'Intimidação', 'Intuição', 'Investigação',
+        'Percepção', 'Persuasão', 'Prestidigitação',
+      ],
+    },
+    ferramentasFixas: ['Ferramentas de Ladrão'],
+    equipamentoInicial: [
+      {
+        rotulo: 'A',
+        itens: [
+          { nome: 'Couro', quantidade: 1, unidade: null },
+          { nome: 'Adaga', quantidade: 2, unidade: null },
+          { nome: 'Espada Curta', quantidade: 1, unidade: null },
+          { nome: 'Arco Curto', quantidade: 1, unidade: null },
+          { nome: 'Flecha', quantidade: 20, unidade: null },
+          { nome: 'Aljava', quantidade: 1, unidade: null },
+          { nome: 'Ferramentas de Ladrão', quantidade: 1, unidade: null },
+          { nome: 'Kit de Assaltante', quantidade: 1, unidade: null },
+        ],
+        ouro: 8,
+      },
+      {
+        rotulo: 'B',
+        itens: [],
+        ouro: 100,
+      },
+    ],
+    fonte: 'Livro do Jogador (D&D 5e 2024), Cap. 3, pág. 137',
   },
   // Unearthed Arcana 2025 (não oficial) — ver sdd/sdd-psionico.md.
   psionico: {

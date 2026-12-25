@@ -591,6 +591,7 @@ button {
   }
   50% {
     background: var(--danger-dim);
+    color: var(--tinta);
     outline-color: transparent;
   }
 }

@@ -21,6 +21,7 @@ import { pericias } from '../data/rulesets/dnd2024/pericias';
 import { magiasDaClasse } from '../data/rulesets/dnd2024/magias';
 import { invocacoesMisticas } from '../data/rulesets/dnd2024/invocacoesMisticas';
 import { talentos, talentosOrigem, type Talento } from '../data/rulesets/dnd2024/talentos';
+import { idiomaExtraClasse } from '../data/rulesets/dnd2024/idiomaExtraClasse';
 import { dadoVidaValor } from '../data/levelUpFixtures';
 import {
   criarSelecaoInicial,
@@ -33,7 +34,7 @@ import { bonusPvPorNivelDaEspecie, bonusPvPorNivelDoTalento, calcularPvMaximoNiv
 import { armasParaMaestria, quantidadeMaestriaEmArma } from './maestriaArma';
 import { valorRecursoClasse } from './recursosClasse';
 import { completarListaDeMagias, espacosDeMagiaAtivos, usaRedefinicaoPorDescanso } from './magiasPersonagem';
-import { caracteristicaDesbloqueada, niveisComASI, niveisComEspecialista, temEstiloDeLutaTrocavel, subclasseImplementada } from './levelUp';
+import { caracteristicaDesbloqueada, niveisComASI, niveisComEspecialista, quantidadeEspecialistaNaCriacao, temEstiloDeLutaTrocavel, subclasseImplementada } from './levelUp';
 import { ID_CARACTERISTICA_CLASSE } from '../data/rulesets/dnd2024/idsCaracteristicasClasse';
 import { aplicarCampeaoPrimitivo } from './campeaoPrimitivo';
 import { ajustarPvMaximoPorMudancaDeCon } from './pvRetroativo';
@@ -156,8 +157,14 @@ function gerarSelecaoNivel1(classe: Classe, origemNome: string, especieNome: str
   }
 
   // Línguas, alinhamento — genérico, mesma lógica do wizard.
-  const outrosIdiomas = idiomas.filter((i) => i.nome !== 'Comum').map((i) => i.nome);
-  selection.linguas = ['Comum', ...embaralhar(outrosIdiomas).slice(0, 2)];
+  const fixosClasse = idiomaExtraClasse[classe.nome]?.fixo ?? [];
+  const outrosIdiomas = idiomas.filter((i) => i.nome !== 'Comum' && !fixosClasse.includes(i.nome)).map((i) => i.nome);
+  const livres = 2 + (idiomaExtraClasse[classe.nome]?.escolhaLivre ?? 0);
+  selection.linguas = ['Comum', ...fixosClasse, ...embaralhar(outrosIdiomas).slice(0, livres)];
+  const qtdEspecialista = quantidadeEspecialistaNaCriacao(classe);
+  if (qtdEspecialista > 0) {
+    selection.periciasEspecialistaEscolhidas = embaralhar(periciasProficientes(selection)).slice(0, qtdEspecialista);
+  }
   selection.alinhamento = sorteiaUm(alinhamentos);
 
   return selection;
@@ -222,7 +229,7 @@ function aplicarLevelUpsAleatorios(
   let truquesAtual = [...selecao.truquesEscolhidos];
   let livroDeMagiasAtual = [...selecao.livroDeMagiasEscolhido];
   let magiasPreparadasAtual = [...selecao.magiasPreparadasEscolhidas];
-  let periciasEspecialistaAtual: string[] = [];
+  let periciasEspecialistaAtual: string[] = [...(selecao.periciasEspecialistaEscolhidas ?? [])];
   let talentosGeraisAtual: string[] = [];
 
   // Bônus fixo por nível (Tenacidade Anã/Vigoroso) não muda durante o
@@ -405,6 +412,7 @@ export function gerarPersonagemTeste(params: {
       pvAtual: pvMax,
       pvMax,
       selecao: selecaoNivel1,
+      periciasEspecialistaAtual: selecaoNivel1.periciasEspecialistaEscolhidas,
     };
   }
 

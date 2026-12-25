@@ -19,6 +19,8 @@ export interface WizardSelection {
   /** IDs de `invocacoesMisticas.ts` (Bruxo) — Fase 1, ver
    * PENDENCIAS.md "Bruxo — Invocações Místicas Fase 2". */
   invocacoesMisticasEscolhidas: string[];
+  /** Especialização escolhida na criação (Ladino nível 1). Vira `periciasEspecialistaAtual` ao salvar. */
+  periciasEspecialistaEscolhidas?: string[];
   /** IDs de `disciplinasPsionicas.ts` (Psiônico, UA) — só existem a partir do nível 2, então nascem vazios; crescem/trocam no Level Up. */
   disciplinasPsionicasEscolhidas?: string[];
   truquesEscolhidos: string[];

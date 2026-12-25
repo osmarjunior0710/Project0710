@@ -629,7 +629,7 @@ rodam a jogada de verdade em cima desse dado.
   existe no app; depende da Mochila ganhar suporte a "item com cargas"
   primeiro.
 
-## Faltam 7 classes (Guerreiro, Bardo, Bruxo, Mago e Bárbaro já importados)
+## Faltam 4 classes (Clérigo, Druida, Feiticeiro e Guardião)
 
 **Atualizado no postmortem do Bárbaro (2026-09) — esta entrada tinha
 ficado desatualizada** (ainda dizia "só Guerreiro e Bardo", listando
@@ -638,8 +638,8 @@ Bruxo/Mago/Bárbaro como faltantes mesmo já implementados há tempo).
 **O que é:** Guerreiro foi a classe-piloto (mais simples: sem magia,
 sem subclasse até nível 3); Bardo, Bruxo, Mago e Bárbaro vieram depois
 (ver `DECISOES-CLASSES.md` e `aprendizados/classes/barbaro.md` pros
-detalhes de cada uma). As 7 restantes (Clérigo, Druida, Feiticeiro,
-Guardião, Ladino, Monge, Paladino) ficam "(em breve)" na lista de
+detalhes de cada uma). As 4 restantes (Clérigo, Druida, Feiticeiro,
+Guardião) ficam "(em breve)" na lista de
 Classe do wizard.
 
 **O que falta pra resolver:** pra cada classe nova, repetir o mesmo
@@ -655,8 +655,8 @@ delas.
 
 **Material de apoio já pronto do Osmar (fora deste repositório, ele
 guarda em documentos próprios):** mapeamento de progressão de Maestria
-em Arma por nível pendente pra Guardião/Ladino (Guerreiro e Bárbaro já
-documentados/implementados). Pedir esses documentos ao Osmar quando a
+em Arma por nível pendente pra Guardião (Guerreiro, Bárbaro e Ladino já
+implementados; Ladino é fixo em 2, texto da planilha e do PDF). Pedir esses documentos ao Osmar quando a
 vez de cada uma dessas entregas chegar, em vez de redescobrir do zero.
 **Paladino resolvido (2026-09):** confirmado com o Osmar que não tem
 progressão — fixo em 2 tipos de arma do nível 1 ao 20, sem crescer (ver
@@ -1030,15 +1030,13 @@ própria).
 Pacto):** o Painel de Reação — ver "Painel de Reação ainda usa a
 lista plana antiga" logo abaixo, é a mesma pendência.
 
-## Idioma extra de Classe (Druida/Ladino) — mecanismo pronto, mas não testável ainda
+## Idioma extra de Classe (Druida) — mecanismo pronto, visto na tela só com o Ladino
 
 **O que é:** mecanismo implementado (ver `DECISOES-DADOS.md` "Idioma
 extra concedido por característica de Classe nível 1 — Druida/Ladino")
 pra Druida (Druídico, fixo) e Ladino (Gíria dos Ladrões fixo + 1 à
-escolha). **Druida e Ladino não são classes jogáveis ainda** (aparecem
-"(em breve)" no wizard) — o código está certo e coberto por teste
-automatizado, mas só dá pra ver funcionando na tela quando uma das
-duas virar classe completa (ver pendência "Faltam 7 classes").
+escolha). Conferido na tela com o Ladino (2026-12), na criação e na
+entrada por multiclasse. O Druida ainda não é jogável.
 
 **Guerreiro/Bardo/Bruxo/Mago/Bárbaro já auditados de graça, como
 efeito colateral de importar `caracteristicasClasse.ts` de cada uma
