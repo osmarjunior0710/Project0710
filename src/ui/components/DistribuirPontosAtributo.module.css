@@ -38,7 +38,7 @@
   height: 28px;
   border-radius: var(--shape-full);
   border: 1px solid var(--accent);
-  color: var(--accent);
+  color: var(--accent-texto);
   display: flex;
   align-items: center;
   justify-content: center;

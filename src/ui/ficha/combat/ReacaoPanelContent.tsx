@@ -599,7 +599,7 @@ export default function ReacaoPanelContent({
               <div className={styles.slotCounter}>
                 <span>Inspiração de Bardo (d{tamanhoDadoInspiracao}):</span>
                 <TickPips total={usosInspiracaoMaximo} usados={usosInspiracaoMaximo - usosInspiracaoRestantes} cor={corDoRecursoDaClasse('Bardo')} />
-==              </div>
+              </div>
             )
     ) },
     { grupo: 'Bardo', no: (

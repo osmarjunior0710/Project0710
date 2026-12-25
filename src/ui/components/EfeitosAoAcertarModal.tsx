@@ -17,7 +17,7 @@ const ESTILO_TAG = {
   borderRadius: 999,
   fontSize: 10,
   fontWeight: 'normal',
-  color: 'var(--accent)',
+  color: 'var(--accent-texto)',
   verticalAlign: 'middle',
 } as const;
 

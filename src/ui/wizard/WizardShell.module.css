@@ -82,6 +82,11 @@
    vertical da tela — flutuando no meio ele acabava tampando texto de
    telas com mais conteúdo (ex: Escolhas da Origem). */
 .randomFab {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   position: fixed;
   right: var(--space-4);
   bottom: calc(96px + var(--space-2));
@@ -101,6 +106,11 @@
 }
 
 .randomFab:active {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   background: var(--accent-dim);
 }
 

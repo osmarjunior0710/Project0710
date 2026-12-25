@@ -1,4 +1,9 @@
 .ouroBox {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   /* negativo tem que bater exatamente com o padding de .body no
      WizardShell.module.css (hoje var(--space-3) var(--space-4)) pra
      cobrir de ponta a ponta sem sobrar borda — se mudar um, muda o
@@ -31,7 +36,7 @@
 .ouroValor {
   font-size: 19px;
   font-weight: bold;
-  color: var(--accent);
+  color: var(--accent-texto);
 }
 
 .ouroValorZerado {
@@ -95,7 +100,7 @@
 }
 
 .grupoTitulo {
-  color: var(--accent);
+  color: var(--accent-texto);
   font-size: 13px;
 }
 
@@ -130,6 +135,11 @@
 }
 
 .itemCardComprado {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   border-color: var(--accent);
   background: var(--accent-dim);
 }
@@ -211,10 +221,15 @@
 .tagAdquirido {
   border-color: rgba(74, 95, 217, 0.35);
   background: rgba(74, 95, 217, 0.08);
-  color: var(--accent);
+  color: var(--accent-texto);
 }
 
 .stepperBtn {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   width: 32px;
   height: 32px;
   min-height: 0;

@@ -39,6 +39,11 @@
 }
 
 .menu {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
@@ -70,6 +75,11 @@
 }
 
 .menuRow:active {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   background: var(--panel2);
 }
 
@@ -112,6 +122,11 @@
 }
 
 .snapshotChip {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   min-width: 32px;
   min-height: 32px;
   padding: 0 6px;

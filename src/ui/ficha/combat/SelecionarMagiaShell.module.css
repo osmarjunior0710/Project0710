@@ -22,6 +22,11 @@
 }
 
 .painelEspacos {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   position: fixed;
   right: var(--space-3);
   top: 50%;

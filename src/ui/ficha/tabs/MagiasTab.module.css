@@ -51,6 +51,11 @@
 }
 
 .usarBtn {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   min-height: var(--touch-target-min);
   min-width: var(--touch-target-min);
   padding: 0 var(--space-3);
@@ -95,6 +100,11 @@
  * Continua conjurando normal (gasta Espaço) se tocada aqui — o uso
  * de graça em si só acontece no botão "Usar Ritual Rápido". */
 .usarBtnRitual {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   border-color: var(--accent-especial);
   background: var(--accent-especial-dim);
   color: var(--accent-especial);
@@ -119,12 +129,17 @@
  * Descanso Curto/Longo (cinza/travado, mesmo tratamento visual do
  * painel de Ação/Ação Bônus quando "Usada" — ver CombatTab). */
 .reconjurarBtn {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   padding: var(--space-3);
   margin-bottom: var(--space-2);
   border: 1px solid var(--accent);
   border-radius: var(--shape-xs);
   background: var(--accent-dim);
-  color: var(--accent);
+  color: var(--accent-texto);
   font-size: 12px;
   min-height: 44px;
   display: flex;
@@ -133,6 +148,11 @@
 }
 
 .reconjurarBtnGasto {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   border-color: var(--line);
   background: var(--panel2);
   color: var(--text-faint);
@@ -142,6 +162,11 @@
 /* Seletor de arma do Pacto da Lâmina — mesma altura mínima de toque
  * dos outros controles da tela (44px). */
 .selectArma {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   width: 100%;
   padding: var(--space-3);
   margin-bottom: var(--space-2);

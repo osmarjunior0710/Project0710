@@ -80,11 +80,16 @@
 }
 
 .tipoBadge {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   position: absolute;
   top: -8px;
   right: -8px;
   background: #fff;
-  color: var(--accent);
+  color: var(--accent-texto);
   font-size: 11px;
   font-weight: bold;
   min-width: 18px;

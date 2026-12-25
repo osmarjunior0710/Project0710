@@ -1,5 +1,10 @@
 .input,
 .select {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   width: 100%;
   padding: 10px;
   background: var(--panel);

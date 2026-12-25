@@ -30,6 +30,11 @@
 }
 
 .removerBtn:active {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   background: var(--danger-dim);
 }
 
@@ -74,6 +79,11 @@
 }
 
 .hpBtnSmall:active {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   background: var(--accent-dim);
 }
 
@@ -124,6 +134,11 @@
 }
 
 .addSelect {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   flex: 1 1 auto;
   min-width: 0;
   padding: 10px;

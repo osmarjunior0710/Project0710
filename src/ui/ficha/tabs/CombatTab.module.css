@@ -70,6 +70,11 @@
 }
 
 .hpBtnSmall:active {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   background: var(--accent-dim);
 }
 
@@ -117,16 +122,31 @@
 }
 
 .splitBtnAcao {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   border: 1px solid var(--accent);
   background: var(--accent-dim);
 }
 
 .splitBtnBonus {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   border: 1px solid var(--warn);
   background: #f6e6cc;
 }
 
 .splitBtnReacao {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   border: 1px solid var(--good);
   background: #d9f0e0;
 }
@@ -160,6 +180,11 @@
 }
 
 .splitBtnIniciativa {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   border: 1px solid var(--line);
   background: var(--panel2);
   padding: 4px;
@@ -167,6 +192,11 @@
 }
 
 .splitBtnFimTurno {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   border: 1px solid var(--line);
   background: var(--panel2);
   padding: 4px;
@@ -175,7 +205,7 @@
 
 .feedback {
   font-size: 12px;
-  color: var(--accent);
+  color: var(--accent-texto);
   padding: var(--space-3);
   margin-top: var(--space-2);
   border: 1px dashed var(--accent);

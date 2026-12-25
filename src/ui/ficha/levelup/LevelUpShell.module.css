@@ -13,6 +13,11 @@
 }
 
 .subHeader {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   padding: var(--space-2) var(--space-4);
   background: var(--panel2);
   border-bottom: 1px dashed var(--line-soft);
@@ -200,12 +205,22 @@
 }
 
 .truqueRemovendo {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   border-left: 3px solid var(--danger);
   padding-left: calc(var(--space-2) - 3px);
   background: var(--danger-dim);
 }
 
 .hpManualInput {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   width: 100%;
   margin-top: var(--space-2);
   padding: 10px;

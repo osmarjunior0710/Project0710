@@ -28,6 +28,11 @@
 }
 
 .card {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   position: relative;
   background: var(--panel);
   border: 1px solid var(--accent);
@@ -62,6 +67,11 @@
 }
 
 .die {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   position: relative;
   width: 64px;
   height: 64px;
@@ -179,11 +189,21 @@
 }
 
 .dieCritFail {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   border-color: #c94f4f;
   background: #f9dede;
 }
 
 .dieCritSuccess {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   border-color: #c9a13f;
   background: #f7ecd0;
 }
@@ -327,6 +347,11 @@
 }
 
 .dieBonusExtra {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   width: 48px;
   height: 48px;
   font-size: 19px;
@@ -359,6 +384,11 @@
 }
 
 .closeIcon {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   width: 28px;
   height: 28px;
   border-radius: var(--shape-full);
@@ -390,6 +420,11 @@
 }
 
 .closeDesabilitado:active .closeIcon {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   background: var(--panel2);
 }
 

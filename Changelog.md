@@ -5,6 +5,13 @@
 > nova sempre primeiro, nunca reordenar as antigas, sempre pelo menos
 > 1 linha em branco entre 2 entradas.
 
+## v202612_1549
+
+Correção do tema escuro: vários textos estavam apagados ou invisíveis ("Iniciativa", "Fim do Turno",
+os nomes das opções no menu do avatar, descrições em cima do fundo escuro). Agora dá pra ler tudo,
+inclusive nos painéis de Ação, Bônus e Reação. Os links em vermelho ("fechar") e as bolinhas de
+recurso do Paladino também ficaram mais visíveis, e saiu um "==" perdido no painel de Reação.
+
 ## v202612_1528
 
 Agora dá pra trocar entre tema escuro (grafite) e tema claro — toque no avatar (canto

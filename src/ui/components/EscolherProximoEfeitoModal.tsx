@@ -25,7 +25,7 @@ export default function EscolherProximoEfeitoModal({ opcoes, onEscolher }: Escol
                   borderRadius: 999,
                   fontSize: 10,
                   fontWeight: 'normal',
-                  color: 'var(--accent)',
+                  color: 'var(--accent-texto)',
                 }}
               >
                 {efeito.origem}

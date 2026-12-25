@@ -3,6 +3,11 @@
  * selecionados) só pra marcar visualmente "isso é diferente, toque pra
  * saber mais", com o ⓘ sempre dentro da própria pill. */
 .pill {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -15,7 +20,7 @@
 
 .pillIcone {
   display: inline-flex;
-  color: var(--accent);
+  color: var(--accent-texto);
   font-size: 11px;
   font-weight: bold;
 }
@@ -37,6 +42,11 @@
 }
 
 .card {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   background: var(--panel);
   border: 1px solid var(--accent);
   border-radius: var(--shape-lg);
@@ -80,6 +90,11 @@
 }
 
 .toggleBtnAtivo {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   background: var(--accent-dim);
   border-color: var(--accent);
   font-weight: bold;
@@ -109,7 +124,7 @@
 .close {
   margin-top: var(--space-4);
   font-size: 11px;
-  color: var(--accent);
+  color: var(--accent-texto);
   text-align: center;
   cursor: pointer;
   padding: var(--space-2);

@@ -129,17 +129,15 @@ solto nele (`--text-on-bg*`) trocam.
 **Mockup de referência (aprovado antes da implementação):**
 https://claude.ai/artifact/VhgNGxmuP5sbRkEUNxcnLM
 
-**Padrão técnico pra texto solto vs. texto dentro de card:** o app usava 1 único par
-bg/texto pra tudo (funcionava enquanto bg e card eram os dois claros). Com bg escuro
-+ card claro, texto solto direto no fundo (`.label`/`.section-title`/`.tag`/`.back`)
-precisa de tom diferente do texto dentro de `.box`/`.box-solid`. Resolvido só com
-CSS, sem mudar nenhum componente React: `.box`/`.box-solid` setam `background: var(
---panel); color: var(--text)` (cascata cobre tudo dentro), e os elementos "soltos"
-usam um 2º par de tokens (`--text-on-bg`/`-dim`/`-faint`) como padrão, com override
-por aninhamento (`.box .label { color: var(--text-faint); }`) pra virar a tinta de
-card quando aninhado. Reaproveitar esse padrão (par de tokens "solto" vs. "dentro de
-card" + override por seletor aninhado) em qualquer novo fundo/camada do app, em vez
-de inventar prop/estado React só pra isso.
+**Padrão técnico de cor de texto (quem pinta o fundo define a tinta):** componente usa
+sempre `--text`/`--text-dim`/`--text-faint` (e `--accent-texto` pra vermelho usado como
+texto — nunca `color: var(--accent)`, que não dá leitura). Na página esses tokens valem o
+texto claro (`--text-on-bg*`). **Toda regra CSS que pinta um fundo claro** (`--panel`,
+`--panel2`, `--accent-dim`, hex claro) precisa redefinir os 4 tokens pra tinta escura
+(`--tinta*`, `--accent-tinta`) e setar `color: var(--text)` no MESMO bloco — copiar de `.box`
+em `src/index.css`. Painel que segue a página (`SidePanel` `.tema*`) redefine pra
+`--text-on-bg*`. Esquecer isso deixa o texto invisível num dos 2 temas, e `tsc`/teste/build
+não acusam: **medir contraste na tela, nos 2 temas**, em toda tela ou popup novo.
 
 **Supersede:** a decisão antiga "light, não dark, direção RPGzística ainda adiada"
 — a pendência da direção visual está resolvida; esta é a decisão final (até decisão

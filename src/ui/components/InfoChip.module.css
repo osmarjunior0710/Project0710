@@ -1,4 +1,9 @@
 .chip {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
@@ -40,6 +45,11 @@
 }
 
 .card {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   background: var(--panel);
   border: 1px solid var(--accent);
   border-radius: var(--shape-lg);
@@ -66,7 +76,7 @@
 .close {
   margin-top: var(--space-4);
   font-size: 11px;
-  color: var(--accent);
+  color: var(--accent-texto);
   text-align: center;
   cursor: pointer;
   padding: var(--space-2);

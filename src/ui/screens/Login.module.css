@@ -21,6 +21,11 @@
 }
 
 .googleBtn {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   display: flex;
   align-items: center;
   gap: var(--space-2);

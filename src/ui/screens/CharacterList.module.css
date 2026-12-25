@@ -27,6 +27,11 @@
 }
 
 .card:active {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   background: var(--panel2);
 }
 
@@ -83,6 +88,11 @@
 }
 
 .deleteBtn:active {
+  --text: var(--tinta);
+  --text-dim: var(--tinta-dim);
+  --text-faint: var(--tinta-faint);
+  --accent-texto: var(--accent-tinta);
+  color: var(--text);
   background: var(--danger-dim);
 }
 

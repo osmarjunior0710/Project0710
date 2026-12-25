@@ -33,7 +33,7 @@ dark" (`DECISOES-DESIGN.md` "Tema visual do app de verdade").
   escurecidos mantendo a diferença de matiz. **Testado com navegador de verdade nesta
   sessão** (Playwright + Chromium do container) em 360px/390px: Atributos, Combate, Magias,
   Perfil, Mochila, Home, Lista de personagens, Wizard (seleção de Classe) e popup de
-  Preferências — nenhum problema de contraste achado. `.btn-psionico`/`.opt-card-psionico`
+  Preferências. **Correção: a conclusão "sem problema de contraste" estava errada — ver Entrega 4.** `.btn-psionico`/`.opt-card-psionico`
   (cor hardcoded, não token) ficaram de fora desta entrega — ver item de acerto fino.
   `npx tsc -b`, `npm test -- --run` (1107 testes), `npm run build` limpos.
 - [x] **Entrega 2 — tema claro + toggle**: bloco `:root[data-tema='claro']` em
@@ -44,8 +44,8 @@ dark" (`DECISOES-DESIGN.md` "Tema visual do app de verdade").
   "🎨 Tema claro" no `AvatarMenu`. `App.tsx` aplica a preferência salva ao montar, pra
   Home/Login/Wizard (fora da Ficha, onde fica o switch) também respeitarem. **Testado com
   navegador de verdade**: toggle ao vivo dentro da Ficha (Combate), e Home/Wizard carregando
-  direto já no tema salvo — sem precisar passar pela Ficha primeiro. Também conferido
-  768px (tablet).
+  direto já no tema salvo — sem precisar passar pela Ficha primeiro. 768px conferido só no
+  Combate, tema escuro; 1024px não foi conferido.
 - [x] **Entrega 3 — acerto fino**: `.btn-psionico`/`.opt-card-psionico` (hex direto, não
   token) conferidos — sempre aparecem dentro de um `.card`/painel com `background:
   var(--panel)` (claro nos 2 temas), então o contraste já funciona sem mudança; ficam como
@@ -54,5 +54,14 @@ dark" (`DECISOES-DESIGN.md` "Tema visual do app de verdade").
   (vermelho é o novo padrão, era azul). `npx tsc -b`, `npm test -- --run` (1107 testes),
   `npm run build` limpos.
 
-**Foco "Identidade visual" completo — as 3 entregas fechadas.** Pronto pra fechar o foco
+- [x] **Entrega 4 — correção de contraste (v202612_1549)**: o tema escuro tinha saído com texto
+  ilegível (claro em cima de botão/menu claro; escuro em cima da página escura). Corrigido
+  na raiz (ver `DECISOES-DESIGN.md` "Identidade visual grafite") e **medido** no navegador
+  (razão de contraste de cada texto na tela, mínimo 4,5), nos 2 temas: 6 abas da ficha, 3
+  painéis de turno, menu do avatar, House Rules, Pills, popups de info/PV/XP, Usar Magia,
+  Lista, Home e wizard até o Resumo. Não medido: Level Up, Bolsa de Moedas, 1024px.
+  Sobraram as pills de classe Bardo (1,8) e Psiônico (3,5), texto branco na cor da classe,
+  que é escolha antiga de cor por classe — decisão do Osmar.
+
+**Entregas do foco "Identidade visual" feitas.** Pronto pra fechar o foco
 (seção 6.4 do CLAUDE.md) quando o Osmar confirmar depois de testar no celular.

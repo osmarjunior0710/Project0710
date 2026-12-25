@@ -7,6 +7,8 @@
 .pip {
   background: var(--accent);
   border-radius: 50%;
+  /* Contorno fino: cor de classe escura (Paladino) some no painel escuro sem isto. */
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 40%, transparent);
   transition: background var(--motion-standard) var(--ease-standard);
 }
 
