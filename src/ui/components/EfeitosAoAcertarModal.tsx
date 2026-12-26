@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { corDoRecursoDaClasse } from '../../core/corRecursoClasse';
-import { marcadosDeInicio, podeMarcarEfeito, type EfeitoAoAcertar } from '../../core/efeitosAoAcertar';
+import { alternarEfeito, dadosRestantes, marcadosDeInicio, motivoBloqueio, type EfeitoAoAcertar } from '../../core/efeitosAoAcertar';
 import styles from './TrocarArmaMaestria.module.css';
 
 interface EfeitosAoAcertarModalProps {
@@ -28,15 +28,7 @@ const ESTILO_TAG = {
 export default function EfeitosAoAcertarModal({ efeitos, focoRestante, onConfirmar }: EfeitosAoAcertarModalProps) {
   const [marcados, setMarcados] = useState<ReadonlySet<string>>(() => marcadosDeInicio(efeitos));
 
-  function alternar(efeito: EfeitoAoAcertar) {
-    if (!podeMarcarEfeito(efeito, efeitos, marcados, focoRestante)) return;
-    setMarcados((atual) => {
-      const novo = new Set(atual);
-      if (novo.has(efeito.id)) novo.delete(efeito.id);
-      else novo.add(efeito.id);
-      return novo;
-    });
-  }
+  const visiveis = efeitos.filter((e) => !e.dependeDe || marcados.has(e.dependeDe));
 
   return (
     <div className={styles.overlay} style={{ zIndex: 120 }}>
@@ -45,41 +37,62 @@ export default function EfeitosAoAcertarModal({ efeitos, focoRestante, onConfirm
         <div style={{ fontSize: 11, color: 'var(--text-dim)', marginBottom: 8 }}>
           Marque os que quer usar neste acerto (pode ser nenhum).
         </div>
-        {efeitos.map((efeito) => {
+        {visiveis.map((efeito, i) => {
           const marcado = marcados.has(efeito.id);
-          const bloqueado = !podeMarcarEfeito(efeito, efeitos, marcados, focoRestante);
+          const motivo = motivoBloqueio(efeito, efeitos, marcados, focoRestante);
+          const principal = efeito.dependeDe ? efeitos.find((e) => e.id === efeito.dependeDe) : undefined;
+          const restam = efeito.dados && marcado ? dadosRestantes(efeito, efeitos, marcados) : null;
+          const limite = principal?.dados?.limiteDependentes ?? 0;
           const cor = efeito.classe ? corDoRecursoDaClasse(efeito.classe) : null;
           return (
+            <Fragment key={efeito.id}>
+            {principal && visiveis[i - 1]?.id === principal.id && (
+              <div style={{ fontSize: 12, margin: '4px 0 6px 14px' }}>
+                Trocar dados do Ataque Furtivo por {limite === 1 ? '1 efeito' : `até ${limite} efeitos`} (opcional):
+              </div>
+            )}
             <div
-              key={efeito.id}
               className={`opt-card ${marcado ? 'selected' : ''}`}
-              style={bloqueado ? { opacity: 0.5 } : undefined}
-              onClick={() => alternar(efeito)}
+              style={{ opacity: motivo ? 0.5 : undefined, marginLeft: principal ? 14 : undefined }}
+              onClick={() => setMarcados((atual) => alternarEfeito(efeito, efeitos, atual, focoRestante))}
             >
               <div className="opt-card-name">
                 {marcado ? '☑' : '☐'} {efeito.nome}
+                {restam !== null && restam !== efeito.dados!.quantidade && <strong> → {restam}d{efeito.dados!.lados}</strong>}
                 <span
                   style={
                     cor
                       ? { ...ESTILO_TAG, background: cor.hex, borderColor: cor.hex, color: '#1c1c1e' }
                       : ESTILO_TAG
                   }
-                >{efeito.origem}</span>
+                >{principal ? `−${efeito.custoDados}d${principal.dados?.lados}` : efeito.origem}</span>
               </div>
               <div className="opt-card-desc">
-                {efeito.bloqueio ?? efeito.descricao}
+                {motivo && (efeito.bloqueio || principal) ? motivo : efeito.descricao}
                 {efeito.custoFoco ? ` Custo: ${efeito.custoFoco} Ponto de Foco.` : ''}
-                {bloqueado && !efeito.bloqueio ? ' (Foco insuficiente.)' : ''}
+                {motivo && !efeito.bloqueio && !principal ? ` (${motivo})` : ''}
               </div>
             </div>
+            </Fragment>
           );
         })}
+        {/* Fixo no rodapé: com muitos efeitos a lista rola, e o botão não pode sumir. */}
         <div
-          className="btn btn-primary"
-          style={{ marginTop: 10, textAlign: 'center' }}
-          onClick={() => onConfirmar(efeitos.filter((e) => marcados.has(e.id)).map((e) => e.id))}
+          style={{
+            position: 'sticky',
+            bottom: 'calc(-1 * var(--space-5))',
+            margin: '0 calc(-1 * var(--space-5)) calc(-1 * var(--space-5))',
+            padding: '10px var(--space-5) var(--space-5)',
+            background: 'var(--panel)',
+          }}
         >
-          {marcados.size === 0 ? 'Rolar dano sem efeitos' : `Rolar dano (${marcados.size} efeito${marcados.size > 1 ? 's' : ''})`}
+          <div
+            className="btn btn-primary"
+            style={{ textAlign: 'center' }}
+            onClick={() => onConfirmar(efeitos.filter((e) => marcados.has(e.id)).map((e) => e.id))}
+          >
+            {marcados.size === 0 ? 'Rolar dano sem efeitos' : `Rolar dano (${marcados.size} efeito${marcados.size > 1 ? 's' : ''})`}
+          </div>
         </div>
       </div>
     </div>

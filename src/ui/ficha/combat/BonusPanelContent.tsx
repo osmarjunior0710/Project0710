@@ -1148,7 +1148,7 @@ export default function BonusPanelContent({
                 {([
                   ['Correr', '🏃‍♂️', `Ação Ardilosa: anda mais ${deslocamento} neste turno.`],
                   ['Desengajar', '💨', 'Ação Ardilosa: seu movimento não provoca Ataques de Oportunidade pelo resto do turno.'],
-                  ['Esconder', '🫥', 'Ação Ardilosa: teste de Destreza (Furtividade).'],
+                  ['Esconder', '🫥', 'Ação Ardilosa: teste de Furtividade, precisa de 15 ou mais. Só atrás de cobertura ou no escuro, fora da vista dos inimigos.'],
                 ] as const).map(([acao, icone, desc]) => (
                   <div key={acao} className={styles.row} onClick={() => onAcaoArdilosa(acao)}>
                     <div className={styles.rowName}>

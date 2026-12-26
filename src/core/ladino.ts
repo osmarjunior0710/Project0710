@@ -45,6 +45,7 @@ export function efeitoAtaqueFurtivoLadino(p: {
         ? 'Não dá pra usar: você rolou com Desvantagem.'
         : undefined,
     marcadoDeInicio: comVantagem,
+    dados: { quantidade: dados, lados: 6, limiteDependentes: limiteEfeitosGolpeAstutoLadino(p.nivelLadino) },
   };
 }
 
@@ -63,13 +64,13 @@ export function usarMiraFirmeNoAtaque(estado: EstadoMiraFirme): { daVantagem: bo
   return estado === 'pronta' ? { daVantagem: true, depois: 'gasta' } : { daVantagem: false, depois: estado };
 }
 
-/** Quantos efeitos de Golpe Astuto cabem num Ataque Furtivo (0, 1 ou 2). [PH] [codeimplementation] — Entrega 6. */
+/** Quantos efeitos de Golpe Astuto cabem num Ataque Furtivo (0, 1 ou 2) — ver `core/golpeAstuto.ts`. [codeimplementation] */
 export function limiteEfeitosGolpeAstutoLadino(nivel: number): number {
   if (ladinoTem(ID_CARACTERISTICA_CLASSE.golpeAstutoAprimorado, nivel)) return 2;
   return ladinoTem(ID_CARACTERISTICA_CLASSE.golpeAstuto, nivel) ? 1 : 0;
 }
 
-/** Aturdir, Nocaute e Obscurecer. [PH] [codeimplementation] — Entrega 6. */
+/** Aturdir, Nocaute e Obscurecer — ver `core/golpeAstuto.ts`. [codeimplementation] */
 export const temGolpesSujosLadino = (nivel: number) => ladinoTem(ID_CARACTERISTICA_CLASSE.golpesSujos, nivel);
 
 /** Reação: metade do dano de um ataque. [PH] [codeimplementation] — Entrega 7. */

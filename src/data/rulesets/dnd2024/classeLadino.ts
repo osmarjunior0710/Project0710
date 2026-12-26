@@ -140,7 +140,7 @@ export const caracteristicasClasseLadino: CaracteristicaClasse[] = [
     descricao:
       'Você encontrou maneiras astutas de aplicar seu Ataque Furtivo. Ao causar dano com ele, você pode adicionar um dos seguintes efeitos de Golpe Astuto, cada um com um custo em dados que deve ser subtraído do dano total do Ataque Furtivo. Remova o dado antes de jogar, e o efeito ocorre imediatamente após o dano. Por exemplo, ao escolher o efeito Envenenar, retire 1d6 de dano do Ataque Furtivo antes de jogá-lo. Se um efeito de Golpe Astuto exigir uma salvaguarda, a CD é igual a 8 mais seu modificador de Destreza e Bônus de Proficiência. Envenenar (Custo: 1d6). Você adiciona uma toxina ao seu ataque, forçando o alvo a realizar uma salvaguarda de Constituição. Se falhar, o alvo tem a condição Envenenado por 1 minuto. No final de cada um dos turnos do alvo Envenenado, ele repete a salvaguarda, encerrando o efeito em si em caso de sucesso. Para usar esse efeito, você deve ter um Kit de Veneno com você. Retirada (Custo: 1d6). Imediatamente após o ataque, você se move até metade do seu Deslocamento sem provocar Ataques de Oportunidade. Tropeço (Custo: 1d6). Se o alvo for Grande ou menor, ele deve ser bem-sucedido em uma salvaguarda de Destreza ou tem a condição Caído.',
     tipoAcao: 'Passiva / Estática',
-    statusImplementacao: 'placeholder-codeimplementation',
+    statusImplementacao: 'codeimplementation',
   },
   {
     classe: 'Ladino',
@@ -176,7 +176,7 @@ export const caracteristicasClasseLadino: CaracteristicaClasse[] = [
     descricao:
       'Você pode usar até dois efeitos de Golpe Astuto ao causar dano de Ataque Furtivo, pagando o custo do dado por cada efeito.',
     tipoAcao: 'Passiva / Estática',
-    statusImplementacao: 'placeholder-codeimplementation',
+    statusImplementacao: 'codeimplementation',
   },
   {
     classe: 'Ladino',
@@ -185,7 +185,7 @@ export const caracteristicasClasseLadino: CaracteristicaClasse[] = [
     descricao:
       'Você praticou novas maneiras de usar seu Ataque Furtivo de forma engenhosa. Os seguintes efeitos agora estão entre suas opções de Golpe Astuto. Aturdir (Custo: 2d6). O alvo deve ser bem-sucedido em uma salvaguarda de Constituição ou, no próximo turno, pode apenas se mover, executar uma ação ou uma Ação Bônus. Nocaute (Custo: 6d6). O alvo deve ser bem-sucedido em uma salvaguarda de Constituição ou tem a condição Inconsciente por 1 minuto ou até sofrer qualquer dano. O alvo Inconsciente repete a salvaguarda no final de cada um dos turnos dele, encerrando o efeito em caso de sucesso. Obscurecer (Custo: 3d6). O alvo deve ser bem-sucedido em uma salvaguarda de Destreza, ou tem a condição Cego até o final do próximo turno dele.',
     tipoAcao: 'Passiva / Estática',
-    statusImplementacao: 'placeholder-codeimplementation',
+    statusImplementacao: 'codeimplementation',
   },
   {
     classe: 'Ladino',

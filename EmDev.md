@@ -30,7 +30,8 @@ característica em `core/ladino.ts`, com `[PH]` até serem ligadas.
   turno" do próprio turno (`acertoForaDoTurnoRef`): quem limita é a Reação.
 - [x] **5. Ação Ardilosa e Mira Firme.** Toda jogada de ataque nova feita no próprio turno precisa chamar
   `consumirMiraFirme()` (CombatTab); Reação não chama.
-- [ ] **6. Golpe Astuto completo** (níveis 5, 11 e 14).
+- [x] **6. Golpe Astuto completo** (níveis 5, 11 e 14): `core/golpeAstuto.ts`. Efeito novo = 1 item em
+  `EFEITOS_GOLPE_ASTUTO` (o Ataque Escondido da Entrega 11 entra ali).
 - [ ] **7. Esquiva Sobrenatural e Evasão.**
 - [ ] **8. Talento Confiável, Mente Escorregadia e Elusivo.**
 - [ ] **9. Golpe de Sorte** (entra em `core/recursosVisiveis.ts`).

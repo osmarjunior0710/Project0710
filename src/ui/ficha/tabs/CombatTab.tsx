@@ -83,6 +83,7 @@ import AcaoPanelContent, { type PedidoEfeitosAoAcertar } from '../combat/AcaoPan
 import EfeitosAoAcertarModal from '../../components/EfeitosAoAcertarModal';
 import EscolherProximoEfeitoModal from '../../components/EscolherProximoEfeitoModal';
 import {
+  dadosRestantes,
   marcadosDaFase,
   proximoPassoDaFila,
   removerDaFila,
@@ -90,8 +91,8 @@ import {
   rotuloDosExtras,
   type DadoExtraDano,
 } from '../../../core/efeitosAoAcertar';
+import { efeitoGolpeAstutoPorId, efeitosGolpeAstutoLadino, textoRetirada, type EfeitoGolpeAstuto } from '../../../core/golpeAstuto';
 import {
-  dadosAtaqueFurtivoLadino,
   efeitoAtaqueFurtivoLadino,
   ID_ATAQUE_FURTIVO,
   temAcaoArdilosaLadino,
@@ -448,6 +449,9 @@ interface CombatTabProps {
     onUsarAtaqueFurtivo: () => void;
     miraFirme: EstadoMiraFirme;
     onMudarMiraFirme: (estado: EstadoMiraFirme) => void;
+    explicacaoCdGolpeAstuto: ExplicacaoCalculo;
+    temKitDeVeneno: boolean;
+    deslocamentoM: number;
   };
   apiceElemental: {
     disponivel: boolean;
@@ -1260,6 +1264,7 @@ export default function CombatTab({
   const [explosaoResultado, setExplosaoResultado] = useState<{ elemento: string; dano: number } | null>(null);
   const [elementoPendente, setElementoPendente] = useState<{ aoFechar?: () => void } | null>(null);
   const [empurraoElemental, setEmpurraoElemental] = useState<{ elemento: string; aoFechar?: () => void } | null>(null);
+  const [golpeAstutoAberto, setGolpeAstutoAberto] = useState<{ efeito: EfeitoGolpeAstuto; aoFechar: () => void } | null>(null);
   const [golpeAtordoanteAberto, setGolpeAtordoanteAberto] = useState<{ aoFechar?: () => void } | null>(null);
   const [ramosDaArvoreAberto, setRamosDaArvoreAberto] = useState(false);
   const [repudiarInimigosAberto, setRepudiarInimigosAberto] = useState(false);
@@ -2012,7 +2017,11 @@ export default function CombatTab({
         vantagem: resolverVantagem(false, desvantagemForcaDestreza || armadura !== null),
       });
     }
-    escolherNoPainel('bonus', '🫥 Esconder', 'Teste de Furtividade.');
+    escolherNoPainel(
+      'bonus',
+      '🫥 Esconder',
+      'com 15 ou mais você fica escondido, até atacar, fazer barulho ou ser achado. Guarde o total: é o número que o inimigo precisa tirar pra te achar.',
+    );
   }
 
   /** Fluxo Acerto/Erro sempre (retrofit 2026-09, ver
@@ -2456,7 +2465,16 @@ export default function CombatTab({
       vantagem,
       jaUsadoNoTurno: !foraDoTurno && ataqueFurtivoUsadoRef.current,
     });
-    if (furtivo) lista.push(furtivo);
+    if (furtivo) {
+      lista.push(
+        furtivo,
+        ...efeitosGolpeAstutoLadino({
+          nivelLadino: ladino.nivel,
+          temKitDeVeneno: ladino.temKitDeVeneno,
+          deslocamentoM: ladino.deslocamentoM,
+        }),
+      );
+    }
     if (desarmado && apiceGolpesDisponivelAgora()) {
       lista.push({
         id: 'apice',
@@ -2620,7 +2638,10 @@ export default function CombatTab({
             ataqueFurtivoUsadoRef.current = true;
             ladino.onUsarAtaqueFurtivo();
           }
-          extras.push({ quantidade: dadosAtaqueFurtivoLadino(ladino.nivel), lados: 6, rotulo: 'Ataque Furtivo' });
+          // Golpe Astuto tira os dados antes de rolar (pode até zerar: Nocaute + 1 efeito no nível 14).
+          const furtivo = pedido.efeitos.find((e) => e.id === ID_ATAQUE_FURTIVO)!;
+          const quantidade = dadosRestantes(furtivo, pedido.efeitos, marcados);
+          if (quantidade > 0) extras.push({ quantidade, lados: 6, rotulo: 'Ataque Furtivo' });
         }
         const fila = marcadosDaFase(pedido.efeitos, marcados, 'depois');
         pedido.rolarDano(extras, () => rodarFilaAoAcertar(fila, pedido.aoFinalizar));
@@ -2652,7 +2673,10 @@ export default function CombatTab({
 
   /** Resolve UM efeito da fila; `aoFechar` continua a fila quando o popup/ação dele termina. */
   function executarEfeitoAoAcertar(id: string, aoFechar: () => void) {
-    if (id === 'atordoante') {
+    const golpeAstuto = efeitoGolpeAstutoPorId(id);
+    if (golpeAstuto) {
+      setGolpeAstutoAberto({ efeito: golpeAstuto, aoFechar });
+    } else if (id === 'atordoante') {
       abrirGolpeAtordoante(aoFechar);
     } else if (id === 'tipo-dano') {
       setTipoDanoJanela({
@@ -2685,6 +2709,12 @@ export default function CombatTab({
     } else {
       aoFechar();
     }
+  }
+
+  function fecharGolpeAstuto() {
+    const depois = golpeAstutoAberto?.aoFechar;
+    setGolpeAstutoAberto(null);
+    depois?.();
   }
 
   function abrirElemental(aoFechar?: () => void) {
@@ -4213,6 +4243,21 @@ export default function CombatTab({
             depois?.();
           }}
         />
+      )}
+      {golpeAstutoAberto?.efeito.salvaguarda && (
+        <SalvaguardaDoAlvoModal
+          titulo={golpeAstutoAberto.efeito.nome}
+          atributo={golpeAstutoAberto.efeito.salvaguarda.atributo}
+          cd={Number(ladino.explicacaoCdGolpeAstuto.total.valor)}
+          explicacaoCd={ladino.explicacaoCdGolpeAstuto}
+          textoSucesso="nada acontece"
+          textoFalha={golpeAstutoAberto.efeito.salvaguarda.falha}
+          aviso={golpeAstutoAberto.efeito.salvaguarda.aviso}
+          onFechar={fecharGolpeAstuto}
+        />
+      )}
+      {golpeAstutoAberto && !golpeAstutoAberto.efeito.salvaguarda && (
+        <AvisoModal titulo={golpeAstutoAberto.efeito.nome} texto={textoRetirada(ladino.deslocamentoM)} onFechar={fecharGolpeAstuto} />
       )}
       {golpeAtordoanteAberto && (
         <SalvaguardaDoAlvoModal

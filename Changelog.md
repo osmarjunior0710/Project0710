@@ -5,6 +5,12 @@
 > nova sempre primeiro, nunca reordenar as antigas, sempre pelo menos
 > 1 linha em branco entre 2 entradas.
 
+## v202612_0010
+
+Ladino: Golpe Astuto completo (níveis 5, 11 e 14). Na janela ao acertar, com o Ataque Furtivo marcado, dá pra trocar
+dados por Envenenar, Retirada, Tropeço, Aturdir, Obscurecer ou Nocaute. O app tira os dados antes de rolar e, depois do
+dano, mostra a salvaguarda do alvo com a CD. O botão "Rolar dano" fica sempre visível. Esconder agora diz que precisa de 15.
+
 ## v202612_2120
 
 Ladino: Ação Ardilosa e Mira Firme funcionando no painel de Bônus. Correr, Desengajar e Esconder (que rola

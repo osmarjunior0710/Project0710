@@ -91,6 +91,7 @@ import { ataqueDeOportunidade, ataqueAtual, ataqueBonusMaoSecundaria, ataqueDesa
 import { armas } from '../../data/rulesets/dnd2024/armas';
 import { explicarCdGolpeDeEscudo } from '../../core/golpeDeEscudo';
 import { temEvasao } from '../../core/evasao';
+import { explicarCdGolpeAstuto, NOME_KIT_DE_VENENO } from '../../core/golpeAstuto';
 import type { EstadoMiraFirme } from '../../core/ladino';
 import { calcularDeslocamento, deslocamentoDaEspecie, estaEquipado, forcaMinimaDaArmadura, formatarMetros } from '../../core/deslocamento';
 import { resistenciaApiceValida, temApiceElemental } from '../../core/apiceElemental';
@@ -4324,6 +4325,9 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
               onUsarAtaqueFurtivo: () => setAtaqueFurtivoUsadoTurno(true),
               miraFirme: miraFirmeTurno,
               onMudarMiraFirme: setMiraFirmeTurno,
+              explicacaoCdGolpeAstuto: explicarCdGolpeAstuto(desMod, bonusProficienciaAtual),
+              temKitDeVeneno: itensMochila.some((it) => it.nome === NOME_KIT_DE_VENENO && it.quantidade > 0),
+              deslocamentoM: deslocamento.totalM,
             }}
             apiceElemental={{
               disponivel: temApiceElemental(mongeEntry?.nivel ?? 0, mongeEntry?.subclasse),

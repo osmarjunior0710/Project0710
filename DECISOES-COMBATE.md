@@ -748,6 +748,10 @@ linha (janela própria). Custo de recurso é gasto quando o efeito executa. Ataq
 `foraDoTurno: true` e nenhum efeito é marcado como usado no turno do jogador. O título da rolagem não pode começar com
 "Ataque —": esse começo libera o Cortar no crítico.
 
+**Efeito que gasta dados de outro efeito** (ex.: Golpe Astuto → Ataque Furtivo): o principal leva `dados` (quantidade,
+lados, limite) e os ligados levam `dependeDe` + `custoDados`. Só aparecem com o principal marcado, somem ao desmarcar, e
+quem não dá pra marcar mostra o motivo (`motivoBloqueio`). `dadosRestantes` diz quantos dados rolar, já descontados.
+
 ## Fluxo Acerto/Erro sem "renunciar" nada antes — Esmagador/Talhador/Ancestralidade Gigante
 
 Diferente do Golpe Brutal (o 1º caso do Fluxo Acerto/Erro), Esmagador/
