@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ataqueComArma, ataqueDesarmado, ataqueBonusMaoSecundaria } from './ataque';
+import { ataqueComArma, ataqueDeOportunidade, ataqueDesarmado, ataqueBonusMaoSecundaria } from './ataque';
 import { armas } from '../data/rulesets/dnd2024/armas';
 import { classes } from '../data/rulesets/dnd2024/classes';
 
@@ -231,5 +231,20 @@ describe('Monge — Artes Marciais (Ataques com Destreza + Dado de Artes Marciai
   it('Monge nível 5+ (Dado de Artes Marciais sobe pra 1d8): Ataque Desarmado reflete o novo dado', () => {
     const r = ataqueDesarmado(monge, 5, 3, [], 0, 1);
     expect(r.info.danoLados).toBe(8);
+  });
+});
+
+describe('ataqueDeOportunidade', () => {
+  const desarmado = ataqueDesarmado(guerreiro, 1, 3);
+  it('usa a arma da Mão Principal quando ela é Corpo a Corpo', () => {
+    const arma = ataqueComArma(rapieira, guerreiro, 1, 1, 3, false);
+    expect(ataqueDeOportunidade(arma, desarmado)).toBe(arma);
+    expect(arma.info.acuidadeOuDistancia).toBe(true);
+  });
+  it('borda: com arma à distância (ou sem arma) vira Ataque Desarmado, que não serve pro Ataque Furtivo', () => {
+    const arco = ataqueComArma(arcoLongo, guerreiro, 1, 1, 3, false);
+    expect(ataqueDeOportunidade(arco, desarmado)).toBe(desarmado);
+    expect(ataqueDeOportunidade(desarmado, desarmado)).toBe(desarmado);
+    expect(desarmado.info.acuidadeOuDistancia ?? false).toBe(false);
   });
 });

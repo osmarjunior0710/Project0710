@@ -1,3 +1,4 @@
+import type { AtaqueResolvido } from '../../../core/ataque';
 import { useState } from 'react';
 import type { Magia } from '../../../data/rulesets/dnd2024/magias';
 import type { Pet } from '../../../core/pets';
@@ -32,6 +33,10 @@ interface ReacaoPanelContentProps {
    * `core/proficienciaArmadura.ts`). */
   desvantagemForcaDestreza: boolean;
   onEscolher: (nome: string, desc: string) => void;
+  /** Ataque já resolvido (arma Corpo a Corpo ou Desarmado); `null` = sem classe definida. */
+  ataqueOportunidade: AtaqueResolvido | null;
+  armaPrincipalADistancia: boolean;
+  onAtaqueDeOportunidade: () => void;
   /** Magia com `ataqueOuSalvaguarda` de tipo salvaguarda — abre o Modal
    * de Salvaguarda (CD + atributo + sucesso/falha), que vive em
    * CombatTab. Reação nunca faz upcast, então `circuloUsado` é sempre
@@ -195,6 +200,9 @@ interface ReacaoPanelContentProps {
 export default function ReacaoPanelContent({
   desvantagemForcaDestreza,
   onEscolher,
+  ataqueOportunidade,
+  armaPrincipalADistancia,
+  onAtaqueDeOportunidade,
   onAbrirSalvaguarda,
   gastarSlotCirculo,
   espacos,
@@ -577,21 +585,16 @@ export default function ReacaoPanelContent({
 
   const blocos: BlocoPainel[] = [
     { grupo: 'topo', no: (
-      (
-            <div
-              className={styles.row}
-              onClick={() =>
-                onEscolher(
-                  '⚔ Ataque de Oportunidade',
-                  'Disponível por padrão pra qualquer personagem, quando um inimigo visível sai do seu alcance.',
-                )
-              }
-            >
-              <div className={styles.rowName}>⚔ Ataque de Oportunidade</div>
-              {detalhesAtivo && (
-                <div className={styles.rowDesc}>Disponível por padrão pra qualquer personagem, sem precisar de característica de classe</div>
-              )}
-            </div>
+      ataqueOportunidade && (
+              <div className={styles.row} onClick={onAtaqueDeOportunidade}>
+                <div className={styles.rowName}>⚔ Ataque de Oportunidade — {ataqueOportunidade.nome}</div>
+                {detalhesAtivo && (
+                  <div className={styles.rowDesc}>
+                    Um inimigo que você vê saiu do seu alcance: ataque antes que ele se afaste. {ataqueOportunidade.descricao}
+                    {armaPrincipalADistancia && ' Sua arma é à distância e este ataque é só corpo a corpo, por isso vai desarmado.'}
+                  </div>
+                )}
+              </div>
             )
     ) },
     { grupo: 'Bardo', no: (

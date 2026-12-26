@@ -243,7 +243,7 @@ Acertou! O que usar?
 ## Regras de funcionamento
 
 - **Nível usado:** sempre o nível de Ladino, nunca o nível total. Bônus de Proficiência usa o nível total.
-- **Uma vez por turno:** o controle vale para a Ação, a Mão Secundária e ataques encadeados de outras classes (Ataque Extra, Torrente de Golpes, Cortar). Zera no "Fim do Turno". O Ataque de Oportunidade acontece no turno de outro e tem controle próprio.
+- **Uma vez por turno:** o controle vale para a Ação, a Mão Secundária e ataques encadeados de outras classes (Ataque Extra, Torrente de Golpes, Cortar). Zera no "Fim do Turno". O Ataque de Oportunidade acontece no turno de outro: não olha nem gasta o uso do turno do jogador (vale também pra Golpe Atordoante, Ápice, Esmagador e Talhador); quem limita é a Reação. Raízes Devastadoras fica fora dele, porque o texto diz "durante o seu turno".
 - **Mira Firme:** vale para o próximo ataque e some depois dele ou no Fim do Turno. Junto com Desvantagem, as duas se anulam (regra que o app já segue).
 - **Talento Confiável e Força Indomável** no mesmo teste: primeiro o dado de 9 ou menos vira 10, depois se compara com o valor de Força.
 - **Evasão:** se o personagem tem Monge e Ladino, o aviso aparece uma vez só.
@@ -297,7 +297,7 @@ Cada uma é publicada e testada sozinha, com teste automático e conferência em
 1. (feita) **Ladino na criação:** dados, textos, perícias, equipamento, idiomas, maestria, 20 níveis, entrada por multiclasse; entra no Char Multiclasse. As características aparecem com `[PH]` até ganharem mecânica.
 2. (feita, junto com a 1) **Especialização no nível 1:** passo novo na criação.
 3. (feita) **Ataque Furtivo:** linha na janela, com controle de uma vez por turno.
-4. **Ataque de Oportunidade rolando**, com Ataque Furtivo.
+4. (feita) **Ataque de Oportunidade rolando**, com Ataque Furtivo.
 5. **Ação Ardilosa e Mira Firme.**
 6. **Golpe Astuto completo:** níveis 5, 11 e 14.
 7. **Esquiva Sobrenatural e Evasão.**

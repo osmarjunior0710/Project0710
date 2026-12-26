@@ -402,3 +402,10 @@ Grupo D (Talentos — Fase 4).
   proficiência de armas e armaduras (o texto certo já está em `multiclasse.ts`). Achado planejando o Ladino.
 - **Maestria em Arma não soma entre classes**: um Guerreiro que entra em Ladino continua só com as armas de Maestria do
   Guerreiro (o Level Up compara o total com o limite da classe que subiu, não soma os dois).
+
+## Ataque de Oportunidade e ataques simples — o que falta
+
+- **Ataque de Oportunidade desarmado** só faz a opção Dano; o livro também permite Empurrar e Imobilizar.
+- **Sentinela** (alvo fica com Deslocamento 0) e **conjurar magia no lugar do ataque** (talento) não aparecem no fluxo.
+- **Golpes Radiantes (Paladino 11)** não entram no dano da Mão Secundária nem do Cortar, só no ataque da Ação e no de
+  Oportunidade. Pela regra valem em qualquer acerto com arma Corpo a Corpo ou Desarmado.

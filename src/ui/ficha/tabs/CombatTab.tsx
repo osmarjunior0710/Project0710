@@ -47,7 +47,6 @@ import {
 import { esmagamentoAprimoradoElegivel, AVISO_ESMAGAMENTO_APRIMORADO } from '../../../core/esmagamentoTelecineticoAprimorado';
 import EsmagamentoAprimoradoEscolha from '../combat/EsmagamentoAprimoradoEscolha';
 import TelecineseIntensificadaEscolha from '../combat/TelecineseIntensificadaEscolha';
-import { resolverVantagem, type PericiaFinal } from '../../../core/calculoPersonagem';
 import { danoComCritico, dadoExtraPerfurador } from '../../../core/danoCritico';
 import {
   truqueElegivelTruquePotente,
@@ -92,6 +91,7 @@ import {
   type DadoExtraDano,
 } from '../../../core/efeitosAoAcertar';
 import { dadosAtaqueFurtivoLadino, efeitoAtaqueFurtivoLadino, ID_ATAQUE_FURTIVO } from '../../../core/ladino';
+import { resolverVantagem, fmtMod, type PericiaFinal } from '../../../core/calculoPersonagem';
 import EscolherEfeitoModal, { type PedidoEscolhaDeEfeito } from '../../components/EscolherEfeitoModal';
 import AtivarEfeitoModal from '../../components/AtivarEfeitoModal';
 import BonusPanelContent from '../combat/BonusPanelContent';
@@ -650,6 +650,8 @@ interface CombatTabProps {
   ataquesEstudados: CaracteristicaNivel | null;
   ajusteTatico: CaracteristicaNivel | null;
   ataqueAtual: AtaqueResolvido | null;
+  /** Ataque de Oportunidade: a arma principal se for Corpo a Corpo, senão o Ataque Desarmado. */
+  ataqueOportunidade: AtaqueResolvido | null;
   ataqueBonus: AtaqueResolvido | null;
   /** Torrente de Golpes (Monge) — sempre Ataque Desarmado, `null` =
    * personagem sem Pontos de Foco (não é Monge nível 2+). */
@@ -1046,6 +1048,7 @@ export default function CombatTab({
   ataquesEstudados,
   ajusteTatico,
   ataqueAtual,
+  ataqueOportunidade,
   ataqueBonus,
   ataqueTorrente,
   pontosDeFoco: { maximo: pontosDeFocoMaximo, restantes: pontosDeFocoRestantes, onUsar: onUsarPontoDeFoco },
@@ -1975,6 +1978,36 @@ export default function CombatTab({
     setFeedback(`🗡 ${ataqueBonus.nome} (Mão Secundária) — ${ataqueBonus.descricao}`);
   }
 
+  /** Ataque de Oportunidade (Reação, no turno de outra criatura). O título não começa com "Ataque —" de propósito:
+   * esse começo libera o Cortar no crítico, que é Ação Bônus e só existe no próprio turno. */
+  function usarAtaqueDeOportunidade() {
+    if (!ataqueOportunidade) return;
+    const { nome, info } = ataqueOportunidade;
+    const bonusSagrada = armaSagrada.bonus;
+    const modAcerto = info.modAcerto + bonusSagrada;
+    rolarD20({
+      label: `Ataque de Oportunidade — ${nome}`,
+      formula: `1d20 + ${modAcerto}`,
+      mod: modAcerto,
+      explicacaoMod:
+        bonusSagrada > 0
+          ? {
+              linhas: [...info.explicacaoAcerto.linhas, { label: 'Arma Sagrada', valor: fmtMod(bonusSagrada) }],
+              total: { label: info.explicacaoAcerto.total.label, valor: fmtMod(modAcerto) },
+            }
+          : info.explicacaoAcerto,
+      vantagem: desvantagemForcaDestreza ? 'desvantagem' : undefined,
+      confirmarAcerto: {
+        onAcertou: ({ critico, vantagem }) =>
+          aoAcertarAtaqueSimples({ rotulo: 'Oportunidade', nome, info, critico, vantagem, armaPrincipal: true, foraDoTurno: true }),
+        onErrou: () => {},
+      },
+    });
+    onMarcarUsado('reacao');
+    setPainelAberto(null);
+    setFeedback(`⚔ Ataque de Oportunidade — ${nome}: rolagem de acerto feita.`);
+  }
+
   /** As 3 técnicas do Monge (Ação Bônus, ver sdd/sdd-monge.md seção 4)
    * — cada uma tem uma versão "de graça" e uma "gastando 1 Ponto de
    * Foco" (`comFoco`). Defesa Paciente/Passo do Vento só geram texto
@@ -2206,7 +2239,7 @@ export default function CombatTab({
     return golpeAtordoanteDisponivel({
       nivelMonge,
       pontosDeFocoRestantes,
-      usadoTurno: golpeAtordoante.usadoTurno || golpeAtordoanteUsadoRef.current,
+      usadoTurno: !acertoForaDoTurnoRef.current && (golpeAtordoante.usadoTurno || golpeAtordoanteUsadoRef.current),
       armaDeMongeOuDesarmado: ataque.armaDeMonge === true,
     });
   }
@@ -2281,7 +2314,7 @@ export default function CombatTab({
         nivelMonge,
         subclasseMonge: apiceElemental.disponivel ? SUBCLASSE_ELEMENTOS : null,
         sintoniaAtiva: sintoniaElemental.ativa,
-        usadoTurno: apiceElemental.golpesUsadoTurno || apiceGolpesUsadoRef.current,
+        usadoTurno: !acertoForaDoTurnoRef.current && (apiceElemental.golpesUsadoTurno || apiceGolpesUsadoRef.current),
       })
     );
   }
@@ -2293,6 +2326,9 @@ export default function CombatTab({
   useEffect(() => {
     ataqueFurtivoUsadoRef.current = ladino.ataqueFurtivoUsadoTurno;
   }, [ladino.ataqueFurtivoUsadoTurno]);
+  // `true` enquanto o acerto em andamento é do Ataque de Oportunidade (turno de OUTRA criatura): "1x por turno" é por
+  // turno de qualquer um, então ele não olha nem gasta o uso do turno do próprio jogador. Todo acerto redefine.
+  const acertoForaDoTurnoRef = useRef(false);
   // Foco restante sempre atual (o 2º/3º ataque da Torrente nasce de dentro do callback do 1º, com closure velha).
   const focoRestanteRef = useRef(pontosDeFocoRestantes);
   focoRestanteRef.current = pontosDeFocoRestantes;
@@ -2345,13 +2381,15 @@ export default function CombatTab({
     desarmado: boolean,
     vantagem: 'vantagem' | 'desvantagem' | null,
     armaPrincipal = true,
+    foraDoTurno = false,
   ): EfeitoAoAcertar[] {
+    acertoForaDoTurnoRef.current = foraDoTurno;
     const lista: EfeitoAoAcertar[] = [];
     const furtivo = efeitoAtaqueFurtivoLadino({
       nivelLadino: ladino.nivel,
       acuidadeOuDistancia: ataque.acuidadeOuDistancia ?? false,
       vantagem,
-      jaUsadoNoTurno: ataqueFurtivoUsadoRef.current,
+      jaUsadoNoTurno: !foraDoTurno && ataqueFurtivoUsadoRef.current,
     });
     if (furtivo) lista.push(furtivo);
     if (desarmado && apiceGolpesDisponivelAgora()) {
@@ -2402,7 +2440,8 @@ export default function CombatTab({
         fase: 'depois',
       });
     }
-    if (armaPrincipal && raizesDevastadorasDisponivel) {
+    // Raízes: o texto diz "durante o seu turno".
+    if (armaPrincipal && !foraDoTurno && raizesDevastadorasDisponivel) {
       lista.push({
         id: 'raizes',
         nome: '🌳 Raízes Devastadoras',
@@ -2458,9 +2497,13 @@ export default function CombatTab({
   /** Fluxo "ao acertar" dos ataques simples (Mão Secundária, Cortar): lista de efeitos → dano (com os extras da
    * fase 'dano') → fila. Sem nenhum efeito elegível rola o dano direto. `armaPrincipal` = false na Mão Secundária
    * (Raízes e Arma Sagrada valem só pra arma principal). */
-  function aoAcertarAtaqueSimples(p: { rotulo: string; nome: string; info: AtaqueInfo; critico: boolean; vantagem: 'vantagem' | 'desvantagem' | null; armaPrincipal: boolean }) {
+  function aoAcertarAtaqueSimples(p: { rotulo: string; nome: string; info: AtaqueInfo; critico: boolean; vantagem: 'vantagem' | 'desvantagem' | null; armaPrincipal: boolean; foraDoTurno?: boolean }) {
     const desarmado = p.nome.endsWith('Ataque Desarmado');
-    const rolarDano = (extras: DadoExtraDano<LadosDado>[], aoFecharDano: () => void) => {
+    // Golpes Radiantes (Paladino 11): por enquanto só no Ataque de Oportunidade (Mão Secundária/Cortar: ver Backlog).
+    const radiantes: DadoExtraDano<LadosDado>[] =
+      p.foraDoTurno && temGolpesRadiantes && p.info.corpoACorpo ? [{ quantidade: 1, lados: 8, rotulo: 'Golpes Radiantes' }] : [];
+    const rolarDano = (escolhidos: DadoExtraDano<LadosDado>[], aoFecharDano: () => void) => {
+      const extras = [...radiantes, ...escolhidos];
       const dano = danoComCritico(
         {
           quantidade: p.info.danoQuantidade,
@@ -2483,7 +2526,7 @@ export default function CombatTab({
         confirmarFechamento: { aoTocar: aoFecharDano },
       });
     };
-    const efeitos = efeitosAoAcertar(p.info, desarmado, p.vantagem, p.armaPrincipal);
+    const efeitos = efeitosAoAcertar(p.info, desarmado, p.vantagem, p.armaPrincipal, p.foraDoTurno);
     if (efeitos.length === 0) {
       rolarDano([], () => {});
       return;
@@ -2500,14 +2543,18 @@ export default function CombatTab({
         const marcados = new Set(ids);
         const extras: DadoExtraDano<LadosDado>[] = [];
         if (marcados.has('apice') && apiceGolpesDisponivelAgora()) {
-          apiceGolpesUsadoRef.current = true;
-          apiceElemental.onUsarGolpes();
+          if (!acertoForaDoTurnoRef.current) {
+            apiceGolpesUsadoRef.current = true;
+            apiceElemental.onUsarGolpes();
+          }
           extras.push({ quantidade: 1, lados: ladosArtesMarciaisMonge as LadosDado, rotulo: 'Ápice' });
           setFeedback('➕ Ápice Elemental — o dado extra já entrou na rolagem de dano.');
         }
-        if (marcados.has(ID_ATAQUE_FURTIVO) && !ataqueFurtivoUsadoRef.current) {
-          ataqueFurtivoUsadoRef.current = true;
-          ladino.onUsarAtaqueFurtivo();
+        if (marcados.has(ID_ATAQUE_FURTIVO)) {
+          if (!acertoForaDoTurnoRef.current) {
+            ataqueFurtivoUsadoRef.current = true;
+            ladino.onUsarAtaqueFurtivo();
+          }
           extras.push({ quantidade: dadosAtaqueFurtivoLadino(ladino.nivel), lados: 6, rotulo: 'Ataque Furtivo' });
         }
         const fila = marcadosDaFase(pedido.efeitos, marcados, 'depois');
@@ -2552,7 +2599,7 @@ export default function CombatTab({
             return;
           }
           if (nome === tipoDanoTrocaTalentoSelvagemAtual) {
-            onUsarTrocaTipoDeDanoTalentoSelvagem();
+            if (!acertoForaDoTurnoRef.current) onUsarTrocaTipoDeDanoTalentoSelvagem();
           }
           setFeedback(`🎯 Tipo de dano: ${nome}.`);
           aoFechar();
@@ -2584,8 +2631,10 @@ export default function CombatTab({
       aoFechar?.();
       return;
     }
-    golpeAtordoanteUsadoRef.current = true;
-    golpeAtordoante.onUsar();
+    if (!acertoForaDoTurnoRef.current) {
+      golpeAtordoanteUsadoRef.current = true;
+      golpeAtordoante.onUsar();
+    }
     setGolpeAtordoanteAberto({ aoFechar });
   }
 
@@ -2707,7 +2756,9 @@ export default function CombatTab({
   function ativarGolpeCondicional() {
     if (!golpeCondicionalPendente) return;
     const { titulo, textoEfeito } = TEXTOS_GOLPE_CONDICIONAL[golpeCondicionalPendente];
-    if (golpeCondicionalPendente === 'esmagador') {
+    if (acertoForaDoTurnoRef.current) {
+      // Turno de outra criatura: não gasta o uso do próprio turno.
+    } else if (golpeCondicionalPendente === 'esmagador') {
       esmagadorUsadoRef.current = true;
       onAtivarEsmagador();
     } else {
@@ -3821,6 +3872,9 @@ export default function CombatTab({
         <ReacaoPanelContent
           desvantagemForcaDestreza={desvantagemForcaDestreza}
           onEscolher={(nome, desc) => escolherNoPainel('reacao', nome, desc)}
+          ataqueOportunidade={ataqueOportunidade}
+          armaPrincipalADistancia={ataqueAtual !== null && !ataqueAtual.info.corpoACorpo}
+          onAtaqueDeOportunidade={usarAtaqueDeOportunidade}
           onAbrirSalvaguarda={abrirSalvaguarda}
           gastarSlotCirculo={onGastarSlotCirculo}
           espacos={espacos}

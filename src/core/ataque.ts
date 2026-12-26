@@ -261,6 +261,12 @@ export function ataqueAtual(
     : ataqueDesarmado(classe, nivel, forMod, talentosAtuais, bonusDanoSeForca, desMod);
 }
 
+/** Ataque de Oportunidade (Reação, vale pra qualquer classe): só corpo a corpo — a arma da Mão Principal se for
+ * Corpo a Corpo, senão o Ataque Desarmado. */
+export function ataqueDeOportunidade(principal: AtaqueResolvido, desarmado: AtaqueResolvido): AtaqueResolvido {
+  return principal.info.corpoACorpo ? principal : desarmado;
+}
+
 /**
  * Ataque bônus da propriedade Leve (E3.3) — só existe quando a arma
  * da Mão Principal E a da Mão Secundária forem as duas Leve

@@ -87,7 +87,7 @@ import {
   resumoEquipado,
   type SlotEquipamento,
 } from '../../core/equipamento';
-import { ataqueAtual, ataqueBonusMaoSecundaria, ataqueDesarmado } from '../../core/ataque';
+import { ataqueDeOportunidade, ataqueAtual, ataqueBonusMaoSecundaria, ataqueDesarmado } from '../../core/ataque';
 import { armas } from '../../data/rulesets/dnd2024/armas';
 import { explicarCdGolpeDeEscudo } from '../../core/golpeDeEscudo';
 import { temEvasao } from '../../core/evasao';
@@ -1650,6 +1650,16 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
   const ataqueTorrente =
     classeMonge && mongeEntry
       ? ataqueDesarmado(classeMonge, mongeEntry.nivel, forMod, talentosEfetivos, furiaAtiva ? furiaBonusDano : 0, desMod)
+      : null;
+
+  // Ataque de Oportunidade (Reação, todas as classes) — ver `core/ataque.ts`.
+  const ataqueOportunidade =
+    classe && ataque
+      ? ataqueDeOportunidade(
+          ataque,
+          ataqueTorrente ??
+            ataqueDesarmado(classe, personagem.nivel, forMod, talentosEfetivos, furiaAtiva ? furiaBonusDano : 0, desMod),
+        )
       : null;
 
   // Esmagador/Talhador — só oferece quando o ataque PRINCIPAL causa o
@@ -4421,6 +4431,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
             ataqueAtual={ataque}
             ataqueBonus={ataqueBonus}
             ataqueTorrente={ataqueTorrente}
+            ataqueOportunidade={ataqueOportunidade}
             pontosDeFoco={{ maximo: pontosDeFocoMaximo, restantes: pontosDeFocoRestantes, onUsar: gastarPontoDeFoco }}
             metabolismoIncomumDisponivel={metabolismoIncomumDisponivel}
             ladosArtesMarciaisMonge={ladosArtesMarciaisMonge}

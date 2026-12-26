@@ -26,7 +26,8 @@ característica em `core/ladino.ts`, com `[PH]` até serem ligadas.
   pode depender de um campo gravado só na criação ou no Level Up; ler sempre do nível e da subclasse, com valor padrão.
 - [x] **3. Ataque Furtivo** na janela ao acertar: `ConfirmarAcerto.onAcertou` passa a dizer Vantagem/Desvantagem; controle
   de 1x por turno em `useRef`; rótulo do dano deixa de escrever "+ Ápice" pra qualquer dado extra. Testar 2º e 3º golpe.
-- [ ] **4. Ataque de Oportunidade rolando** (todas as classes), com Ataque Furtivo e controle próprio.
+- [x] **4. Ataque de Oportunidade rolando** (todas as classes), com Ataque Furtivo. Não olha nem gasta nenhum "1x por
+  turno" do próprio turno (`acertoForaDoTurnoRef`): quem limita é a Reação.
 - [ ] **5. Ação Ardilosa e Mira Firme.**
 - [ ] **6. Golpe Astuto completo** (níveis 5, 11 e 14).
 - [ ] **7. Esquiva Sobrenatural e Evasão.**

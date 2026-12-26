@@ -5,6 +5,12 @@
 > nova sempre primeiro, nunca reordenar as antigas, sempre pelo menos
 > 1 linha em branco entre 2 entradas.
 
+## v202612_2102
+
+O Ataque de Oportunidade agora rola de verdade, pra todas as classes: em Combate → Reação, ele usa a arma da Mão
+Principal (ou vai desarmado, se a arma for à distância), rola o acerto e o dano e gasta a Reação. O Ladino pode usar
+o Ataque Furtivo nele sem perder o do próprio turno.
+
 ## v202612_1832
 
 O Ataque Furtivo do Ladino funciona: ao acertar com arma de Acuidade ou à Distância, abre uma janela com ele.

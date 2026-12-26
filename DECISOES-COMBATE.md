@@ -744,6 +744,10 @@ linha (janela própria). Custo de recurso é gasto quando o efeito executa. Ataq
 (Torrente), ler props pelo valor mais recente via ref — closure velha já causou 2 bugs. Histórico em
 `aprendizados/sistemas/efeitos-ao-acertar.md`.
 
+**Ataque feito no turno de outra criatura (Reação):** "1x por turno" vale por turno de qualquer um, então o acerto passa
+`foraDoTurno: true` e nenhum efeito é marcado como usado no turno do jogador. O título da rolagem não pode começar com
+"Ataque —": esse começo libera o Cortar no crítico.
+
 ## Fluxo Acerto/Erro sem "renunciar" nada antes — Esmagador/Talhador/Ancestralidade Gigante
 
 Diferente do Golpe Brutal (o 1º caso do Fluxo Acerto/Erro), Esmagador/
