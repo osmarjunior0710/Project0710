@@ -48,11 +48,20 @@ export function efeitoAtaqueFurtivoLadino(p: {
   };
 }
 
-/** Correr, Desengajar ou Esconder como Ação Bônus. [PH] [codeimplementation] — Entrega 5. */
+/** Correr, Desengajar ou Esconder como Ação Bônus. [codeimplementation] */
 export const temAcaoArdilosaLadino = (nivel: number) => ladinoTem(ID_CARACTERISTICA_CLASSE.acaoArdilosa, nivel);
 
-/** Vantagem no próximo ataque do turno, Deslocamento 0. [PH] [codeimplementation] — Entrega 5. */
+/** Vantagem no próximo ataque do turno, Deslocamento 0. [codeimplementation] */
 export const temMiraFirmeLadino = (nivel: number) => ladinoTem(ID_CARACTERISTICA_CLASSE.miraFirme, nivel);
+
+/** Mira Firme no turno atual: `pronta` = o próximo ataque ainda vai ter Vantagem; `gasta` = já teve, mas o
+ * Deslocamento segue 0 até o Fim do Turno. `null` = não usou neste turno. */
+export type EstadoMiraFirme = 'pronta' | 'gasta' | null;
+
+/** Resolve a Mira Firme numa jogada de ataque: diz se ela dá Vantagem e como fica depois. */
+export function usarMiraFirmeNoAtaque(estado: EstadoMiraFirme): { daVantagem: boolean; depois: EstadoMiraFirme } {
+  return estado === 'pronta' ? { daVantagem: true, depois: 'gasta' } : { daVantagem: false, depois: estado };
+}
 
 /** Quantos efeitos de Golpe Astuto cabem num Ataque Furtivo (0, 1 ou 2). [PH] [codeimplementation] — Entrega 6. */
 export function limiteEfeitosGolpeAstutoLadino(nivel: number): number {

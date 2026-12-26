@@ -91,6 +91,7 @@ import { ataqueDeOportunidade, ataqueAtual, ataqueBonusMaoSecundaria, ataqueDesa
 import { armas } from '../../data/rulesets/dnd2024/armas';
 import { explicarCdGolpeDeEscudo } from '../../core/golpeDeEscudo';
 import { temEvasao } from '../../core/evasao';
+import type { EstadoMiraFirme } from '../../core/ladino';
 import { calcularDeslocamento, deslocamentoDaEspecie, estaEquipado, forcaMinimaDaArmadura, formatarMetros } from '../../core/deslocamento';
 import { resistenciaApiceValida, temApiceElemental } from '../../core/apiceElemental';
 import { CUSTO_FOCO_SINTONIA_ELEMENTAL, podeAtivarSintoniaElemental, temSintoniaElemental } from '../../core/sintoniaElemental';
@@ -579,6 +580,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
   // Transe Destrutivo (Psiônico, Psicinético nível 6, E6c-f) — dura 10 minutos, encerramento manual
   // (mesmo caso de Mente Aguçada, ver `core/transeDestrutivo.ts`).
   const [transeDestrutivoAtivo, setTranseDestrutivoAtivo] = useState(personagemSalvo.transeDestrutivoAtivo ?? false);
+  const [miraFirmeTurno, setMiraFirmeTurno] = useState<EstadoMiraFirme>(personagemSalvo.miraFirmeTurno ?? null);
   // Ataque Furtivo (Ladino) — 1x por turno.
   const [ataqueFurtivoUsadoTurno, setAtaqueFurtivoUsadoTurno] = useState(personagemSalvo.ataqueFurtivoUsadoTurno ?? false);
   const [apiceGolpesUsadoTurno, setApiceGolpesUsadoTurno] = useState(personagemSalvo.apiceGolpesUsadoTurno ?? false);
@@ -1547,6 +1549,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
     temDadivaDaVelocidade: talentosEfetivos.includes('dadiva-da-velocidade'),
     formaGrandeAtiva,
     passoDestrutivoAtivo: passoDestrutivoAtivoTurno,
+    zeradoPor: miraFirmeTurno ? 'Mira Firme (até o fim do turno)' : null,
     niveisExaustao: 0,
     velocidadesEspeciais: [
       ...(sintoniaElementalAtiva && mongeEntry && mongeEntry.subclasse === 'Combatente dos Elementos' && mongeEntry.nivel >= 11
@@ -1776,6 +1779,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
     transeDestrutivoAtivo,
     apiceGolpesUsadoTurno,
     ataqueFurtivoUsadoTurno,
+    miraFirmeTurno,
     passoDestrutivoAtivoTurno,
     resistenciaApiceElemental,
     resplendorSagradoGasto,
@@ -1909,6 +1913,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
       transeDestrutivoAtivo,
       apiceGolpesUsadoTurno,
       ataqueFurtivoUsadoTurno,
+      miraFirmeTurno,
       passoDestrutivoAtivoTurno,
       resistenciaApiceElemental,
       resplendorSagradoGasto,
@@ -2333,6 +2338,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
     setGolpeAtordoanteUsadoTurno(false);
     setApiceGolpesUsadoTurno(false);
     setAtaqueFurtivoUsadoTurno(false);
+    setMiraFirmeTurno(null);
     setPassoDestrutivoAtivoTurno(false);
     setForcaRevigoranteUsadaTurno(false);
     setEsmagadorUsadoTurno(false);
@@ -4316,6 +4322,8 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
               nivel: classesAtual.find((c) => c.classe === 'Ladino')?.nivel ?? 0,
               ataqueFurtivoUsadoTurno,
               onUsarAtaqueFurtivo: () => setAtaqueFurtivoUsadoTurno(true),
+              miraFirme: miraFirmeTurno,
+              onMudarMiraFirme: setMiraFirmeTurno,
             }}
             apiceElemental={{
               disponivel: temApiceElemental(mongeEntry?.nivel ?? 0, mongeEntry?.subclasse),

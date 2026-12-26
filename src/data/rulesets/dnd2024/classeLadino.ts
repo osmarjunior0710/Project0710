@@ -104,7 +104,7 @@ export const caracteristicasClasseLadino: CaracteristicaClasse[] = [
     descricao:
       'Seu pensamento rápido e agilidade permitem que você se mova e aja rapidamente. No seu turno, você pode executar uma das seguintes ações como uma Ação Bônus: Correr, Desengajar ou Esconder.',
     tipoAcao: 'Ação Bônus',
-    statusImplementacao: 'placeholder-codeimplementation',
+    statusImplementacao: 'codeimplementation',
   },
   {
     classe: 'Ladino',
@@ -113,7 +113,7 @@ export const caracteristicasClasseLadino: CaracteristicaClasse[] = [
     descricao:
       'Como uma Ação Bônus, você concede a si mesmo Vantagem em sua próxima jogada de ataque no turno atual. Você pode usar esta característica somente se não tiver se movido durante este turno e, após usá-la, seu Deslocamento é 0 até o final do turno atual.',
     tipoAcao: 'Ação Bônus',
-    statusImplementacao: 'placeholder-codeimplementation',
+    statusImplementacao: 'codeimplementation',
   },
   {
     classe: 'Ladino',

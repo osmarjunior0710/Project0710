@@ -90,7 +90,15 @@ import {
   rotuloDosExtras,
   type DadoExtraDano,
 } from '../../../core/efeitosAoAcertar';
-import { dadosAtaqueFurtivoLadino, efeitoAtaqueFurtivoLadino, ID_ATAQUE_FURTIVO } from '../../../core/ladino';
+import {
+  dadosAtaqueFurtivoLadino,
+  efeitoAtaqueFurtivoLadino,
+  ID_ATAQUE_FURTIVO,
+  temAcaoArdilosaLadino,
+  temMiraFirmeLadino,
+  usarMiraFirmeNoAtaque,
+  type EstadoMiraFirme,
+} from '../../../core/ladino';
 import { resolverVantagem, fmtMod, type PericiaFinal } from '../../../core/calculoPersonagem';
 import EscolherEfeitoModal, { type PedidoEscolhaDeEfeito } from '../../components/EscolherEfeitoModal';
 import AtivarEfeitoModal from '../../components/AtivarEfeitoModal';
@@ -434,7 +442,13 @@ interface CombatTabProps {
   /** Sintonia Elemental (Monge/Elementos nível 3) — card com Ativar (1 Foco)/Encerrar. */
   /** Ápice Elemental (Monge/Elementos nível 17) — Golpes Potencializados (1x por turno). */
   /** Ladino — `nivel` 0 = não tem a classe (ver `core/ladino.ts`). */
-  ladino: { nivel: number; ataqueFurtivoUsadoTurno: boolean; onUsarAtaqueFurtivo: () => void };
+  ladino: {
+    nivel: number;
+    ataqueFurtivoUsadoTurno: boolean;
+    onUsarAtaqueFurtivo: () => void;
+    miraFirme: EstadoMiraFirme;
+    onMudarMiraFirme: (estado: EstadoMiraFirme) => void;
+  };
   apiceElemental: {
     disponivel: boolean;
     golpesUsadoTurno: boolean;
@@ -1955,6 +1969,52 @@ export default function CombatTab({
     setFeedback('🎵 Inspiração de Bardo — 1 uso recuperado gastando 1 Espaço de Magia (sem ação necessária).');
   }
 
+  /** Chamada por TODA jogada de ataque feita no próprio turno (arma ou magia), nunca na Reação: diz se a Mira Firme
+   * dá Vantagem nessa jogada e já a gasta. */
+  function consumirMiraFirme(): boolean {
+    const { daVantagem, depois } = usarMiraFirmeNoAtaque(miraFirmeRef.current);
+    if (daVantagem) {
+      miraFirmeRef.current = depois;
+      ladino.onMudarMiraFirme(depois);
+    }
+    return daVantagem;
+  }
+
+  function usarMiraFirme() {
+    miraFirmeRef.current = 'pronta';
+    ladino.onMudarMiraFirme('pronta');
+    onMarcarUsado('bonus');
+    setPainelAberto(null);
+    setFeedback(null);
+  }
+
+  /** Ação Ardilosa (Ladino nível 2): as 3 ações do Cap. 1 como Ação Bônus. */
+  function usarAcaoArdilosa(acao: 'Correr' | 'Desengajar' | 'Esconder') {
+    if (acao === 'Correr') {
+      escolherNoPainel('bonus', '🏃‍♂️ Correr', `Neste turno você pode andar mais ${deslocamento}, além do normal.`);
+      return;
+    }
+    if (acao === 'Desengajar') {
+      escolherNoPainel('bonus', '💨 Desengajar', 'Seu movimento não provoca Ataques de Oportunidade pelo resto do turno.');
+      return;
+    }
+    const furtividade = pericias.find((p) => p.nome === 'Furtividade');
+    if (furtividade) {
+      const armadura = desvantagemFurtividadeArmadura;
+      rolarD20({
+        label: 'Furtividade',
+        formula: `1d20 ${furtividade.mod >= 0 ? '+' : '-'} ${Math.abs(furtividade.mod)}`,
+        mod: furtividade.mod,
+        explicacaoMod: armadura
+          ? { ...furtividade.explicacao, linhas: [...furtividade.explicacao.linhas, { label: 'Desvantagem', valor: `Armadura (${armadura})` }] }
+          : furtividade.explicacao,
+        categoria: 'atributoOuSalvaguarda',
+        vantagem: resolverVantagem(false, desvantagemForcaDestreza || armadura !== null),
+      });
+    }
+    escolherNoPainel('bonus', '🫥 Esconder', 'Teste de Furtividade.');
+  }
+
   /** Fluxo Acerto/Erro sempre (retrofit 2026-09, ver
    * `DECISOES-COMBATE.md`) — igual ao ataque principal
    * (`AcaoPanelContent.tsx` `rolarAtaque`), agora também com a lista de
@@ -1966,7 +2026,7 @@ export default function CombatTab({
       formula: `1d20 + ${ataqueBonus.info.modAcerto}`,
       mod: ataqueBonus.info.modAcerto,
       explicacaoMod: ataqueBonus.info.explicacaoAcerto,
-      vantagem: desvantagemForcaDestreza ? 'desvantagem' : undefined,
+      vantagem: resolverVantagem(consumirMiraFirme(), desvantagemForcaDestreza),
       confirmarAcerto: {
         onAcertou: ({ critico, vantagem }) =>
           aoAcertarAtaqueSimples({ rotulo: 'Mão Secundária', nome: ataqueBonus.nome, info: ataqueBonus.info, critico, vantagem, armaPrincipal: false }),
@@ -2127,7 +2187,7 @@ export default function CombatTab({
       formula: `1d20 + ${ataqueTorrente.info.modAcerto}`,
       mod: ataqueTorrente.info.modAcerto,
       explicacaoMod: ataqueTorrente.info.explicacaoAcerto,
-      vantagem: desvantagemForcaDestreza ? 'desvantagem' : undefined,
+      vantagem: resolverVantagem(consumirMiraFirme(), desvantagemForcaDestreza),
       confirmarAcerto: {
         onAcertou: ({ critico, vantagem }) => {
           const continuar = () => {
@@ -2183,7 +2243,7 @@ export default function CombatTab({
       formula: `1d20 + ${cortarAtaque.info.modAcerto}`,
       mod: cortarAtaque.info.modAcerto,
       explicacaoMod: cortarAtaque.info.explicacaoAcerto,
-      vantagem: desvantagemForcaDestreza ? 'desvantagem' : undefined,
+      vantagem: resolverVantagem(consumirMiraFirme(), desvantagemForcaDestreza),
       confirmarAcerto: {
         onAcertou: ({ critico, vantagem }) =>
           aoAcertarAtaqueSimples({ rotulo: 'Cortar', nome: cortarAtaque.nome, info: cortarAtaque.info, critico, vantagem, armaPrincipal: true }),
@@ -2326,6 +2386,11 @@ export default function CombatTab({
   useEffect(() => {
     ataqueFurtivoUsadoRef.current = ladino.ataqueFurtivoUsadoTurno;
   }, [ladino.ataqueFurtivoUsadoTurno]);
+  // Mira Firme (Ladino): ref pelo mesmo motivo do Ataque Furtivo (ataques encadeados nascem de closure antiga).
+  const miraFirmeRef = useRef(ladino.miraFirme);
+  useEffect(() => {
+    miraFirmeRef.current = ladino.miraFirme;
+  }, [ladino.miraFirme]);
   // `true` enquanto o acerto em andamento é do Ataque de Oportunidade (turno de OUTRA criatura): "1x por turno" é por
   // turno de qualquer um, então ele não olha nem gasta o uso do turno do próprio jogador. Todo acerto redefine.
   const acertoForaDoTurnoRef = useRef(false);
@@ -3456,6 +3521,15 @@ export default function CombatTab({
       )}
 
       <div className={styles.sepGrupo} />
+      {ladino.miraFirme && (
+        <div className="box" style={{ padding: 12, marginBottom: 12, borderLeft: `4px solid ${corDoRecursoDaClasse('Ladino')?.hex}` }}>
+          <div style={{ fontSize: 14 }}>🎯 Mira Firme {ladino.miraFirme === 'pronta' ? 'ativa' : 'já usada'}</div>
+          <div className="label" style={{ marginTop: 2 }}>
+            {ladino.miraFirme === 'pronta' && 'Seu próximo ataque deste turno já rola com Vantagem. '}
+            Você não pode mais se mover até o Fim do Turno.
+          </div>
+        </div>
+      )}
       <div className={styles.splitBtns}>
         {(['acao', 'bonus'] as RecursoTurno[]).map((categoria) => {
           const temAtaqueExtraPendente = categoria === 'acao' && ataquesFeitos > 0 && ataquesFeitos < numAtaques;
@@ -3653,6 +3727,7 @@ export default function CombatTab({
           perfuradorDisponivel={perfuradorDisponivel}
           temAtaqueImprudente={ataqueImprudenteDisponivel}
           ataqueImprudenteAtivo={ataqueImprudenteAtivo}
+          consumirMiraFirme={consumirMiraFirme}
           onAtivarAtaqueImprudente={onAtivarAtaqueImprudente}
           temGolpeBrutal={golpeBrutalDisponivel}
           golpeBrutalDados={golpeBrutalDados}
@@ -3785,6 +3860,12 @@ export default function CombatTab({
           cdMantoNecrotico={cdMantoNecrotico}
           onUsarRevelacaoCelestial={usarRevelacaoCelestial}
           acoesGenericasBonus={acoesGenericasBonus}
+          acaoArdilosaDisponivel={temAcaoArdilosaLadino(ladino.nivel)}
+          miraFirmeDisponivel={temMiraFirmeLadino(ladino.nivel)}
+          deslocamento={deslocamento}
+          onAcaoArdilosa={usarAcaoArdilosa}
+          onMiraFirme={usarMiraFirme}
+          consumirMiraFirme={consumirMiraFirme}
           mestreDaMorteDisponivel={mestreDaMorteDisponivel}
           petsMortoVivo={petsMortoVivo}
           pvTempMestreDaMorte={pvTempMestreDaMorte}

@@ -5,6 +5,12 @@
 > nova sempre primeiro, nunca reordenar as antigas, sempre pelo menos
 > 1 linha em branco entre 2 entradas.
 
+## v202612_2120
+
+Ladino: Ação Ardilosa e Mira Firme funcionando no painel de Bônus. Correr, Desengajar e Esconder (que rola
+Furtividade) gastam só a Ação Bônus. A Mira Firme faz o próximo ataque do turno rolar com Vantagem, mostra um aviso
+enquanto está ativa e deixa o Deslocamento em 0 m até o Fim do Turno. O título "Outras" não aparece mais vazio.
+
 ## v202612_2102
 
 O Ataque de Oportunidade agora rola de verdade, pra todas as classes: em Combate → Reação, ele usa a arma da Mão

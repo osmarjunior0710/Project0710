@@ -35,6 +35,8 @@ interface UsarMagiaPainelParams {
    * do "← Voltar" do próprio picker. */
   aberto: boolean;
   desvantagemForcaDestreza: boolean;
+  /** Mira Firme (Ladino): vale também pra jogada de ataque de magia. */
+  consumirMiraFirme: () => boolean;
   onEscolher: (nome: string, desc: string) => void;
   /** Magia com `ataqueOuSalvaguarda` de tipo salvaguarda — abre o Modal
    * de Salvaguarda (CD + atributo + sucesso/falha), que vive em
@@ -335,6 +337,7 @@ export function useUsarMagiaPainel(p: UsarMagiaPainelParams) {
       const dano = resultado.danoPendente;
       rolarD20({
         ...resultado.rollAcerto,
+        vantagem: p.consumirMiraFirme() ? 'vantagem' : undefined,
         confirmarAcerto: {
           onAcertou: ({ critico }) => {
             if (!dano) return;

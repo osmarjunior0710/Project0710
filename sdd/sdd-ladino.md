@@ -298,7 +298,7 @@ Cada uma é publicada e testada sozinha, com teste automático e conferência em
 2. (feita, junto com a 1) **Especialização no nível 1:** passo novo na criação.
 3. (feita) **Ataque Furtivo:** linha na janela, com controle de uma vez por turno.
 4. (feita) **Ataque de Oportunidade rolando**, com Ataque Furtivo.
-5. **Ação Ardilosa e Mira Firme.**
+5. (feita) **Ação Ardilosa e Mira Firme.**
 6. **Golpe Astuto completo:** níveis 5, 11 e 14.
 7. **Esquiva Sobrenatural e Evasão.**
 8. **Talento Confiável, Mente Escorregadia e Elusivo.**

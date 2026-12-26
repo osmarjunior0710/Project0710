@@ -47,6 +47,8 @@ export interface EntradaDeslocamento {
   formaGrandeAtiva: boolean;
   /** Passo Destrutivo (Ápice Elemental) ligado neste turno. */
   passoDestrutivoAtivo: boolean;
+  /** Efeito que zera o Deslocamento agora (ex.: "Mira Firme (até o fim do turno)") — vence todas as fontes. */
+  zeradoPor?: string | null;
   /** Níveis de Exaustão (hoje o app não rastreia condições — sempre 0). */
   niveisExaustao: number;
   /** Fontes extras de item/efeito (ex.: futuras botas mágicas), no mesmo formato. */
@@ -158,7 +160,7 @@ export function calcularDeslocamento(e: EntradaDeslocamento): ResultadoDeslocame
   const rotuloBase = e.baseSubespecieM != null ? `Base — ${e.rotuloSubespecie ?? 'sub-espécie'}` : 'Base da espécie';
   const fontes = listarFontesDeslocamento(e).filter((f) => f.tem);
   const soma = fontes.filter((f) => f.ativa).reduce((acc, f) => acc + f.metros, 0);
-  const totalM = Math.max(0, base + soma);
+  const totalM = e.zeradoPor ? 0 : Math.max(0, base + soma);
   const linhas = [
     { label: rotuloBase, valor: formatarMetros(base) },
     // Fonte inativa: o motivo vai no rótulo (coluna larga) e o valor sai entre parênteses (não soma).
@@ -167,6 +169,7 @@ export function calcularDeslocamento(e: EntradaDeslocamento): ResultadoDeslocame
         ? { label: f.rotulo, valor: formatarDelta(f.metros) }
         : { label: `${f.rotulo} — inativo: ${f.motivoInativa ?? 'condição não atendida'}`, valor: `(${formatarDelta(f.metros)})` },
     ),
+    ...(e.zeradoPor ? [{ label: e.zeradoPor, valor: 'vira 0 m' }] : []),
   ];
   // Voo/natação/escalada: linhas só informativas, depois das fontes (não somam).
   const especiais = (e.velocidadesEspeciais ?? []).map((v) => ({ label: v.rotulo, valor: v.valor }));

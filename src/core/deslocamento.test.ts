@@ -119,3 +119,14 @@ describe('estaEquipado (slot vazio pode vir como null OU undefined)', () => {
     expect(estaEquipado({ nome: 'Cota de Malha' })).toBe(true);
   });
 });
+
+describe('efeito que zera o Deslocamento (Mira Firme)', () => {
+  it('vira 0 mesmo com bônus, e o ⓘ diz o motivo', () => {
+    const r = calcularDeslocamento({ ...base, temVelocista: true, zeradoPor: 'Mira Firme' });
+    expect(r.totalM).toBe(0);
+    expect(r.explicacao.linhas.some((l) => l.label === 'Mira Firme')).toBe(true);
+  });
+  it('borda: `null` não muda nada', () => {
+    expect(calcularDeslocamento({ ...base, zeradoPor: null })).toEqual(calcularDeslocamento(base));
+  });
+});

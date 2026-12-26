@@ -28,7 +28,8 @@ característica em `core/ladino.ts`, com `[PH]` até serem ligadas.
   de 1x por turno em `useRef`; rótulo do dano deixa de escrever "+ Ápice" pra qualquer dado extra. Testar 2º e 3º golpe.
 - [x] **4. Ataque de Oportunidade rolando** (todas as classes), com Ataque Furtivo. Não olha nem gasta nenhum "1x por
   turno" do próprio turno (`acertoForaDoTurnoRef`): quem limita é a Reação.
-- [ ] **5. Ação Ardilosa e Mira Firme.**
+- [x] **5. Ação Ardilosa e Mira Firme.** Toda jogada de ataque nova feita no próprio turno precisa chamar
+  `consumirMiraFirme()` (CombatTab); Reação não chama.
 - [ ] **6. Golpe Astuto completo** (níveis 5, 11 e 14).
 - [ ] **7. Esquiva Sobrenatural e Evasão.**
 - [ ] **8. Talento Confiável, Mente Escorregadia e Elusivo.**

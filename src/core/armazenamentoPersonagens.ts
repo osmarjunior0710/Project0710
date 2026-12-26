@@ -476,6 +476,8 @@ export interface PersonagemSalvo {
   apiceGolpesUsadoTurno?: boolean;
   /** Ataque Furtivo (Ladino) já usado neste turno — reseta no Fim do Turno. */
   ataqueFurtivoUsadoTurno?: boolean;
+  /** Mira Firme (Ladino nível 3) neste turno — reseta no Fim do Turno (ver `core/ladino.ts`). */
+  miraFirmeTurno?: 'pronta' | 'gasta' | null;
   /** `true` = Passo Destrutivo (Ápice Elemental, nível 17) ligado NESTE turno (usou o Passo do
    * Vento com a Sintonia ativa) — reseta no Fim do Turno. */
   passoDestrutivoAtivoTurno?: boolean;

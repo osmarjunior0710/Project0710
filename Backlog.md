@@ -409,3 +409,8 @@ Grupo D (Talentos — Fase 4).
 - **Sentinela** (alvo fica com Deslocamento 0) e **conjurar magia no lugar do ataque** (talento) não aparecem no fluxo.
 - **Golpes Radiantes (Paladino 11)** não entram no dano da Mão Secundária nem do Cortar, só no ataque da Ação e no de
   Oportunidade. Pela regra valem em qualquer acerto com arma Corpo a Corpo ou Desarmado.
+
+## Ações que viram Ação Bônus — o que falta
+
+- **Procurar e Analisar pelo talento** (Analítico, Mente Aguçada) só mostram o texto no painel de Bônus; no painel de Ação
+  elas rolam a perícia. O Esconder da Ação Ardilosa já rola nos dois.

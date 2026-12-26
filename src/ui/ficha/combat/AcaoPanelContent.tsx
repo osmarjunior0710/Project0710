@@ -50,6 +50,8 @@ interface AcaoPanelContentProps {
    * magia (`modAcertoConjuracao`) não é afetado — usa o atributo de
    * conjuração, não Força/Destreza. */
   desvantagemForcaDestreza: boolean;
+  /** Mira Firme (Ladino): `true` = essa jogada de ataque tem Vantagem por ela; chamar já gasta. */
+  consumirMiraFirme: () => boolean;
   /** Mesma lista da aba Atributos — usada pelas Ações genéricas do
    * Cap. 1 que têm `periciasTeste` (`data/exampleCombat.ts`), pra
    * rolar de verdade em vez de só mostrar texto. */
@@ -295,6 +297,7 @@ export default function AcaoPanelContent({
   onPedirEfeitosAoAcertar,
   aberto,
   desvantagemForcaDestreza,
+  consumirMiraFirme,
   pericias,
   desvantagemFurtividadeArmadura,
   onEscolher,
@@ -410,6 +413,7 @@ export default function AcaoPanelContent({
   const { picker, abrirLista } = useUsarMagiaPainel({
     aberto,
     desvantagemForcaDestreza,
+    consumirMiraFirme,
     onEscolher,
     onAbrirSalvaguarda,
     gastarSlotCirculo,
@@ -607,6 +611,8 @@ export default function AcaoPanelContent({
    * lista/nível). Bookkeeping do turno via `onAtacouSemDanoPendente`
    * (não usa mais `DanoPendente`). */
   function rolarAtaqueGolpeBrutal(nome: string, ataque: AtaqueInfo) {
+    // Renuncia a qualquer Vantagem nessa jogada, mas ela ainda é "a próxima jogada de ataque" da Mira Firme.
+    consumirMiraFirme();
     rolarD20({
       label: `${nome} — Ataque + Golpe Brutal`,
       formula: `1d20 + ${ataque.modAcerto}`,
@@ -674,7 +680,7 @@ export default function AcaoPanelContent({
    * `confirmarFechamento` fica sem `rotulo`/`aoTocar` — popup de dano
    * mostra só "OK". */
   function rolarAtaque(nome: string, ataque: AtaqueInfo, imprudente: boolean) {
-    const vantagem = resolverVantagem(imprudente && ataque.usouForca, desvantagemForcaDestreza);
+    const vantagem = resolverVantagem(consumirMiraFirme() || (imprudente && ataque.usouForca), desvantagemForcaDestreza);
     // Ver `AcaoPanelContentProps.danoDesarmadoRerollDisponivel`/
     // `perfuradorDisponivel` — os 2 rerolls de dano do ataque comum
     // (checados aqui, não em `rerollDanoTalento.ts`, porque dependem

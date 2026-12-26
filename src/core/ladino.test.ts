@@ -8,7 +8,7 @@ import { armasParaMaestria, quantidadeMaestriaEmArma, trocasDeMaestriaPorDescans
 import { niveisComASI, quantidadeEspecialistaNaCriacao } from './levelUp';
 import { gerarPersonagemTeste } from './geradorPersonagemTeste';
 import { dadosAtaqueFurtivoLadino,
-  efeitoAtaqueFurtivoLadino, limiteEfeitosGolpeAstutoLadino, temEvasaoLadino, temGolpeDeSorteLadino } from './ladino';
+  efeitoAtaqueFurtivoLadino, usarMiraFirmeNoAtaque, limiteEfeitosGolpeAstutoLadino, temEvasaoLadino, temGolpeDeSorteLadino } from './ladino';
 
 const classe = (nome: string) => classes.find((c) => c.nome === nome)!;
 
@@ -94,5 +94,16 @@ describe('linha do Ataque Furtivo ao acertar', () => {
   it('borda: sem Ladino ou com arma que não serve, a linha não existe', () => {
     expect(efeitoAtaqueFurtivoLadino({ ...base, nivelLadino: 0 })).toBeNull();
     expect(efeitoAtaqueFurtivoLadino({ ...base, acuidadeOuDistancia: false })).toBeNull();
+  });
+});
+
+describe('Mira Firme', () => {
+  it('dá Vantagem só na próxima jogada de ataque', () => {
+    const primeiro = usarMiraFirmeNoAtaque('pronta');
+    expect(primeiro).toEqual({ daVantagem: true, depois: 'gasta' });
+    expect(usarMiraFirmeNoAtaque(primeiro.depois)).toEqual({ daVantagem: false, depois: 'gasta' });
+  });
+  it('borda: sem usar a Mira Firme nada muda', () => {
+    expect(usarMiraFirmeNoAtaque(null)).toEqual({ daVantagem: false, depois: null });
   });
 });

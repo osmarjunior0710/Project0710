@@ -154,6 +154,13 @@ interface BonusPanelContentProps {
    * Bônus — não substituem a lista de Ação normal, o jogador escolhe
    * qual usar a cada turno. Vazio = nenhum talento desse tipo. */
   acoesGenericasBonus: AcaoBase[];
+  /** Ladino: Ação Ardilosa (nível 2) e Mira Firme (nível 3). */
+  acaoArdilosaDisponivel: boolean;
+  miraFirmeDisponivel: boolean;
+  deslocamento: string;
+  onAcaoArdilosa: (acao: 'Correr' | 'Desengajar' | 'Esconder') => void;
+  onMiraFirme: () => void;
+  consumirMiraFirme: () => boolean;
   /** Mestre da Morte (Necromante, nível 14) — `false` = característica
    * ainda não desbloqueada, esconde a linha inteira. */
   mestreDaMorteDisponivel: boolean;
@@ -338,6 +345,12 @@ export default function BonusPanelContent({
   cdMantoNecrotico,
   onUsarRevelacaoCelestial,
   acoesGenericasBonus,
+  acaoArdilosaDisponivel,
+  miraFirmeDisponivel,
+  deslocamento,
+  onAcaoArdilosa,
+  onMiraFirme,
+  consumirMiraFirme,
   mestreDaMorteDisponivel,
   petsMortoVivo,
   pvTempMestreDaMorte,
@@ -403,6 +416,7 @@ export default function BonusPanelContent({
   const { picker, abrirLista } = useUsarMagiaPainel({
     aberto,
     desvantagemForcaDestreza,
+    consumirMiraFirme,
     onEscolher,
     onAbrirSalvaguarda,
     gastarSlotCirculo: onGastarSlotCirculo,
@@ -490,6 +504,7 @@ export default function BonusPanelContent({
     !cortarAtaque &&
     !mestreDaMorteDisponivel &&
     !temMagiaBonus &&
+    !acaoArdilosaDisponivel &&
     acoesGenericasBonus.length === 0
   ) {
     return (
@@ -1114,8 +1129,39 @@ export default function BonusPanelContent({
               </div>
             )
     ) },
+    { grupo: 'Ladino', no: (
+      miraFirmeDisponivel && (
+              <div className={styles.row} onClick={onMiraFirme}>
+                <div className={styles.rowName}>🎯 Mira Firme</div>
+                {detalhesAtivo && (
+                  <div className={styles.rowDesc}>
+                    Use antes de atacar, e só se ainda não se moveu neste turno: seu próximo ataque rola com Vantagem (2 dados,
+                    vale o maior). Depois você não pode mais se mover até o Fim do Turno.
+                  </div>
+                )}
+              </div>
+            )
+    ) },
+    { grupo: 'Ladino', no: (
+      acaoArdilosaDisponivel && (
+              <>
+                {([
+                  ['Correr', '🏃‍♂️', `Ação Ardilosa: anda mais ${deslocamento} neste turno.`],
+                  ['Desengajar', '💨', 'Ação Ardilosa: seu movimento não provoca Ataques de Oportunidade pelo resto do turno.'],
+                  ['Esconder', '🫥', 'Ação Ardilosa: teste de Destreza (Furtividade).'],
+                ] as const).map(([acao, icone, desc]) => (
+                  <div key={acao} className={styles.row} onClick={() => onAcaoArdilosa(acao)}>
+                    <div className={styles.rowName}>
+                      {icone} {acao}
+                    </div>
+                    {detalhesAtivo && <div className={styles.rowDesc}>{desc}</div>}
+                  </div>
+                ))}
+              </>
+            )
+    ) },
     { grupo: 'Outras', no: (
-      acoesGenericasBonus.map((a) => (
+      acoesGenericasBonus.length > 0 && acoesGenericasBonus.map((a) => (
               <div key={a.nome} className={styles.row} onClick={() => onEscolher(`${a.icone} ${a.nome}`, a.desc)}>
                 <div className={styles.rowName}>
                   {a.icone} {a.nome}
