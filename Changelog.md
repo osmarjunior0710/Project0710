@@ -5,6 +5,11 @@
 > nova sempre primeiro, nunca reordenar as antigas, sempre pelo menos
 > 1 linha em branco entre 2 entradas.
 
+## v202612_1820
+
+Ladino: Esquiva Sobrenatural (nível 5) no painel de Reação. Você digita o dano do ataque e o app desconta só a metade dos
+PV. Evasão (nível 7) aparece como aviso ao lado da Salvaguarda de Destreza.
+
 ## v202612_0010
 
 Ladino: Golpe Astuto completo (níveis 5, 11 e 14). Na janela ao acertar, com o Ataque Furtivo marcado, dá pra trocar

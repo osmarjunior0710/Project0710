@@ -73,6 +73,7 @@ import BarraDeVida from '../../components/BarraDeVida';
 import ContadorUsos from '../../components/ContadorUsos';
 import { corDoRecursoDaClasse } from '../../../core/corRecursoClasse';
 import SidePanel from '../combat/SidePanel';
+import EsquivaSobrenaturalModal from '../combat/EsquivaSobrenaturalModal';
 import PvManualModal from '../combat/PvManualModal';
 import MaosConsagradasModal from '../combat/MaosConsagradasModal';
 import TecnicaMongeModal, { type TipoTecnicaMonge } from '../combat/TecnicaMongeModal';
@@ -95,6 +96,7 @@ import { efeitoGolpeAstutoPorId, efeitosGolpeAstutoLadino, textoRetirada, type E
 import {
   efeitoAtaqueFurtivoLadino,
   ID_ATAQUE_FURTIVO,
+  temEsquivaSobrenaturalLadino,
   temAcaoArdilosaLadino,
   temMiraFirmeLadino,
   usarMiraFirmeNoAtaque,
@@ -1120,6 +1122,7 @@ export default function CombatTab({
   modIntAtual,
   preferenciasPillsMagia,
 }: CombatTabProps) {
+  const [esquivaSobrenaturalAberta, setEsquivaSobrenaturalAberta] = useState(false);
   const [pvManualAberto, setPvManualAberto] = useState(false);
   const [maosConsagradasAberto, setMaosConsagradasAberto] = useState(false);
   // Popup de escolha das 3 técnicas do Monge (ver TecnicaMongeModal.tsx
@@ -3667,6 +3670,17 @@ export default function CombatTab({
       )}
 
 
+      {esquivaSobrenaturalAberta && (
+        <EsquivaSobrenaturalModal
+          cor={corDoRecursoDaClasse('Ladino')?.hex ?? 'var(--accent)'}
+          onConfirmar={(danoOriginal, danoSofrido) => {
+            setEsquivaSobrenaturalAberta(false);
+            escolherNoPainel('reacao', '🌀 Esquiva Sobrenatural', `o dano caiu de ${danoOriginal} para ${danoSofrido}, já descontado.`);
+            if (danoSofrido > 0) onAlterarPv(-danoSofrido);
+          }}
+          onFechar={() => setEsquivaSobrenaturalAberta(false)}
+        />
+      )}
       {pvManualAberto && <PvManualModal onAplicar={onAlterarPv} onFechar={() => setPvManualAberto(false)} />}
       {maosConsagradasAberto && (
         <MaosConsagradasModal
@@ -4047,6 +4061,11 @@ export default function CombatTab({
           nivelMonge={nivelMonge}
           onAbrirAvisoReacao={abrirAvisoReacao}
           onDefletirAtaques={usarDefletirAtaques}
+          esquivaSobrenaturalDisponivel={temEsquivaSobrenaturalLadino(ladino.nivel)}
+          onEsquivaSobrenatural={() => {
+            setPainelAberto(null);
+            setEsquivaSobrenaturalAberta(true);
+          }}
           retaliacaoPsiquica={{ disponivel: retaliacaoPsiquica.disponivel, dadosRestantes: retaliacaoPsiquica.dadosRestantes }}
           onRetaliacaoPsiquica={usarRetaliacaoPsiquica}
           campoDeRebatimento={{ disponivel: campoDeRebatimento.disponivel, dadosRestantes: campoDeRebatimento.dadosRestantes }}

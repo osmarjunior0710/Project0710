@@ -154,6 +154,9 @@ interface ReacaoPanelContentProps {
   onAbrirAvisoReacao: (titulo: string, texto: string) => void;
   /** Defletir Ataques (Monge nível 3) — ver `usarDefletirAtaques` em `CombatTab.tsx`. */
   onDefletirAtaques: () => void;
+  /** Esquiva Sobrenatural (Ladino 5): abre a janela do dano, que vive em `CombatTab.tsx`. */
+  esquivaSobrenaturalDisponivel: boolean;
+  onEsquivaSobrenatural: () => void;
   /** Retaliação Psíquica (Psiônico UA, E4d-c) — ver `usarRetaliacaoPsiquica` em
    * `CombatTab.tsx`. `disponivel` já cobre ter a disciplina E >=1 Dado de Energia. */
   retaliacaoPsiquica: { disponivel: boolean; dadosRestantes: number };
@@ -251,6 +254,8 @@ export default function ReacaoPanelContent({
   nivelMonge,
   onAbrirAvisoReacao,
   onDefletirAtaques,
+  esquivaSobrenaturalDisponivel,
+  onEsquivaSobrenatural,
   retaliacaoPsiquica,
   onRetaliacaoPsiquica,
   campoDeRebatimento,
@@ -648,6 +653,18 @@ export default function ReacaoPanelContent({
                 )}
               </div>
             )
+    ) },
+    { grupo: 'Ladino', no: (
+      esquivaSobrenaturalDisponivel && (
+        <div className={styles.row} onClick={onEsquivaSobrenatural}>
+          <div className={styles.rowName}>🌀 Esquiva Sobrenatural</div>
+          {detalhesAtivo && (
+            <div className={styles.rowDesc}>
+              Um inimigo que você vê acertou um ataque em você: sofra só metade do dano. Você digita o dano e o app desconta.
+            </div>
+          )}
+        </div>
+      )
     ) },
     { grupo: 'Monge', no: (
       nivelMonge >= 3 && (

@@ -73,10 +73,15 @@ export function limiteEfeitosGolpeAstutoLadino(nivel: number): number {
 /** Aturdir, Nocaute e Obscurecer — ver `core/golpeAstuto.ts`. [codeimplementation] */
 export const temGolpesSujosLadino = (nivel: number) => ladinoTem(ID_CARACTERISTICA_CLASSE.golpesSujos, nivel);
 
-/** Reação: metade do dano de um ataque. [PH] [codeimplementation] — Entrega 7. */
+/** Reação: metade do dano de um ataque. [codeimplementation] */
 export const temEsquivaSobrenaturalLadino = (nivel: number) => ladinoTem(ID_CARACTERISTICA_CLASSE.esquivaSobrenatural, nivel);
 
-/** [PH] [codeimplementation] — Entrega 7 (soma com a do Monge em `core/evasao.ts`). */
+/** Dano que sobra depois da Esquiva Sobrenatural (metade, arredondada para baixo). Valor inválido = 0. */
+export function danoComEsquivaSobrenatural(dano: number): number {
+  return dano > 0 ? Math.floor(dano / 2) : 0;
+}
+
+/** Aviso na Salvaguarda de Destreza, junto com a do Monge em `core/evasao.ts`. [codeimplementation] */
 export const temEvasaoLadino = (nivel: number) => ladinoTem(ID_CARACTERISTICA_CLASSE.evasao, nivel);
 
 /** d20 de 9 ou menos conta como 10 com proficiência. [PH] [codeimplementation] — Entrega 8. */

@@ -3957,7 +3957,10 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
             salvaguardas={salvaguardas}
             temSentidoDePerigo={temSentidoDePerigo}
             defesaPsionicaAtiva={defesaPsionicaAtiva}
-            temEvasao={temEvasao(mongeEntry?.nivel ?? 0)}
+            temEvasao={temEvasao({
+              monge: mongeEntry?.nivel ?? 0,
+              ladino: classesAtual.find((c) => c.classe === 'Ladino')?.nivel ?? 0,
+            })}
             desvantagemForcaDestreza={desvantagemForcaDestreza}
             desvantagemFurtividadeArmadura={desvantagemFurtividadeArmadura}
             proficienciasFerramenta={proficienciasFerramenta}
