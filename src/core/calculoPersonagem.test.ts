@@ -260,6 +260,22 @@ describe('calcularSalvaguardas', () => {
     expect(forca?.explicacao.linhas.some((l) => l.label.includes('Sobrevivente'))).toBe(false);
   });
 
+  it('Mente Escorregadia (8º parâmetro) dá proficiência só em Sabedoria e Carisma, sem somar 2x', () => {
+    const s = selecaoGuerreiro();
+    const prof = bonusProficiencia(guerreiro, 15);
+    const sv = (r: ReturnType<typeof calcularSalvaguardas>, a: string) => r.find((x) => x.atributo === a)!;
+    const so = calcularSalvaguardas(s, guerreiro, 15, [], false, 0, false, true);
+    expect(sv(so, 'SAB').mod).toBe(modificador(12) + prof);
+    expect(sv(so, 'CAR').proficiente).toBe(true);
+    expect(sv(so, 'SAB').explicacao.linhas.some((l) => l.label.includes('Mente Escorregadia'))).toBe(true);
+    expect([sv(so, 'DES').proficiente, sv(so, 'INT').proficiente]).toEqual([false, false]);
+    // borda: Sabedoria já veio do Resiliente, e Monge 14 já dá todas
+    const junto = calcularSalvaguardas(s, guerreiro, 15, ['SAB'], false, 0, true, true);
+    expect(sv(junto, 'SAB').mod).toBe(modificador(12) + prof);
+    expect(sv(junto, 'SAB').explicacao.linhas.filter((l) => l.label.startsWith('Bônus de Proficiência'))).toHaveLength(1);
+    expect(sv(junto, 'CAR').explicacao.linhas.filter((l) => l.label.startsWith('Bônus de Proficiência'))).toHaveLength(1);
+  });
+
   it('borda: classeOriginal null (personagem ainda sem classe escolhida) devolve todas sem proficiência', () => {
     const s = selecaoGuerreiro();
     const resultado = calcularSalvaguardas(s, null, 1);

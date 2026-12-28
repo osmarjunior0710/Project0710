@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 import type { ExplicacaoCalculo } from '../../core/calculoPersonagem';
 import { deveAplicarForcaIndomavel } from '../../core/forcaIndomavel';
+import { d20ComTalentoConfiavel, d20Usado } from '../../core/talentoConfiavel';
 import { aplicarSurtoPsionicoEmValores, dadosElegiveisSurtoPsionico } from '../../core/surtoPsionico';
 import { useColapsavel } from '../hooks/useColapsavel';
 import { suportaWebGL } from '../utils/suportaWebGL';
@@ -129,6 +130,11 @@ export interface OfertaTrocaDeDado {
 /** Soma do(s) Dado(s) de Energia Psiônica já rolado(s) nesta rolagem (0 se não houver). */
 function somaDadoPsionico(e: { dadoPsionico?: { valores: number[] | null } | null }): number {
   return (e.dadoPsionico?.valores ?? []).reduce((a, b) => a + b, 0);
+}
+
+/** Tudo que já foi somado ao d20 nesta rolagem: usado sempre que o dado muda e o total é refeito. */
+function parcelasDoD20(e: Pick<RollState, 'mod' | 'bonusExtra' | 'dadoPsionico'>): number {
+  return (e.mod ?? 0) + (typeof e.bonusExtra?.valor === 'number' ? e.bonusExtra.valor : 0) + somaDadoPsionico(e);
 }
 
 export interface RollState {
@@ -302,6 +308,8 @@ export interface RollState {
    * Inspiração Heroica), nunca "gasta" um uso (a característica é
    * sempre vantajosa, sem custo). */
   forcaIndomavelAplicada?: boolean;
+  /** Talento Confiável (Ladino nível 7) vale nesta rolagem: o d20 usado conta como no mínimo 10 em todo recálculo do total. */
+  talentoConfiavel?: boolean;
   /** [Protótipo, ver `RollD20Options.confirmarAcerto`.] */
   confirmarAcerto?: ConfirmarAcerto | null;
   /** [Protótipo, ver `RollDadosOptions.confirmarFechamento`.] */
@@ -353,14 +361,14 @@ function criarRegistroLogDaRolagem(estado: RollState): Omit<RegistroLog, 'id'> {
     valores = [estado.valorDado, estado.dado2];
     const d1 = typeof estado.valorDado === 'number' ? estado.valorDado : 0;
     const d2 = typeof estado.dado2 === 'number' ? estado.dado2 : 0;
-    usado = estado.vantagem === 'desvantagem' ? Math.min(d1, d2) : Math.max(d1, d2);
+    usado = d20ComTalentoConfiavel(d20Usado(d1, d2, estado.vantagem ?? 'vantagem'), estado.talentoConfiavel);
     tag = estado.vantagem === 'desvantagem' ? 'Desvantagem' : 'Vantagem';
   } else if (estado.dadosIndividuais) {
     valores = estado.dadosIndividuais.map((d) => d.valor);
     usado = valores.reduce((acc: number, v) => acc + (typeof v === 'number' ? v : 0), 0);
   } else {
     valores = [estado.valorDado];
-    usado = estado.valorDado;
+    usado = typeof estado.valorDado === 'number' ? d20ComTalentoConfiavel(estado.valorDado, estado.talentoConfiavel) : estado.valorDado;
   }
 
   const partesTotal: (number | string)[] = [usado];
@@ -527,6 +535,8 @@ interface RollD20Options {
   /** Ver `RollState.permiteForcaIndomavel` — omitido/false = rolagem
    * comum, sem a Força Indomável em jogo. */
   permiteForcaIndomavel?: boolean;
+  /** `true` = teste de perícia com proficiência: aplica o Talento Confiável se o personagem tiver. */
+  permiteTalentoConfiavel?: boolean;
   onResultado?: (total: number, d20: number) => void;
   /** [Protótipo, ver sdd/sdd-fluxo-rolagem.md] Quando presente, troca
    * o ✕ de fechar por 2 botões "Errei"/"Acertei" assim que a rolagem
@@ -762,6 +772,8 @@ interface RollContextValue {
    * sozinho (sem botão) em toda rolagem 'd20' com
    * `permiteForcaIndomavel`, recalculado a cada mudança de total. */
   registrarForcaIndomavel: (valor: number | null) => void;
+  /** Ficha avisa se o personagem tem Talento Confiável (Ladino nível 7). */
+  registrarTalentoConfiavel: (tem: boolean) => void;
   /** Modo de Teste (ver `AvatarMenu`) — `true` faz todo d20 sair da
    * sequência fixa 1/10/20 em vez de rolar de verdade (dano e
    * outros dados continuam aleatórios). Não persiste entre sessões —
@@ -902,6 +914,10 @@ export function RollProvider({ children }: { children: ReactNode }) {
   const registrarForcaIndomavel = useCallback((valor: number | null) => {
     forcaIndomavelRef.current = valor;
   }, []);
+  const talentoConfiavelRef = useRef(false);
+  const registrarTalentoConfiavel = useCallback((tem: boolean) => {
+    talentoConfiavelRef.current = tem;
+  }, []);
   const [modoTeste, setModoTesteState] = useState(false);
   const modoTesteRef = useRef(false);
   const indiceModoTesteRef = useRef(0);
@@ -934,9 +950,11 @@ export function RollProvider({ children }: { children: ReactNode }) {
       ehSalvaguarda,
       explicacaoMod,
       permiteForcaIndomavel,
+      permiteTalentoConfiavel,
       onResultado,
       confirmarAcerto,
     }: RollD20Options) => {
+      const talentoConfiavel = !!permiteTalentoConfiavel && talentoConfiavelRef.current;
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       const usar3D = dado3DAtivo;
       setEstado({
@@ -957,6 +975,7 @@ export function RollProvider({ children }: { children: ReactNode }) {
         bonusExtra: null,
         motor3D: usar3D,
         permiteForcaIndomavel,
+        talentoConfiavel,
         confirmarAcerto,
       });
 
@@ -965,7 +984,8 @@ export function RollProvider({ children }: { children: ReactNode }) {
       // o motor 3D falha (sem WebGL de repente, erro de rede no
       // `import()` dinâmico) ou nunca completa.
       function concluirPlano(rolagem1: number, viaMotor3D: boolean, resultadoBruto?: DiceBoxResultado) {
-        const { total, aplicada } = totalComForcaIndomavel(rolagem1 + mod, permiteForcaIndomavel, forcaIndomavelRef.current);
+        const contado = d20ComTalentoConfiavel(rolagem1, talentoConfiavel);
+        const { total, aplicada } = totalComForcaIndomavel(contado + mod, permiteForcaIndomavel, forcaIndomavelRef.current);
         setEstado({
           label,
           formula,
@@ -976,7 +996,7 @@ export function RollProvider({ children }: { children: ReactNode }) {
           vantagem: null,
           mod,
           total,
-          critico: criticoDe(rolagem1),
+          critico: criticoDe(contado),
           podeEscolherVantagem: true,
           categoria,
         ehSalvaguarda,
@@ -987,6 +1007,7 @@ export function RollProvider({ children }: { children: ReactNode }) {
           motor3D: viaMotor3D,
           resultadoBrutoD20: resultadoBruto,
           permiteForcaIndomavel,
+          talentoConfiavel,
           forcaIndomavelAplicada: aplicada,
           confirmarAcerto,
         });
@@ -996,8 +1017,9 @@ export function RollProvider({ children }: { children: ReactNode }) {
       // Vantagem/Desvantagem PRÉ-declarada (2 dados de uma vez) —
       // `vantagem` só chega aqui truthy, TypeScript não sabe disso.
       function concluirVantagem(rolagem1: number, rolagem2: number, viaMotor3D: boolean) {
-        const usado = vantagem === 'vantagem' ? Math.max(rolagem1, rolagem2) : Math.min(rolagem1, rolagem2);
-        const { total, aplicada } = totalComForcaIndomavel(usado + mod, permiteForcaIndomavel, forcaIndomavelRef.current);
+        const usado = d20Usado(rolagem1, rolagem2, vantagem);
+        const contado = d20ComTalentoConfiavel(usado, talentoConfiavel);
+        const { total, aplicada } = totalComForcaIndomavel(contado + mod, permiteForcaIndomavel, forcaIndomavelRef.current);
         setEstado({
           label,
           formula,
@@ -1008,7 +1030,7 @@ export function RollProvider({ children }: { children: ReactNode }) {
           vantagem: vantagem ?? null,
           mod,
           total,
-          critico: criticoDe(usado),
+          critico: criticoDe(contado),
           podeEscolherVantagem: false,
           categoria,
         ehSalvaguarda,
@@ -1019,6 +1041,7 @@ export function RollProvider({ children }: { children: ReactNode }) {
           motor3D: viaMotor3D,
           dado2Motor3D: viaMotor3D,
           permiteForcaIndomavel,
+          talentoConfiavel,
           forcaIndomavelAplicada: aplicada,
           confirmarAcerto,
         });
@@ -1404,14 +1427,14 @@ export function RollProvider({ children }: { children: ReactNode }) {
         setEstado((prev) => {
           if (!prev || prev.tipo !== 'd20') return prev;
           const rolagem1 = typeof prev.valorDado === 'number' ? prev.valorDado : 0;
-          const usado = prev.vantagem === 'vantagem' ? Math.max(rolagem1, rolagem2) : Math.min(rolagem1, rolagem2);
-          const { total, aplicada } = totalComForcaIndomavel(usado + (prev.mod ?? 0) + somaDadoPsionico(prev), prev.permiteForcaIndomavel, forcaIndomavelRef.current);
+          const contado = d20ComTalentoConfiavel(d20Usado(rolagem1, rolagem2, prev.vantagem), prev.talentoConfiavel);
+          const { total, aplicada } = totalComForcaIndomavel(contado + parcelasDoD20(prev), prev.permiteForcaIndomavel, forcaIndomavelRef.current);
           return {
             ...prev,
             fase: 'concluido',
             dado2: rolagem2,
             total,
-            critico: criticoDe(usado),
+            critico: criticoDe(contado),
             dado2Motor3D: viaMotor3D,
             forcaIndomavelAplicada: aplicada,
           };
@@ -1779,14 +1802,15 @@ export function RollProvider({ children }: { children: ReactNode }) {
     function concluir(novaRolagem: number, novoResultadoBruto?: DiceBoxResultado) {
       setEstado((prev) => {
         if (!prev || prev.tipo !== 'd20') return prev;
-        const totalBase = novaRolagem + (prev.mod ?? 0) + (typeof prev.bonusExtra?.valor === 'number' ? prev.bonusExtra.valor : 0) + somaDadoPsionico(prev);
+        const contado = d20ComTalentoConfiavel(novaRolagem, prev.talentoConfiavel);
+        const totalBase = contado + parcelasDoD20(prev);
         const { total, aplicada } = totalComForcaIndomavel(totalBase, prev.permiteForcaIndomavel, forcaIndomavelRef.current);
         return {
           ...prev,
           fase: 'concluido',
           valorDado: novaRolagem,
           total,
-          critico: criticoDe(novaRolagem),
+          critico: criticoDe(contado),
           resultadoBrutoD20: novoResultadoBruto,
           forcaIndomavelAplicada: aplicada,
         };
@@ -1860,14 +1884,15 @@ export function RollProvider({ children }: { children: ReactNode }) {
     function concluir(novaRolagem: number, novoResultadoBruto?: DiceBoxResultado) {
       setEstado((prev) => {
         if (!prev || prev.tipo !== 'd20') return prev;
-        const totalBase = novaRolagem + (prev.mod ?? 0) + (typeof prev.bonusExtra?.valor === 'number' ? prev.bonusExtra.valor : 0);
+        const contado = d20ComTalentoConfiavel(novaRolagem, prev.talentoConfiavel);
+        const totalBase = contado + parcelasDoD20(prev);
         const { total, aplicada } = totalComForcaIndomavel(totalBase, prev.permiteForcaIndomavel, forcaIndomavelRef.current);
         return {
           ...prev,
           fase: 'concluido',
           valorDado: novaRolagem,
           total,
-          critico: criticoDe(novaRolagem),
+          critico: criticoDe(contado),
           resultadoBrutoD20: novoResultadoBruto,
           forcaIndomavelAplicada: aplicada,
         };
@@ -1951,6 +1976,7 @@ export function RollProvider({ children }: { children: ReactNode }) {
         registrarSobreviventeDisciplinado,
         usarSobreviventeDisciplinado,
         registrarForcaIndomavel,
+        registrarTalentoConfiavel,
         modoTeste,
         alternarModoTeste,
         preferenciaDado3D,

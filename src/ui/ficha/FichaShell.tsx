@@ -90,6 +90,7 @@ import {
 import { ataqueDeOportunidade, ataqueAtual, ataqueBonusMaoSecundaria, ataqueDesarmado } from '../../core/ataque';
 import { armas } from '../../data/rulesets/dnd2024/armas';
 import { explicarCdGolpeDeEscudo } from '../../core/golpeDeEscudo';
+import { temElusivoLadino, temMenteEscorregadiaLadino, temTalentoConfiavelLadino } from '../../core/ladino';
 import { temEvasao } from '../../core/evasao';
 import { explicarCdGolpeAstuto, NOME_KIT_DE_VENENO } from '../../core/golpeAstuto';
 import type { EstadoMiraFirme } from '../../core/ladino';
@@ -319,6 +320,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
     registrarBiocinese,
     registrarSobreviventeDisciplinado,
     registrarForcaIndomavel,
+    registrarTalentoConfiavel,
     estado: rollEmAndamento,
     rolarD20,
     rolarDados,
@@ -931,6 +933,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
     classeCatalogoPaladino && entradaPaladino && temAuraDeProtecao(classeCatalogoPaladino, entradaPaladino.nivel)
       ? Math.max(1, carMod)
       : 0;
+  const nivelLadino = classesAtual.find((c) => c.classe === 'Ladino')?.nivel ?? 0;
   const salvaguardas = calcularSalvaguardas(
     selecao,
     classeOriginal,
@@ -939,6 +942,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
     capstonesAtributo,
     bonusAuraProtecao,
     temSobreviventeDisciplinado(classesAtual.find((c) => c.classe === 'Monge')?.nivel ?? 0),
+    temMenteEscorregadiaLadino(nivelLadino),
   );
   const proficienciasFerramenta = calcularProficienciasFerramenta(selecao, nivelTotalAtual, ferramentasMulticlasseAtuais);
   const bonusProficienciaAtual = classe ? bonusProficiencia(classe, nivelTotalAtual) : 0;
@@ -3296,6 +3300,13 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
     return () => registrarForcaIndomavel(null);
   }, [temForcaIndomavel, forValorFinal, registrarForcaIndomavel]);
 
+  // Talento Confiável (Ladino nível 7): mesmo caminho, aplica sozinho nos testes de perícia com proficiência.
+  const temTalentoConfiavel = temTalentoConfiavelLadino(nivelLadino);
+  useEffect(() => {
+    registrarTalentoConfiavel(temTalentoConfiavel);
+    return () => registrarTalentoConfiavel(false);
+  }, [temTalentoConfiavel, registrarTalentoConfiavel]);
+
   const surto = recursoContado(surtoMaximo, surtoGasto, setSurtoGasto);
   function usarSurto(): boolean {
     if (surtoUsadoTurno) return false;
@@ -3959,8 +3970,9 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
             defesaPsionicaAtiva={defesaPsionicaAtiva}
             temEvasao={temEvasao({
               monge: mongeEntry?.nivel ?? 0,
-              ladino: classesAtual.find((c) => c.classe === 'Ladino')?.nivel ?? 0,
+              ladino: nivelLadino,
             })}
+            temElusivo={temElusivoLadino(nivelLadino)}
             desvantagemForcaDestreza={desvantagemForcaDestreza}
             desvantagemFurtividadeArmadura={desvantagemFurtividadeArmadura}
             proficienciasFerramenta={proficienciasFerramenta}
@@ -4323,7 +4335,7 @@ function FichaConteudo({ personagemSalvo }: { personagemSalvo: PersonagemSalvo }
             temRepudiarInimigos={temRepudiarInimigos}
             temGolpesRadiantes={temGolpesRadiantes}
             ladino={{
-              nivel: classesAtual.find((c) => c.classe === 'Ladino')?.nivel ?? 0,
+              nivel: nivelLadino,
               ataqueFurtivoUsadoTurno,
               onUsarAtaqueFurtivo: () => setAtaqueFurtivoUsadoTurno(true),
               miraFirme: miraFirmeTurno,

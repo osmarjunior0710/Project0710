@@ -96,7 +96,9 @@ import { efeitoGolpeAstutoPorId, efeitosGolpeAstutoLadino, textoRetirada, type E
 import {
   efeitoAtaqueFurtivoLadino,
   ID_ATAQUE_FURTIVO,
+  temElusivoLadino,
   temEsquivaSobrenaturalLadino,
+  TEXTO_ELUSIVO,
   temAcaoArdilosaLadino,
   temMiraFirmeLadino,
   usarMiraFirmeNoAtaque,
@@ -2017,6 +2019,7 @@ export default function CombatTab({
           ? { ...furtividade.explicacao, linhas: [...furtividade.explicacao.linhas, { label: 'Desvantagem', valor: `Armadura (${armadura})` }] }
           : furtividade.explicacao,
         categoria: 'atributoOuSalvaguarda',
+        permiteTalentoConfiavel: furtividade.proficiente,
         vantagem: resolverVantagem(false, desvantagemForcaDestreza || armadura !== null),
       });
     }
@@ -3595,6 +3598,7 @@ export default function CombatTab({
         <div className={styles.sbLabel}>{LABELS.reacao.nome}</div>
         {turnState.reacao === 'usada' && <div className={styles.sbState}>usada</div>}
       </div>
+      {temElusivoLadino(ladino.nivel) && <div style={{ fontSize: 12, margin: 'var(--space-2) 0' }}>🌫️ {TEXTO_ELUSIVO}</div>}
       <div className={styles.linhaDeslocamento}>
         <span className="label">
           Deslocamento <InfoValor titulo="Deslocamento" explicacao={explicacaoDeslocamento} />

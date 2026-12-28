@@ -1,3 +1,4 @@
+import { d20ComTalentoConfiavel, d20Usado } from '../../core/talentoConfiavel';
 import InfoValor from '../components/InfoValor';
 import { useRoll } from './RollContext';
 import styles from './RollOverlay.module.css';
@@ -93,6 +94,10 @@ export default function RollOverlay() {
     dado1Descartado = dado1Num !== usado;
     dado2Descartado = dado2Num !== usado;
   }
+  // Talento Confiável: mostra qual dado virou 10 (só quando mudou alguma coisa).
+  const d20DaRolagem = estado.tipo === 'd20' && dado1Num !== null ? d20Usado(dado1Num, dado2Num, estado.vantagem) : null;
+  const talentoConfiavelMudou =
+    !!estado.talentoConfiavel && d20DaRolagem !== null && d20ComTalentoConfiavel(d20DaRolagem, true) !== d20DaRolagem;
   // Só 'd20' tem par de dados (Vantagem/Desvantagem) — o 2º dado é
   // sempre outro d20, nunca guardado à parte no estado.
   const ladosDadoPrincipal = estado.tipo === 'd20' ? 20 : estado.lados;
@@ -192,8 +197,8 @@ export default function RollOverlay() {
           estado.fase === 'concluido' && (
             <div className={styles.formula}>
               Com o dado psiônico (+{estado.dadoPsionico.valores.reduce((x, y) => x + y, 0)}):{' '}
-              {estado.valorDado + (estado.mod ?? 0) + estado.dadoPsionico.valores.reduce((x, y) => x + y, 0)} /{' '}
-              {estado.dado2 + (estado.mod ?? 0) + estado.dadoPsionico.valores.reduce((x, y) => x + y, 0)}
+              {d20ComTalentoConfiavel(estado.valorDado, estado.talentoConfiavel) + (estado.mod ?? 0) + estado.dadoPsionico.valores.reduce((x, y) => x + y, 0)} /{' '}
+              {d20ComTalentoConfiavel(estado.dado2, estado.talentoConfiavel) + (estado.mod ?? 0) + estado.dadoPsionico.valores.reduce((x, y) => x + y, 0)}
             </div>
           )}
         <div className={`${styles.total} ${estado.ofertaTrocaDeDadoUsada ? styles.totalAtualizado : ''}`}>
@@ -220,6 +225,9 @@ export default function RollOverlay() {
         </div>
         {estado.critico === 'falha' && <div className={`${styles.feedback} ${styles.feedbackCritFail}`}>😢 FALHA CRÍTICA</div>}
         {estado.critico === 'sucesso' && <div className={`${styles.feedback} ${styles.feedbackCritSuccess}`}>🎉 ACERTO CRÍTICO!</div>}
+        {estado.fase === 'concluido' && talentoConfiavelMudou && !estado.forcaIndomavelAplicada && (
+          <div className={styles.feedback}>🎯 Talento Confiável: o {d20DaRolagem} no dado conta como 10</div>
+        )}
         {estado.fase === 'concluido' && estado.forcaIndomavelAplicada && (
           <div className={styles.feedback}>💪 Força Indomável — total virou seu valor de Força</div>
         )}

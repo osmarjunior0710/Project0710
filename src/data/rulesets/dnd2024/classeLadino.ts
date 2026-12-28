@@ -167,7 +167,7 @@ export const caracteristicasClasseLadino: CaracteristicaClasse[] = [
     descricao:
       'Ao realizar um teste de atributo que lhe permita adicionar seu bônus de proficiência em uma perícia ou ferramenta, você pode tratar uma jogada de d20 igual a 9 ou menos como se fosse 10.',
     tipoAcao: 'Passiva / Estática',
-    statusImplementacao: 'placeholder-codeimplementation',
+    statusImplementacao: 'codeimplementation',
   },
   {
     classe: 'Ladino',
@@ -194,7 +194,7 @@ export const caracteristicasClasseLadino: CaracteristicaClasse[] = [
     descricao:
       'Sua mente astuta é excepcionalmente difícil de controlar. Você adquire proficiência em salvaguardas de Sabedoria e Carisma.',
     tipoAcao: 'Passiva / Estática',
-    statusImplementacao: 'placeholder-codeimplementation',
+    statusImplementacao: 'codeimplementation',
   },
   {
     classe: 'Ladino',
@@ -203,7 +203,7 @@ export const caracteristicasClasseLadino: CaracteristicaClasse[] = [
     descricao:
       'Você é tão evasivo que os atacantes raramente conseguem vantagem. Nenhuma jogada de ataque pode ter Vantagem contra você, a menos que você tenha a condição Incapacitado.',
     tipoAcao: 'Passiva / Estática',
-    statusImplementacao: 'placeholder-codeimplementation',
+    statusImplementacao: 'codeimplementation',
   },
   {
     classe: 'Ladino',

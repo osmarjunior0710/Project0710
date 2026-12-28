@@ -492,6 +492,7 @@ export default function AcaoPanelContent({
       explicacaoMod: explicacaoFinal,
       categoria: 'atributoOuSalvaguarda',
       permiteForcaIndomavel: p.atributo === 'FOR',
+      permiteTalentoConfiavel: p.proficiente,
       vantagem: resolverVantagem(
         comVantagemTalento,
         (desvantagemForcaDestreza && (p.atributo === 'FOR' || p.atributo === 'DES')) || desvantagemFurtividade,

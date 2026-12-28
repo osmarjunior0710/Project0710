@@ -84,13 +84,16 @@ export function danoComEsquivaSobrenatural(dano: number): number {
 /** Aviso na Salvaguarda de Destreza, junto com a do Monge em `core/evasao.ts`. [codeimplementation] */
 export const temEvasaoLadino = (nivel: number) => ladinoTem(ID_CARACTERISTICA_CLASSE.evasao, nivel);
 
-/** d20 de 9 ou menos conta como 10 com proficiência. [PH] [codeimplementation] — Entrega 8. */
+/** d20 de 9 ou menos conta como 10 com proficiência. [codeimplementation] */
 export const temTalentoConfiavelLadino = (nivel: number) => ladinoTem(ID_CARACTERISTICA_CLASSE.talentoConfiavel, nivel);
 
-/** Proficiência em salvaguarda de Sabedoria e Carisma. [PH] [codeimplementation] — Entrega 8. */
+/** Proficiência em salvaguarda de Sabedoria e Carisma. [codeimplementation] */
 export const temMenteEscorregadiaLadino = (nivel: number) => ladinoTem(ID_CARACTERISTICA_CLASSE.menteEscorregadia, nivel);
 
-/** Nenhum ataque tem Vantagem contra o personagem. [PH] [codeimplementation] — Entrega 8. */
+/** Aviso na ficha: o app não rola o ataque dos inimigos. */
+export const TEXTO_ELUSIVO = 'Elusivo: ataques contra você nunca têm Vantagem, a menos que você esteja Incapacitado.';
+
+/** Nenhum ataque tem Vantagem contra o personagem. [codeimplementation] */
 export const temElusivoLadino = (nivel: number) => ladinoTem(ID_CARACTERISTICA_CLASSE.elusivo, nivel);
 
 /** Falha num Teste de D20 vira 20, 1 uso por descanso. [PH] [codeimplementation] — Entrega 9. */

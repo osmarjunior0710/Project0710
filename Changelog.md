@@ -5,6 +5,10 @@
 > nova sempre primeiro, nunca reordenar as antigas, sempre pelo menos
 > 1 linha em branco entre 2 entradas.
 
+## v202612_2116
+
+Ladino: Talento Confiável (nível 7), Mente Escorregadia (15) e Elusivo (18). Em perícia com proficiência, d20 de 9 ou menos conta como 10, com aviso no resultado. As salvaguardas de Sabedoria e Carisma ganham proficiência. Um aviso em Atributos e em Combate lembra que ataques contra você não têm Vantagem. Correção: escolher Vantagem ou Desvantagem depois de somar um bônus extra não apaga mais esse bônus do total.
+
 ## v202612_2110
 
 Escolha de armas da Maestria: agora separada em Corpo a corpo e Longa distância, com um selo à direita que mostra quantas

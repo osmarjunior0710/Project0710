@@ -526,6 +526,8 @@ export function calcularSalvaguardas(
   /** Sobrevivente Disciplinado (Monge nível 14) — proficiência em TODAS as
    * salvaguardas (ver `core/sobreviventeDisciplinado.ts`). */
   proficienteEmTodas = false,
+  /** Mente Escorregadia (Ladino nível 15): proficiência em Sabedoria e Carisma. */
+  temMenteEscorregadia = false,
 ): SalvaguardaFinal[] {
   const bonus = classeOriginal ? bonusProficiencia(classeOriginal, nivelTotal) : 0;
   return atributosOrdem
@@ -537,7 +539,13 @@ export function calcularSalvaguardas(
       const proficientePelaClasse = classeOriginal?.salvaguardas.includes(atributo) ?? false;
       const proficientePeloTalento = !proficientePelaClasse && atributosExtrasProficientes.includes(atributo);
       const proficientePeloMonge = proficienteEmTodas && !proficientePelaClasse && !proficientePeloTalento;
-      const proficiente = proficientePelaClasse || proficientePeloTalento || proficientePeloMonge;
+      const proficientePeloLadino =
+        temMenteEscorregadia &&
+        (atributo === 'SAB' || atributo === 'CAR') &&
+        !proficientePelaClasse &&
+        !proficientePeloTalento &&
+        !proficientePeloMonge;
+      const proficiente = proficientePelaClasse || proficientePeloTalento || proficientePeloMonge || proficientePeloLadino;
       const bonusFinal = proficiente ? bonus : 0;
       return {
         atributo,
@@ -550,6 +558,7 @@ export function calcularSalvaguardas(
             ...(proficientePelaClasse ? [{ label: 'Bônus de Proficiência (proficiente)', valor: fmtMod(bonusFinal) }] : []),
             ...(proficientePeloTalento ? [{ label: 'Bônus de Proficiência (Resiliente)', valor: fmtMod(bonusFinal) }] : []),
             ...(proficientePeloMonge ? [{ label: 'Bônus de Proficiência (Sobrevivente Disciplinado)', valor: fmtMod(bonusFinal) }] : []),
+            ...(proficientePeloLadino ? [{ label: 'Bônus de Proficiência (Mente Escorregadia)', valor: fmtMod(bonusFinal) }] : []),
             ...(bonusAuraProtecao !== 0 ? [{ label: 'Aura de Proteção', valor: fmtMod(bonusAuraProtecao) }] : []),
           ],
           total: {

@@ -301,7 +301,7 @@ Cada uma é publicada e testada sozinha, com teste automático e conferência em
 5. (feita) **Ação Ardilosa e Mira Firme.**
 6. (feita) **Golpe Astuto completo:** níveis 5, 11 e 14.
 7. (feita) **Esquiva Sobrenatural e Evasão.**
-8. **Talento Confiável, Mente Escorregadia e Elusivo.**
+8. (feita) **Talento Confiável, Mente Escorregadia e Elusivo.**
 9. **Golpe de Sorte.**
 10. **Ladrão, nível 3:** Andarilho de Telhados e Mão Leve; libera a subclasse. As características de nível 9 em diante ficam com `[PH]` até as entregas 11 e 12.
 11. **Ladrão, níveis 9 e 17:** Furtividade Suprema e Reflexos de Ladrão.

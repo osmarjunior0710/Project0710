@@ -33,7 +33,7 @@ característica em `core/ladino.ts`, com `[PH]` até serem ligadas.
 - [x] **6. Golpe Astuto completo** (níveis 5, 11 e 14): `core/golpeAstuto.ts`. Efeito novo = 1 item em
   `EFEITOS_GOLPE_ASTUTO` (o Ataque Escondido da Entrega 11 entra ali).
 - [x] **7. Esquiva Sobrenatural e Evasão.**
-- [ ] **8. Talento Confiável, Mente Escorregadia e Elusivo.**
+- [x] **8. Talento Confiável, Mente Escorregadia e Elusivo.**
 - [ ] **9. Golpe de Sorte** (entra em `core/recursosVisiveis.ts`).
 - [ ] **10. Ladrão nível 3**: Andarilho de Telhados e Mão Leve (a escolha da subclasse já funciona, ver 2b).
 - [ ] **11. Ladrão níveis 9 e 17**: Furtividade Suprema e Reflexos de Ladrão.

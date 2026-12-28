@@ -19,6 +19,7 @@ import type { Arma } from '../../../data/rulesets/dnd2024/armas';
 import { buscarDescricaoMaestria } from '../../../data/rulesets/dnd2024/propriedadesMaestria';
 import { NOME_SENTIDO, type TipoSentido } from '../../../data/rulesets/dnd2024/sentidos';
 import { sentidosAtivos } from '../../../core/sentidos';
+import { TEXTO_ELUSIVO } from '../../../core/ladino';
 import { TEXTO_EVASAO } from '../../../core/evasao';
 import { tiposElegiveisResistenciaInfera } from '../../../core/resistenciaInfera';
 import { useRoll } from '../../roll/RollContext';
@@ -74,6 +75,7 @@ interface AtributosTabProps {
   defesaPsionicaAtiva: boolean;
   /** Evasão (Monge nível 7) — aviso ao lado da Salvaguarda de Destreza. */
   temEvasao: boolean;
+  temElusivo: boolean;
   proficienciasFerramenta: FerramentaFinal[];
   /** Dados de Vida por tipo (soma de todas as classes) — só leitura aqui;
    * gasta-se no Descanso Curto (`DadosDeVidaModal`). */
@@ -161,6 +163,7 @@ export default function AtributosTab({
   temSentidoDePerigo,
   defesaPsionicaAtiva,
   temEvasao,
+  temElusivo,
   proficienciasFerramenta,
   reservaDadosDeVida,
   onAbrirLevelUp,
@@ -219,6 +222,7 @@ export default function AtributosTab({
       explicacaoMod: explicacaoFinal,
       categoria: 'atributoOuSalvaguarda',
       permiteForcaIndomavel: p.atributo === 'FOR',
+      permiteTalentoConfiavel: p.proficiente,
       vantagem: desvantagem ? 'desvantagem' : undefined,
     });
   }
@@ -363,6 +367,7 @@ export default function AtributosTab({
           <div className={styles.hpNum}>{deslocamento}</div>
         </div>
       </div>
+      {temElusivo && <div style={{ fontSize: 12, margin: '0 0 var(--space-3)' }}>🌫️ {TEXTO_ELUSIVO}</div>}
 
       <div className="stat-grid">
         {atributos.map((a) => (
