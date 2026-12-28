@@ -1,0 +1,43 @@
+.legenda {
+  font-size: 11px;
+  opacity: 0.8;
+  margin: 2px 0 var(--space-2);
+}
+
+.selo {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 56px;
+  min-height: 24px;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+  /* Separa o lado escuro do fundo no tema escuro. */
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.selo > span {
+  flex: 1;
+}
+
+/* Cores fixas nos 2 temas: claro = 1 mão, escuro = 2 mãos. */
+.uma {
+  background: #d9d9d6;
+  color: #1a1a1a;
+}
+
+.duas {
+  background: #3d3d46;
+  color: #ffffff;
+}
+
+/* Linha com o conteúdo à esquerda e o selo na coluna da direita. */
+.linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}

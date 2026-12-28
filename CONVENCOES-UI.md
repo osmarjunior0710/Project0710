@@ -72,3 +72,8 @@ igualmente válidas.)
   codar (o Ápice Elemental foi entregue automático e o Osmar pediu escolha — ver o postmortem).
 - Limitação técnica que muda o que o jogador **vê ou faz** é pergunta **antes** de codar, não nota de rodapé
   no relatório (`LICOES-RAPIDAS.md`, Arma Sagrada).
+
+## Lista de escolha de arma
+
+- Use `ListaDeArmas` (`src/ui/components/ListaDeArmas.tsx`): separa Corpo a corpo e Longa distância e traz a legenda. Cada
+  linha leva o `SeloMaos` na coluna da direita (claro = 1H, escuro = 2H, metade de cada = Versátil).

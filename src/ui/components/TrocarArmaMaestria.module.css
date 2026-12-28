@@ -68,11 +68,10 @@
   cursor: default;
 }
 
-.detalhe {
-  font-size: 10px;
+.detalheArma {
+  font-size: 11px;
   color: var(--text-dim);
-  white-space: nowrap;
-  text-align: right;
+  margin-top: 2px;
 }
 
 .close {

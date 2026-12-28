@@ -28,6 +28,11 @@
   flex-direction: column;
 }
 
+.maestriaSelo {
+  margin-left: auto;
+  align-self: center;
+}
+
 .maestriaNome {
   font-size: 12px;
 }

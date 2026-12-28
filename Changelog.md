@@ -5,6 +5,11 @@
 > nova sempre primeiro, nunca reordenar as antigas, sempre pelo menos
 > 1 linha em branco entre 2 entradas.
 
+## v202612_2110
+
+Escolha de armas da Maestria: agora separada em Corpo a corpo e Longa distância, com um selo à direita que mostra quantas
+mãos a arma usa (1H, 2H ou os dois). Vale na criação, no Level Up e na troca de armas da aba Atributos.
+
 ## v202612_1820
 
 Ladino: Esquiva Sobrenatural (nível 5) no painel de Reação. Você digita o dano do ataque e o app desconta só a metade dos

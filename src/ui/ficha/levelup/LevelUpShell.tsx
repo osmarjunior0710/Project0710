@@ -60,6 +60,7 @@ import { opcoesMagiaEscolhidaPorEscola, opcoesMagiasRituais, quantidadeMagiasRit
 import { opcoesPericiaRestrita } from '../../../core/periciaTalentoGeral';
 import { opcoesAtributoResiliente } from '../../../core/talentoAtributo';
 import { ATRIBUTOS_CONJURACAO } from '../../wizard/steps/talentoEscolhasCompartilhado';
+import ListaDeArmas, { LinhaComMaos } from '../../components/ListaDeArmas';
 import { armasElegiveisParaMaestriaExtra, armasParaMaestria, quantidadeMaestriaEmArma } from '../../../core/maestriaArma';
 import TelaEscolherTalento from './TelaEscolherTalento';
 import TrocarValorSimples from '../../components/TrocarValorSimples';
@@ -1771,12 +1772,11 @@ export default function LevelUpShell({
             <div className="label" style={{ marginBottom: 8 }}>
               Seu treinamento cresceu com o nível — as armas que você já tinha continuam, escolha só a(s) nova(s).
             </div>
-            {armasParaMaestriaAtual.map((arma) => {
+            <ListaDeArmas armas={armasParaMaestriaAtual} renderArma={(arma) => {
               const jaTinha = maestriaArmaAtual.includes(arma.nome);
               const marcado = maestriaArmaEscolhida.includes(arma.nome);
               return (
                 <div
-                  key={arma.id}
                   className={`opt-card ${marcado ? 'selected' : ''}`}
                   style={{ cursor: jaTinha ? 'default' : 'pointer', opacity: jaTinha ? 0.6 : 1 }}
                   onClick={() => {
@@ -1784,16 +1784,18 @@ export default function LevelUpShell({
                     toggleMaestriaArma(arma.nome);
                   }}
                 >
-                  <div className="opt-card-name">
-                    {arma.nome}
-                    {jaTinha ? ' (já tinha)' : ''}
-                  </div>
-                  <div className="opt-card-desc">
-                    {arma.dano} · {arma.maestria}
-                  </div>
+                  <LinhaComMaos arma={arma}>
+                    <div className="opt-card-name">
+                      {arma.nome}
+                      {jaTinha ? ' (já tinha)' : ''}
+                    </div>
+                    <div className="opt-card-desc">
+                      {arma.dano} · {arma.maestria}
+                    </div>
+                  </LinhaComMaos>
                 </div>
               );
-            })}
+            }} />
           </>
         )}
 
@@ -2470,18 +2472,19 @@ export default function LevelUpShell({
               Usa a propriedade de Maestria dessa arma, mesmo sem ser o tipo nativo da classe — troca em Descanso
               Longo. Só armas que você já é proficiente aparecem aqui.
             </div>
-            {opcoesMaestriaArmaTalentoAtual.map((arma) => (
+            <ListaDeArmas armas={opcoesMaestriaArmaTalentoAtual} renderArma={(arma) => (
               <div
-                key={arma.id}
                 className={`opt-card ${maestriaArmaTalentoEscolhida === arma.nome ? 'selected' : ''}`}
                 onClick={() => setMaestriaArmaTalentoEscolhida(arma.nome)}
               >
-                <div className="opt-card-name">{arma.nome}</div>
-                <div className="opt-card-desc">
-                  {arma.dano} · {arma.maestria}
-                </div>
+                <LinhaComMaos arma={arma}>
+                  <div className="opt-card-name">{arma.nome}</div>
+                  <div className="opt-card-desc">
+                    {arma.dano} · {arma.maestria}
+                  </div>
+                </LinhaComMaos>
               </div>
-            ))}
+            )} />
           </>
         )}
 

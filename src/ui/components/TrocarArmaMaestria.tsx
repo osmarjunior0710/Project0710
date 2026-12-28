@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { Arma } from '../../data/rulesets/dnd2024/armas';
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
+import ListaDeArmas, { SeloMaos } from './ListaDeArmas';
 import styles from './TrocarArmaMaestria.module.css';
 
 interface TrocarArmaMaestriaProps {
@@ -38,7 +40,8 @@ export default function TrocarArmaMaestria({ armaAtual, todasAsArmas, jaEscolhid
       >
         🔄
       </span>
-      {aberto && (
+      {/* Portal: dentro da aba, os botões flutuantes ficariam por cima da lista. */}
+      {aberto && createPortal(
         <div
           className={styles.overlay}
           onClick={(e) => {
@@ -49,9 +52,8 @@ export default function TrocarArmaMaestria({ armaAtual, todasAsArmas, jaEscolhid
           <div className={styles.card} onClick={(e) => e.stopPropagation()}>
             <div className={styles.title}>Trocar {armaAtual} por…</div>
             <div className={styles.lista}>
-              {opcoes.map((a) => (
+              <ListaDeArmas armas={opcoes} renderArma={(a) => (
                 <div
-                  key={a.id}
                   className={`${styles.opcao} ${a.nome === armaAtual ? styles.opcaoAtual : ''}`}
                   onClick={(e) => {
                     e.stopPropagation();
@@ -59,12 +61,18 @@ export default function TrocarArmaMaestria({ armaAtual, todasAsArmas, jaEscolhid
                     setAberto(false);
                   }}
                 >
-                  <span>{a.nome}</span>
-                  <span className={styles.detalhe}>
-                    {a.dano} · {a.maestria}
-                  </span>
+                  <div>
+                    <div>
+                      {a.nome}
+                      {a.nome === armaAtual ? ' (atual)' : ''}
+                    </div>
+                    <div className={styles.detalheArma}>
+                      {a.dano} · {a.maestria}
+                    </div>
+                  </div>
+                  <SeloMaos arma={a} />
                 </div>
-              ))}
+              )} />
             </div>
             <div
               className={styles.close}
@@ -76,7 +84,8 @@ export default function TrocarArmaMaestria({ armaAtual, todasAsArmas, jaEscolhid
               cancelar
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

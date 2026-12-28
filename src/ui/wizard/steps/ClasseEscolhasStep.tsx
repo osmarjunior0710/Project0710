@@ -16,6 +16,7 @@ import {
 } from '../../../core/invocacoesMisticas';
 import { buscarDescricaoItem } from '../../../data/rulesets/dnd2024/buscarDescricaoItem';
 import { buscarDescricaoMaestria } from '../../../data/rulesets/dnd2024/propriedadesMaestria';
+import ListaDeArmas, { SeloMaos } from '../../components/ListaDeArmas';
 import { armasParaMaestria, quantidadeMaestriaEmArma, trocasDeMaestriaPorDescanso } from '../../../core/maestriaArma';
 import { valorRecursoClasse } from '../../../core/recursosClasse';
 import { temEstiloDeLutaTrocavel } from '../../../core/levelUp';
@@ -236,8 +237,8 @@ export default function ClasseEscolhasStep({ selection, update }: StepProps) {
             Depois de criado, você pode trocar {trocasDeMaestriaPorDescanso(classe, 1) > 1 ? 'essas armas' : '1 dessas armas'} a cada Descanso
             Longo, na aba Atributos.
           </div>
-          {armasMaestria.map((a) => (
-            <div key={a.id} className={styles.maestriaRow} onClick={() => toggleMaestriaArma(a.nome)}>
+          <ListaDeArmas armas={armasMaestria} renderArma={(a) => (
+            <div className={styles.maestriaRow} onClick={() => toggleMaestriaArma(a.nome)}>
               <div
                 className={`check-box ${styles.maestriaCheckBox} ${selection.maestriaArmaEscolhida.includes(a.nome) ? 'checked' : ''}`}
               />
@@ -247,8 +248,9 @@ export default function ClasseEscolhasStep({ selection, update }: StepProps) {
                   {a.dano} · <ItemComDescricao nome={a.maestria} descricao={buscarDescricaoMaestria(a.maestria)} variante="icone" />
                 </span>
               </div>
+              <span className={styles.maestriaSelo}><SeloMaos arma={a} /></span>
             </div>
-          ))}
+          )} />
         </>
       )}
 
